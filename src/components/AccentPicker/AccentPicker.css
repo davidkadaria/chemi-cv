@@ -1,7 +1,7 @@
 .AccentPicker {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-sm);
+    gap: 10px;
 }
 
 .AccentPicker__color {
@@ -10,7 +10,7 @@
     /* The ring keeps a dark colour visible on a dark background. */
     border: 3px solid var(--color-surface);
     border-radius: 50%;
-    box-shadow: 0 0 0 1px var(--color-border);
+    box-shadow: 0 0 0 1.5px var(--color-border);
     transition: box-shadow 0.15s;
 }
 
@@ -20,5 +20,5 @@
 
 .AccentPicker__color--active,
 .AccentPicker__color--active:hover {
-    box-shadow: 0 0 0 2px var(--color-text);
+    box-shadow: 0 0 0 3px var(--color-marker);
 }

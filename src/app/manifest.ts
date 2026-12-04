@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: SITE_NAME,
     start_url: '/',
     display: 'standalone',
-    background_color: '#25262a',
-    theme_color: '#0a7d5c',
+    background_color: '#121428',
+    theme_color: '#1d2142',
     icons: [
       { src: '/icon.svg', type: 'image/svg+xml', sizes: 'any' },
       { src: '/apple-icon', type: 'image/png', sizes: '180x180' },

@@ -1,21 +1,25 @@
 :root {
     color-scheme: light;
 
-    /* Colors */
-    --color-bg: #eceef2;
+    /* Colors: indigo ink on paper, on a cool desk. The yellow is a
+       highlighter: it marks what is chosen and what matters. */
+    --color-bg: #e6e9f4;
     --color-surface: #ffffff;
-    --color-surface-head: #f3f4f7;
-    --color-field: #f6f7f9;
-    --color-border: #d6d9e0;
-    --color-text: #1b1d22;
-    --color-muted: #646b7a;
-    --color-accent: #0a7d5c;
-    --color-accent-hover: #086a4e;
-    --color-accent-soft: rgba(10, 125, 92, 0.1);
+    --color-field: #f1f3fa;
+    --color-border: #cdd2e6;
+    --color-text: #1d2142;
+    --color-muted: #5c6289;
+    --color-accent: #1d2142;
+    --color-accent-hover: #343a6b;
+    --color-accent-soft: #fff3c2;
     --color-on-accent: #ffffff;
+    --color-marker: #ffd84a;
+    --color-success: #19794a;
+    --color-warning: #a8590a;
     --color-danger: #b42318;
-    --color-warning: #b54708;
-    --color-preview-bg: #5a5d65;
+
+    /* Where the highlighter band starts behind a line of text. */
+    --marker-from: 58%;
 
     /* Spacing */
     --space-xs: 4px;
@@ -25,35 +29,42 @@
     --space-xl: 40px;
 
     /* Shape */
-    --radius-sm: 4px;
-    --radius-md: 8px;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-pill: 999px;
+    --shadow-sheet:
+        0 1px 2px rgba(29, 33, 66, 0.08), 0 8px 24px rgba(29, 33, 66, 0.08);
 
     /* Type */
     --font-ui: 'FiraGO', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --text-xs: 0.6875rem;
+    --text-xs: 0.75rem;
     --text-sm: 0.8125rem;
-    --text-base: 0.875rem;
+    --text-base: 0.9375rem;
     --text-lg: 1.125rem;
-    --text-xl: 1.5rem;
+    --text-xl: 1.625rem;
 
-    --header-height: 56px;
+    --header-height: 60px;
 }
 
 [data-theme='dark'] {
     color-scheme: dark;
 
-    --color-bg: #25262a;
-    --color-surface: #32343a;
-    --color-surface-head: #3a3c43;
-    --color-field: #25262a;
-    --color-border: #474a52;
-    --color-text: #e8eaee;
-    --color-muted: #a2a8b4;
-    --color-accent: #35c497;
-    --color-accent-hover: #55d3aa;
-    --color-accent-soft: rgba(53, 196, 151, 0.14);
-    --color-on-accent: #0c1f18;
-    --color-danger: #f97066;
-    --color-warning: #fdb022;
-    --color-preview-bg: #1a1b1e;
+    --color-bg: #121428;
+    --color-surface: #1c1f3d;
+    --color-field: #262a4e;
+    --color-border: #383d6b;
+    --color-text: #eceefb;
+    --color-muted: #9fa5cf;
+    --color-accent: #ffd84a;
+    --color-accent-hover: #ffe27a;
+    --color-accent-soft: rgba(255, 216, 74, 0.14);
+    --color-on-accent: #1d2142;
+    --color-success: #5fd39a;
+    --color-warning: #ffb454;
+    --color-danger: #ff8a80;
+
+    /* On a dark sheet the band is a thin line, so light text stays clear. */
+    --marker-from: 90%;
+
+    --shadow-sheet: 0 8px 24px rgba(0, 0, 0, 0.35);
 }

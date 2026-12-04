@@ -7,24 +7,28 @@
     background: var(--color-surface);
     border: 0;
     border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sheet);
 }
 
 .AtsDialog::backdrop {
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(18, 20, 40, 0.6);
 }
 
 .AtsDialog__header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-md);
-    background: var(--color-surface-head);
+    padding: var(--space-md) var(--space-sm) 0 var(--space-md);
 }
 
 .AtsDialog__title {
-    font-size: var(--text-sm);
+    padding: 0 3px;
+    font-size: var(--text-lg);
     font-weight: 700;
-    letter-spacing: 0.04em;
+    background: linear-gradient(
+        transparent var(--marker-from),
+        var(--color-marker) var(--marker-from)
+    );
 }
 
 .AtsDialog__close {
@@ -61,7 +65,7 @@
 }
 
 .AtsDialog__score--good {
-    color: var(--color-accent);
+    color: var(--color-success);
 }
 
 .AtsDialog__score--fair {
@@ -80,7 +84,6 @@
 .AtsDialog__checks {
     display: flex;
     flex-direction: column;
-    gap: var(--space-sm);
     padding: 0 var(--space-md) var(--space-md);
 }
 
@@ -88,9 +91,8 @@
     display: flex;
     align-items: flex-start;
     gap: var(--space-sm);
-    padding: var(--space-sm) 12px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
+    padding: var(--space-sm) 0;
+    border-bottom: 1px solid var(--color-border);
 }
 
 .AtsDialog__mark {
@@ -99,7 +101,7 @@
 }
 
 .AtsDialog__mark--pass {
-    color: var(--color-accent);
+    color: var(--color-success);
 }
 
 .AtsDialog__mark--fail {
@@ -127,10 +129,8 @@
 
 .AtsDialog__subtitle {
     padding: 0 var(--space-md);
-    font-size: var(--text-xs);
+    font-size: var(--text-sm);
     font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--color-muted);
 }
 
 .AtsDialog__advice {

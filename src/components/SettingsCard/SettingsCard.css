@@ -1,7 +1,12 @@
 .SettingsCard {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: var(--space-sm);
+}
+
+.SettingsCard > .TemplatePicker {
+    width: 100%;
 }
 
 .SettingsCard--row {
@@ -17,6 +22,6 @@
 @media (min-width: 576px) {
     .SettingsCard--row {
         flex-direction: row;
-        justify-content: space-between;
+        gap: var(--space-xl);
     }
 }

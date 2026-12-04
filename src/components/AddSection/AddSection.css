@@ -1,14 +1,13 @@
 .AddSection {
     padding: var(--space-md);
-    border: 1px dashed var(--color-border);
-    border-radius: var(--radius-md);
+    border-top: 1px solid var(--color-border);
 }
 
 .AddSection__title {
     margin-bottom: var(--space-sm);
     font-size: var(--text-sm);
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    font-weight: 600;
+    color: var(--color-muted);
 }
 
 .AddSection__list {
@@ -21,19 +20,25 @@
     display: flex;
     align-items: center;
     gap: var(--space-xs);
-    padding: 7px 12px;
+    padding: 7px 14px 7px 10px;
     font-size: var(--text-sm);
     font-weight: 600;
-    color: var(--color-accent);
-    background: var(--color-accent-soft);
-    border: 0;
-    border-radius: var(--radius-sm);
-    transition:
-        background 0.15s,
-        color 0.15s;
+    color: var(--color-text);
+    background: none;
+    border: 1.5px dashed var(--color-muted);
+    border-radius: var(--radius-pill);
+    transition: background 0.15s;
 }
 
 .AddSection__button:hover {
-    color: var(--color-on-accent);
-    background: var(--color-accent);
+    color: #1d2142;
+    background: var(--color-marker);
+    border-color: var(--color-marker);
+    border-style: solid;
+}
+
+@media (min-width: 576px) {
+    .AddSection {
+        padding: var(--space-md) var(--space-lg) var(--space-lg);
+    }
 }

@@ -13,7 +13,7 @@ export default function AppleIcon() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: '#0a7d5c',
+        background: '#1d2142',
       }}
     >
       <div
@@ -30,17 +30,17 @@ export default function AppleIcon() {
       >
         <div
           style={{
-            width: 38,
-            height: 11,
-            background: '#0a7d5c',
-            borderRadius: 6,
+            width: 42,
+            height: 16,
+            background: '#ffd84a',
+            borderRadius: 3,
           }}
         />
         <div
           style={{
             width: 56,
             height: 7,
-            background: '#9aa3b2',
+            background: '#b9bfdb',
             borderRadius: 4,
           }}
         />
@@ -48,7 +48,7 @@ export default function AppleIcon() {
           style={{
             width: 56,
             height: 7,
-            background: '#9aa3b2',
+            background: '#b9bfdb',
             borderRadius: 4,
           }}
         />
@@ -56,7 +56,7 @@ export default function AppleIcon() {
           style={{
             width: 36,
             height: 7,
-            background: '#9aa3b2',
+            background: '#b9bfdb',
             borderRadius: 4,
           }}
         />

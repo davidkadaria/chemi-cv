@@ -1,7 +1,10 @@
 .About {
     max-width: 900px;
-    margin: 0 auto;
-    padding: var(--space-lg) var(--space-md) var(--space-xl);
+    margin: var(--space-sm) var(--space-md) var(--space-xl);
+    padding: var(--space-lg) var(--space-md);
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sheet);
 }
 
 .About__title {
@@ -19,20 +22,24 @@
 .About__points {
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--space-md);
+    gap: var(--space-lg) var(--space-xl);
     margin-top: var(--space-lg);
 }
 
 .About__point {
-    padding: var(--space-md);
-    background: var(--color-surface);
-    border-left: 3px solid var(--color-accent);
-    border-radius: var(--radius-sm);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border);
 }
 
 .About__point-title {
+    display: inline;
+    padding: 0 3px;
     font-size: var(--text-base);
     font-weight: 700;
+    background: linear-gradient(
+        transparent var(--marker-from),
+        var(--color-marker) var(--marker-from)
+    );
 }
 
 .About__point-text {
@@ -53,7 +60,7 @@
     font-weight: 600;
     color: var(--color-on-accent);
     background: var(--color-accent);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-pill);
 }
 
 .About__button:hover {
@@ -62,16 +69,21 @@
 
 .About__link {
     font-weight: 600;
-    color: var(--color-accent);
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: var(--color-marker);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 3px;
 }
 
 .About__link:hover {
-    text-decoration: underline;
+    text-decoration-color: var(--color-text);
 }
 
 @media (min-width: 768px) {
     .About {
-        padding-top: var(--space-xl);
+        margin: var(--space-md) auto var(--space-xl);
+        padding: var(--space-xl);
     }
 
     .About__title {

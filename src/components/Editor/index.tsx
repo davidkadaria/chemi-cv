@@ -16,19 +16,21 @@ export function Editor() {
 
   return (
     <div className="Editor">
-      <SettingsCard />
-      <PersonalCard />
-      <LinksCard />
-      <SummaryCard />
-      <SortableList
-        items={resume.sections}
-        onChange={(sections) => set(['sections'], sections)}
-      >
-        {(section, index, handle) => (
-          <SectionCard section={section} index={index} handle={handle} />
-        )}
-      </SortableList>
-      <AddSection />
+      <div className="Editor__sheet">
+        <SettingsCard />
+        <PersonalCard />
+        <LinksCard />
+        <SummaryCard />
+        <SortableList
+          items={resume.sections}
+          onChange={(sections) => set(['sections'], sections)}
+        >
+          {(section, index, handle) => (
+            <SectionCard section={section} index={index} handle={handle} />
+          )}
+        </SortableList>
+        <AddSection />
+      </div>
     </div>
   );
 }

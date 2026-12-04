@@ -1,13 +1,21 @@
 .Editor {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
     padding: var(--space-md) var(--space-md) var(--space-xl);
     overflow-y: auto;
 }
 
+/* The form is one sheet of paper. */
+.Editor__sheet {
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sheet);
+}
+
+.Editor__sheet > .Card:first-child {
+    border-top: 0;
+}
+
 @media (min-width: 992px) {
     .Editor {
-        padding: var(--space-md) var(--space-lg) var(--space-xl);
+        padding: var(--space-sm) var(--space-md) var(--space-xl) var(--space-lg);
     }
 }

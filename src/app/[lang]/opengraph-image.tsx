@@ -36,8 +36,8 @@ export default async function Image({ params }: ImageProps) {
         justifyContent: 'center',
         padding: '0 96px',
         fontFamily: 'FiraGO',
-        color: '#e8eaee',
-        background: '#25262a',
+        color: '#eceefb',
+        background: '#1d2142',
       }}
     >
       <div
@@ -55,9 +55,10 @@ export default async function Image({ params }: ImageProps) {
             marginLeft: 18,
             padding: '0 22px',
             fontSize: 72,
-            color: '#0c1f18',
-            background: '#35c497',
-            borderRadius: 14,
+            color: '#1d2142',
+            background: '#ffd84a',
+            borderRadius: 8,
+            transform: 'rotate(-3deg)',
           }}
         >
           CV
@@ -71,7 +72,7 @@ export default async function Image({ params }: ImageProps) {
           marginTop: 18,
           fontSize: 30,
           lineHeight: 1.4,
-          color: '#a2a8b4',
+          color: '#b9bfdb',
         }}
       >
         {dictionary.meta.description}

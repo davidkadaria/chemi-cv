@@ -1,59 +1,67 @@
+/* A part of the form sheet. Parts follow one another on the same paper,
+   with a rule between them. */
 .Card {
-    background: var(--color-surface);
-    border-radius: var(--radius-md);
+    border-top: 1px solid var(--color-border);
 }
 
 .Card--muted .Card__title,
 .Card--muted .Card__body {
-    opacity: 0.5;
+    opacity: 0.45;
 }
 
 .Card__header {
     display: flex;
     align-items: center;
     gap: 2px;
-    padding: 6px var(--space-sm);
-    background: var(--color-surface-head);
-    border-radius: var(--radius-md);
-}
-
-/* An open card: the strip joins the body below it. */
-.Card__header:not(:last-child) {
-    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    padding: 10px var(--space-sm);
 }
 
 .Card__title {
     flex: 1;
     min-width: 0;
-    padding: var(--space-xs) var(--space-sm);
+    padding: 0 var(--space-xs);
     overflow: hidden;
-    font-size: var(--text-sm);
+    font-size: 1.0625rem;
     font-weight: 700;
-    letter-spacing: 0.04em;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
+/* The title is marked with the highlighter. The band is as long as the
+   text, on a heading and on a field alike. */
+.Card__title-text,
 .Card__title--input {
-    background: none;
-    border: 0;
-    border-bottom: 1px dashed transparent;
+    padding: 0 3px;
+    background: linear-gradient(
+        transparent var(--marker-from),
+        var(--color-marker) var(--marker-from)
+    );
 }
 
-.Card__title--input:hover {
-    border-bottom-color: var(--color-border);
+.Card__title--input {
+    flex: none;
+    /* The field is as wide as its text where the browser can do it. */
+    field-sizing: content;
+    max-width: 100%;
+    margin: 0 var(--space-xs);
+    border: 0;
+    border-radius: 2px;
 }
 
 .Card__title--input:focus {
-    border-bottom: 1px solid var(--color-accent);
-    outline: none;
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+}
+
+.Card__spacer {
+    flex: 1;
 }
 
 .Card__body {
     display: flex;
     flex-direction: column;
     gap: var(--space-md);
-    padding: var(--space-md);
+    padding: var(--space-xs) var(--space-md) var(--space-lg);
 }
 
 .Card__button {
@@ -62,12 +70,12 @@
     color: var(--color-muted);
     background: none;
     border: 0;
-    border-radius: var(--radius-sm);
+    border-radius: 50%;
 }
 
 .Card__button:hover:not(:disabled) {
     color: var(--color-text);
-    background: var(--color-surface);
+    background: var(--color-field);
 }
 
 .Card__button:disabled {
@@ -83,7 +91,17 @@
     transition: transform 0.2s;
 }
 
-/* The arrow points right when the card is closed, down when it is open. */
+/* The arrow points right when the part is closed, down when it is open. */
 .Card__button[aria-expanded='false'] .Icon {
     transform: rotate(-90deg);
+}
+
+@media (min-width: 576px) {
+    .Card__header {
+        padding: 12px var(--space-md);
+    }
+
+    .Card__body {
+        padding: var(--space-xs) var(--space-lg) var(--space-lg);
+    }
 }

@@ -4,29 +4,34 @@
     gap: var(--space-sm);
     height: var(--header-height);
     padding: 0 var(--space-md);
-    background: var(--color-surface);
 }
 
 .SiteHeader__logo {
     display: flex;
-    align-items: center;
-    gap: 5px;
-    font-size: var(--text-lg);
+    align-items: baseline;
+    gap: 3px;
+    font-size: 1.375rem;
     font-weight: 700;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
 }
 
+/* "CV" is struck through with the highlighter, a little askew, as a hand
+   would do it. */
 .SiteHeader__logo-mark {
-    padding: 1px 6px;
-    font-size: var(--text-base);
-    letter-spacing: 0.04em;
-    color: var(--color-on-accent);
-    background: var(--color-accent);
-    border-radius: var(--radius-sm);
+    padding: 0 7px;
+    color: #1d2142;
+    background: var(--color-marker);
+    border-radius: 3px;
+    transform: rotate(-3deg);
 }
 
 .SiteHeader__tagline {
     flex: 1;
+    /* It gives way when the header is short of room. */
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    margin-left: var(--space-sm);
     font-size: var(--text-sm);
     color: var(--color-muted);
     /* Hidden on a phone, but it keeps pushing the buttons to the right. */
@@ -34,6 +39,7 @@
 }
 
 .SiteHeader__link {
+    padding: var(--space-xs) var(--space-sm);
     font-size: var(--text-sm);
     font-weight: 600;
     color: var(--color-muted);

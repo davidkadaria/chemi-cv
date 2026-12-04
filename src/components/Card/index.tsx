@@ -19,7 +19,7 @@ type CardProps = {
   children: ReactNode;
 };
 
-// A block of the editor: a header strip and a body that can be closed.
+// A part of the form: a marked title and a body that can be closed.
 export function Card({
   title,
   onRename,
@@ -48,15 +48,22 @@ export function Card({
           <Icon name="chevron" />
         </button>
         {onRename ? (
-          <input
-            className="Card__title Card__title--input"
-            aria-label={labels.heading}
-            title={labels.heading}
-            value={title}
-            onChange={(event) => onRename(event.target.value)}
-          />
+          <>
+            <input
+              className="Card__title Card__title--input"
+              aria-label={labels.heading}
+              title={labels.heading}
+              // For browsers that cannot size a field to its text.
+              size={Math.max(title.length, 4)}
+              value={title}
+              onChange={(event) => onRename(event.target.value)}
+            />
+            <span className="Card__spacer" />
+          </>
         ) : (
-          <h2 className="Card__title">{title}</h2>
+          <h2 className="Card__title">
+            <span className="Card__title-text">{title}</span>
+          </h2>
         )}
         {actions}
       </header>
