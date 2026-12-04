@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { Document, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
+import { isLight } from '@/lib/color';
 import { latinUpper } from '../fonts';
 import { PDF_LABELS } from '../labels';
 import { Rich } from '../Rich';
@@ -29,7 +30,6 @@ const styles = StyleSheet.create({
     paddingTop: 30,
     paddingBottom: 20,
     paddingHorizontal: SIDE,
-    color: '#ffffff',
   },
   name: {
     fontSize: 24,
@@ -49,7 +49,6 @@ const styles = StyleSheet.create({
     fontSize: 9,
   },
   contactLink: {
-    color: '#ffffff',
     textDecoration: 'none',
   },
   content: {
@@ -140,17 +139,24 @@ function Heading({ children, color }: HeadingProps) {
 export function Modern({ resume }: TemplateProps) {
   const { personal, summary, meta } = resume;
   const labels = PDF_LABELS[meta.language];
+  // A light band needs dark text, a dark band white text.
+  const onBand = isLight(meta.accent) ? INK : '#ffffff';
 
   return (
     <Document title={personal.fullName} author={personal.fullName}>
       <Page size="A4" style={styles.page}>
-        <View style={[styles.band, { backgroundColor: meta.accent }]}>
+        <View
+          style={[styles.band, { backgroundColor: meta.accent, color: onBand }]}
+        >
           <Text style={styles.name}>{personal.fullName}</Text>
           {personal.headline ? (
             <Text style={styles.headline}>{personal.headline}</Text>
           ) : null}
           <View style={styles.contact}>
-            {contactParts(resume, styles.contactLink).map((part, index) => (
+            {contactParts(resume, {
+              ...styles.contactLink,
+              color: onBand,
+            }).map((part, index) => (
               <Fragment key={index}>
                 {index > 0 ? (
                   <Text style={styles.separator}>{SEPARATOR}</Text>

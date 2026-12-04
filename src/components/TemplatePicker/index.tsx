@@ -84,18 +84,23 @@ export function TemplateThumbnail({
   useEffect(() => {
     let current = true;
 
-    // The PDF code is large, so it is loaded only here, in the browser.
-    import('@/pdf/thumbnail')
-      .then(({ templateThumbnail }) =>
-        templateThumbnail({ template, language, accent }, width),
-      )
-      .then((url) => {
-        if (current) setPicture(url);
-      })
-      .catch((error) => console.error('[thumbnail]', error));
+    // A short wait: while a colour is dragged in the picker, only the
+    // colour it stops on is drawn.
+    const timer = setTimeout(() => {
+      // The PDF code is large, so it is loaded only here, in the browser.
+      import('@/pdf/thumbnail')
+        .then(({ templateThumbnail }) =>
+          templateThumbnail({ template, language, accent }, width),
+        )
+        .then((url) => {
+          if (current) setPicture(url);
+        })
+        .catch((error) => console.error('[thumbnail]', error));
+    }, 150);
 
     return () => {
       current = false;
+      clearTimeout(timer);
     };
   }, [template, language, accent, width]);
 

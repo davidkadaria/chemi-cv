@@ -23,7 +23,8 @@
     "title": "პარამეტრები",
     "language": "CV-ის ენა",
     "template": "შაბლონი",
-    "accent": "ფერი"
+    "accent": "ფერი",
+    "customAccent": "საკუთარი ფერი"
   },
   "personal": {
     "title": "პირადი ინფორმაცია",

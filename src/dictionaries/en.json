@@ -23,7 +23,8 @@
     "title": "Settings",
     "language": "CV language",
     "template": "Template",
-    "accent": "Colour"
+    "accent": "Colour",
+    "customAccent": "Your own colour"
   },
   "personal": {
     "title": "Personal details",
