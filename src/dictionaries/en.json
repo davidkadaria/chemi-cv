@@ -6,10 +6,119 @@
   "header": {
     "tagline": "Free CV builder"
   },
+  "tabs": {
+    "edit": "Edit",
+    "preview": "Preview"
+  },
   "toolbar": {
     "download": "Download PDF",
-    "reset": "Load sample",
-    "clear": "Clear all"
+    "sample": "Load sample",
+    "clear": "Clear all",
+    "export": "Save data",
+    "import": "Open data",
+    "confirmClear": "Delete everything you have entered?",
+    "importError": "This file is not a ChemiCV data file."
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "CV language",
+    "template": "Template",
+    "accent": "Colour"
+  },
+  "personal": {
+    "title": "Personal details",
+    "fullName": "Full name",
+    "headline": "Job title",
+    "email": "Email",
+    "phone": "Phone",
+    "location": "City, country"
+  },
+  "links": {
+    "title": "Links",
+    "label": "Name",
+    "url": "Address",
+    "add": "Add a link"
+  },
+  "summary": {
+    "title": "About me",
+    "hint": "Formatting: **bold**, *italic*"
+  },
+  "section": {
+    "heading": "Section title",
+    "show": "Show in the CV",
+    "hide": "Hide from the CV",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "remove": "Delete",
+    "open": "Open",
+    "close": "Close",
+    "confirmRemove": "Delete this section and everything in it?",
+    "empty": "Nothing here yet."
+  },
+  "addSection": {
+    "title": "Add a section",
+    "experience": "Experience",
+    "education": "Education",
+    "projects": "Projects",
+    "skills": "Skills",
+    "languages": "Languages",
+    "custom": "Your own section"
+  },
+  "item": {
+    "add": "Add an entry",
+    "start": "Start",
+    "end": "End",
+    "current": "I am still here",
+    "month": "Month",
+    "year": "Year",
+    "bullets": "Points",
+    "addBullet": "Add a point",
+    "removeBullet": "Delete the point",
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ]
+  },
+  "experience": {
+    "position": "Position",
+    "company": "Company",
+    "location": "City"
+  },
+  "education": {
+    "degree": "Degree or programme",
+    "institution": "Institution",
+    "location": "City",
+    "details": "Details"
+  },
+  "projects": {
+    "name": "Project name",
+    "tech": "Technologies or year",
+    "link": "Link",
+    "description": "Description"
+  },
+  "skills": {
+    "group": "Group",
+    "skills": "Skills, separated by commas"
+  },
+  "languages": {
+    "language": "Language",
+    "level": "Level"
+  },
+  "custom": {
+    "title": "Title",
+    "subtitle": "Subtitle",
+    "date": "Date",
+    "text": "Text"
   },
   "preview": {
     "title": "Preview",

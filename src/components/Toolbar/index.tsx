@@ -1,45 +1,92 @@
 'use client';
 
-import type { Dictionary } from '@/get-dictionary';
-import { downloadFilename } from '@/lib/filename';
+import { useRef, useState } from 'react';
+import type { ChangeEvent } from 'react';
+import { useDictionary } from '@/lib/dictionary';
+import { isResume } from '@/lib/factory';
+import { dataFilename, pdfFilename, saveFile } from '@/lib/files';
 import { useResume } from '@/lib/store';
+import { Icon } from '../Icon';
 import './Toolbar.css';
 
 type ToolbarProps = {
-  labels: Dictionary['toolbar'];
   pdf: Blob | null;
 };
 
-export function Toolbar({ labels, pdf }: ToolbarProps) {
-  const { resume, loadSample, clear } = useResume();
+export function Toolbar({ pdf }: ToolbarProps) {
+  const { dictionary } = useDictionary();
+  const { resume, replace, loadSample, clear } = useResume();
+  const labels = dictionary.toolbar;
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [error, setError] = useState('');
 
-  function download() {
-    if (!pdf) return;
+  function exportData() {
+    const json = JSON.stringify(resume, null, 2);
+    saveFile(
+      new Blob([json], { type: 'application/json' }),
+      dataFilename(resume),
+    );
+  }
 
-    const url = URL.createObjectURL(pdf);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = downloadFilename(resume);
-    link.click();
-    URL.revokeObjectURL(url);
+  async function importData(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    // Empty the field, so the same file can be chosen again.
+    event.target.value = '';
+    if (!file) return;
+
+    try {
+      const data: unknown = JSON.parse(await file.text());
+      if (!isResume(data)) throw new Error('not a resume');
+      replace(data);
+      setError('');
+    } catch {
+      setError(labels.importError);
+    }
+  }
+
+  function clearAll() {
+    if (window.confirm(labels.confirmClear)) clear();
   }
 
   return (
     <div className="Toolbar">
+      {error && (
+        <p className="Toolbar__error" role="alert">
+          {error}
+        </p>
+      )}
       <button type="button" className="Toolbar__button" onClick={loadSample}>
-        {labels.reset}
+        {labels.sample}
       </button>
-      <button type="button" className="Toolbar__button" onClick={clear}>
+      <button type="button" className="Toolbar__button" onClick={clearAll}>
         {labels.clear}
       </button>
       <button
         type="button"
-        className="Toolbar__button Toolbar__button--primary"
-        onClick={download}
-        disabled={!pdf}
+        className="Toolbar__button"
+        onClick={() => fileInput.current?.click()}
       >
+        {labels.import}
+      </button>
+      <button type="button" className="Toolbar__button" onClick={exportData}>
+        {labels.export}
+      </button>
+      <button
+        type="button"
+        className="Toolbar__button Toolbar__button--primary"
+        disabled={!pdf}
+        onClick={() => pdf && saveFile(pdf, pdfFilename(resume))}
+      >
+        <Icon name="download" />
         {labels.download}
       </button>
+      <input
+        ref={fileInput}
+        type="file"
+        accept="application/json,.json"
+        hidden
+        onChange={importData}
+      />
     </div>
   );
 }

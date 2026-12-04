@@ -13,7 +13,7 @@ import type { Resume, ResumeLanguage } from './resume';
 
 const STORAGE_KEY = 'chemi-cv-resume-v1';
 
-type Path = (string | number)[];
+export type Path = (string | number)[];
 
 type State = {
   resume: Resume;

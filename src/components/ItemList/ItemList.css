@@ -1,0 +1,58 @@
+.ItemList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.ItemList__empty {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+}
+
+.ItemList__item {
+    padding: var(--space-sm) var(--space-md) var(--space-md);
+    background: var(--color-bg);
+    border-radius: var(--radius-sm);
+}
+
+.ItemList__actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.ItemList__fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-sm) var(--space-md);
+}
+
+/* A field that needs the whole row. */
+.ItemList__fields > .Field:has(textarea),
+.ItemList__fields > .DateRangeField,
+.ItemList__fields > .BulletsField,
+.ItemList__fields > .ItemList__wide {
+    grid-column: 1 / -1;
+}
+
+.ItemList__add {
+    align-self: flex-start;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--text-sm);
+    color: var(--color-accent);
+    background: none;
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-sm);
+}
+
+.ItemList__add:hover {
+    border-color: var(--color-accent);
+}
+
+@media (max-width: 576px) {
+    .ItemList__fields {
+        grid-template-columns: 1fr;
+    }
+}

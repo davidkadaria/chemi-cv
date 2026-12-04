@@ -3,3 +3,53 @@
     flex-direction: column;
     height: calc(100dvh - var(--header-height));
 }
+
+.Builder__tabs {
+    display: none;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.Builder__tab {
+    flex: 1;
+    padding: var(--space-sm);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+}
+
+.Builder__tab--active {
+    font-weight: 600;
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+}
+
+.Builder__panes {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 0;
+}
+
+.Builder__pane {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+@media (max-width: 992px) {
+    .Builder__tabs {
+        display: flex;
+    }
+
+    .Builder__panes {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .Builder--edit .Builder__pane--preview,
+    .Builder--preview .Builder__pane--edit {
+        display: none;
+    }
+}

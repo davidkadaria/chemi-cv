@@ -25,8 +25,11 @@ npm run format
 - `src/pdf/` builds the PDF in the browser with
   [react-pdf](https://react-pdf.org/). The preview shows the same file the
   visitor downloads.
-- `src/pdf/templates/` holds the templates. To add one, write its component
-  there and list it in `index.ts`.
+- `src/pdf/templates/` holds the templates. To add one, list it in `list.ts`,
+  write its component there and connect the two in `index.ts`.
+- `src/components/Editor` is the form. Each card in it changes one part of
+  the document; `ItemEditor` holds the fields of every section type.
+- `src/dictionaries/` holds the texts of the interface in both languages.
 
 ## Fonts
 

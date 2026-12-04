@@ -1,5 +1,7 @@
 .Toolbar {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: flex-end;
     gap: var(--space-sm);
     padding: var(--space-sm) var(--space-lg);
@@ -7,7 +9,16 @@
     border-bottom: 1px solid var(--color-border);
 }
 
+.Toolbar__error {
+    flex: 1;
+    font-size: var(--text-sm);
+    color: var(--color-danger);
+}
+
 .Toolbar__button {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
     padding: var(--space-sm) var(--space-md);
     font-size: var(--text-sm);
     background: var(--color-surface);
@@ -21,7 +32,6 @@
 }
 
 .Toolbar__button--primary {
-    margin-left: var(--space-sm);
     font-weight: 600;
     color: var(--color-on-accent);
     background: var(--color-accent);
@@ -39,6 +49,7 @@
 
 @media (max-width: 576px) {
     .Toolbar {
+        justify-content: flex-start;
         padding: var(--space-sm) var(--space-md);
     }
 }

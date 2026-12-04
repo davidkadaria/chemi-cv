@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import type { Dictionary } from '@/get-dictionary';
+import { useDictionary } from '@/lib/dictionary';
 import type { Resume } from '@/lib/resume';
 import { useResume } from '@/lib/store';
 import './Preview.css';
@@ -10,12 +10,13 @@ import './Preview.css';
 const DELAY = 450;
 
 type PreviewProps = {
-  labels: Dictionary['preview'];
   onBuilt: (pdf: Blob) => void;
 };
 
 // The preview shows the real PDF, the same file the visitor downloads.
-export function Preview({ labels, onBuilt }: PreviewProps) {
+export function Preview({ onBuilt }: PreviewProps) {
+  const { dictionary } = useDictionary();
+  const labels = dictionary.preview;
   const { resume, ready } = useResume();
   const [url, setUrl] = useState<string | null>(null);
   // The resume the shown PDF was built from. While it is not the current

@@ -1,0 +1,66 @@
+.Card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.Card--muted .Card__title,
+.Card--muted .Card__body {
+    opacity: 0.55;
+}
+
+.Card__header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-md);
+}
+
+.Card__title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-size: var(--text-base);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.Card__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    border-top: 1px solid var(--color-border);
+}
+
+.Card__button {
+    display: flex;
+    padding: var(--space-sm);
+    color: var(--color-muted);
+    background: none;
+    border: 0;
+    border-radius: var(--radius-sm);
+}
+
+.Card__button:hover:not(:disabled) {
+    color: var(--color-text);
+    background: var(--color-bg);
+}
+
+.Card__button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.Card__button--danger:hover:not(:disabled) {
+    color: var(--color-danger);
+}
+
+.Card__button .Icon {
+    transition: transform 0.2s;
+}
+
+.Card__button--open .Icon {
+    transform: rotate(180deg);
+}

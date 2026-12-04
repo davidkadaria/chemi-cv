@@ -1,29 +1,24 @@
 import { createElement } from 'react';
-import type { ReactElement } from 'react';
+import type { ComponentType, ReactElement } from 'react';
 import type { DocumentProps } from '@react-pdf/renderer';
 import type { Resume } from '@/lib/resume';
 import { Classic } from './Classic';
-import type { Template } from './types';
+import { TEMPLATES } from './list';
+import type { TemplateId } from './list';
+import type { TemplateProps } from './types';
 
-// To add a template: write its component in this folder and list it here.
-export const TEMPLATES: Template[] = [
-  {
-    id: 'classic',
-    name: { ka: 'კლასიკური', en: 'Classic' },
-    Document: Classic,
-  },
-];
-
-export function getTemplate(id: string): Template {
-  return TEMPLATES.find((template) => template.id === id) ?? TEMPLATES[0];
-}
+const DOCUMENTS: Record<TemplateId, ComponentType<TemplateProps>> = {
+  classic: Classic,
+};
 
 // The resume as a react-pdf document, in the template it asks for.
+// An unknown template falls back to the first one.
 export function renderTemplate(resume: Resume) {
-  const template = getTemplate(resume.meta.template);
-  return createElement(template.Document, {
-    resume,
-  }) as ReactElement<DocumentProps>;
+  const id = resume.meta.template as TemplateId;
+  const Document = DOCUMENTS[id] ?? DOCUMENTS[TEMPLATES[0].id];
+
+  return createElement(Document, { resume }) as ReactElement<DocumentProps>;
 }
 
-export type { Template, TemplateProps } from './types';
+export { TEMPLATES };
+export type { TemplateProps };

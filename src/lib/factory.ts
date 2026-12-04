@@ -1,0 +1,92 @@
+import { SECTION_HEADINGS } from '@/data/headings';
+import { uid } from './resume';
+import type {
+  Resume,
+  ResumeLanguage,
+  ResumeLink,
+  Section,
+  SectionType,
+} from './resume';
+
+// Empty entries and sections, ready to be filled in the editor.
+
+export function newLink(): ResumeLink {
+  return { id: uid(), label: '', url: '' };
+}
+
+export function newItem(type: SectionType): Section['items'][number] {
+  const id = uid();
+  const dates = { start: '', end: '', current: false };
+
+  switch (type) {
+    case 'experience':
+      return {
+        id,
+        position: '',
+        company: '',
+        location: '',
+        ...dates,
+        bullets: [],
+      };
+    case 'education':
+      return {
+        id,
+        degree: '',
+        institution: '',
+        location: '',
+        ...dates,
+        details: '',
+      };
+    case 'projects':
+      return { id, name: '', tech: '', link: '', description: '' };
+    case 'skills':
+      return { id, group: '', skills: '' };
+    case 'languages':
+      return { id, language: '', level: '' };
+    case 'custom':
+      return { id, title: '', subtitle: '', date: '', text: '', bullets: [] };
+  }
+}
+
+export function newSection(
+  type: SectionType,
+  language: ResumeLanguage,
+): Section {
+  return {
+    id: uid(),
+    type,
+    heading: SECTION_HEADINGS[type][language],
+    visible: true,
+    items: [newItem(type)],
+  } as Section;
+}
+
+// Changes the language of the resume. A heading the user has not renamed
+// follows the language; a renamed one stays as the user wrote it.
+export function withLanguage(resume: Resume, language: ResumeLanguage): Resume {
+  const previous = resume.meta.language;
+
+  return {
+    ...resume,
+    meta: { ...resume.meta, language },
+    sections: resume.sections.map((section) =>
+      section.heading === SECTION_HEADINGS[section.type][previous]
+        ? { ...section, heading: SECTION_HEADINGS[section.type][language] }
+        : section,
+    ),
+  };
+}
+
+// A light check of a file the user opens: enough to refuse a wrong file.
+export function isResume(value: unknown): value is Resume {
+  if (!value || typeof value !== 'object') return false;
+
+  const resume = value as Partial<Resume>;
+  return (
+    typeof resume.meta === 'object' &&
+    typeof resume.personal === 'object' &&
+    typeof resume.summary === 'string' &&
+    Array.isArray(resume.links) &&
+    Array.isArray(resume.sections)
+  );
+}
