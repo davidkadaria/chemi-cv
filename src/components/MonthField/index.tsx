@@ -1,6 +1,5 @@
-import { useId } from 'react';
 import { useDictionary } from '@/lib/dictionary';
-import '../Field/Field.css';
+import { SelectField, TextField } from '../Field';
 import './MonthField.css';
 
 type MonthFieldProps = {
@@ -19,48 +18,34 @@ export function MonthField({
   onChange,
   disabled = false,
 }: MonthFieldProps) {
-  const id = useId();
   const { dictionary } = useDictionary();
   const [year = '', month = ''] = value.split('-');
+
+  // Months are saved as '01' to '12'.
+  const months = dictionary.item.months.map((name, index) => ({
+    value: String(index + 1).padStart(2, '0'),
+    label: name,
+  }));
 
   function change(nextYear: string, nextMonth: string) {
     onChange(nextMonth && nextYear ? `${nextYear}-${nextMonth}` : nextYear);
   }
 
   return (
-    <div className="Field">
-      <label className="Field__label" htmlFor={id}>
-        {label}
-      </label>
-      <div className="MonthField">
-        <select
-          className="Field__input"
-          aria-label={dictionary.item.month}
-          value={month}
-          disabled={disabled}
-          onChange={(event) => change(year, event.target.value)}
-        >
-          <option value="">{dictionary.item.month}</option>
-          {dictionary.item.months.map((name, index) => (
-            // Months are saved as '01' to '12'.
-            <option key={name} value={String(index + 1).padStart(2, '0')}>
-              {name}
-            </option>
-          ))}
-        </select>
-        <input
-          id={id}
-          className="Field__input"
-          inputMode="numeric"
-          maxLength={4}
-          placeholder={dictionary.item.year}
-          value={year}
-          disabled={disabled}
-          onChange={(event) =>
-            change(event.target.value.replace(/\D/g, ''), month)
-          }
-        />
-      </div>
-    </div>
+    <fieldset className="MonthField" disabled={disabled}>
+      <SelectField
+        label={label}
+        value={month}
+        options={[{ value: '', label: '–' }, ...months]}
+        onChange={(nextMonth) => change(year, nextMonth)}
+      />
+      <TextField
+        label={dictionary.item.year}
+        value={year}
+        onChange={(nextYear) =>
+          change(nextYear.replace(/\D/g, '').slice(0, 4), month)
+        }
+      />
+    </fieldset>
   );
 }

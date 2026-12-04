@@ -14,11 +14,9 @@
   },
   "toolbar": {
     "download": "Download PDF",
-    "sample": "Load sample",
-    "clear": "Clear all",
+    "new": "New CV",
     "export": "Save data",
     "import": "Open data",
-    "confirmClear": "Delete everything you have entered?",
     "importError": "This file is not a ChemiCV data file."
   },
   "settings": {
@@ -126,5 +124,43 @@
     "title": "Preview",
     "rendering": "Updating…",
     "error": "The PDF could not be built"
+  },
+  "templates": {
+    "classic": {
+      "name": "Classic",
+      "blurb": "One column with thin rules. Suits every field."
+    },
+    "modern": {
+      "name": "Modern",
+      "blurb": "A coloured header band. Compact and bold."
+    }
+  },
+  "wizard": {
+    "step": "Step {current} of {total}",
+    "back": "Back",
+    "next": "Next",
+    "cancel": "Cancel",
+    "language": {
+      "title": "Which language is your CV in?",
+      "text": "It sets the dates and the section titles. You can change it later."
+    },
+    "template": {
+      "title": "Choose a template",
+      "text": "Your text stays the same when you switch, so try them freely."
+    },
+    "accent": {
+      "title": "Choose a colour",
+      "text": "It is used for headings and lines."
+    },
+    "content": {
+      "title": "How do you want to start?",
+      "sample": "With a sample",
+      "sampleText": "A filled-in example to replace with your own text.",
+      "empty": "With an empty CV",
+      "emptyText": "Only the section titles, nothing filled in.",
+      "file": "Open my saved data",
+      "fileText": "Continue from a file you saved here before.",
+      "replaceNote": "This replaces the CV you have now."
+    }
   }
 }

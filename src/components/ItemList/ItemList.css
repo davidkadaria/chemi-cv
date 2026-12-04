@@ -10,19 +10,25 @@
 }
 
 .ItemList__item {
-    padding: var(--space-sm) var(--space-md) var(--space-md);
-    background: var(--color-bg);
+    padding: var(--space-xs) var(--space-md) var(--space-md);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-accent);
     border-radius: var(--radius-sm);
 }
 
 .ItemList__actions {
     display: flex;
     justify-content: flex-end;
+    margin-right: calc(var(--space-sm) * -1);
+}
+
+.ItemList__actions .Card__button:hover:not(:disabled) {
+    background: var(--color-surface-head);
 }
 
 .ItemList__fields {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: var(--space-sm) var(--space-md);
 }
 
@@ -35,24 +41,29 @@
 }
 
 .ItemList__add {
-    align-self: flex-start;
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: var(--space-xs);
     padding: var(--space-sm) var(--space-md);
     font-size: var(--text-sm);
+    font-weight: 600;
     color: var(--color-accent);
-    background: none;
-    border: 1px dashed var(--color-border);
+    background: var(--color-accent-soft);
+    border: 0;
     border-radius: var(--radius-sm);
+    transition:
+        background 0.15s,
+        color 0.15s;
 }
 
 .ItemList__add:hover {
-    border-color: var(--color-accent);
+    color: var(--color-on-accent);
+    background: var(--color-accent);
 }
 
-@media (max-width: 576px) {
+@media (min-width: 576px) {
     .ItemList__fields {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
     }
 }

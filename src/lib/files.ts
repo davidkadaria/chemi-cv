@@ -1,3 +1,4 @@
+import { isResume } from './factory';
 import type { Resume } from './resume';
 
 // 'Name Surname' -> 'Name_Surname'
@@ -21,4 +22,14 @@ export function saveFile(file: Blob, name: string) {
   link.download = name;
   link.click();
   URL.revokeObjectURL(url);
+}
+
+// Reads a data file the visitor saved earlier. A wrong file gives null.
+export async function readResumeFile(file: File): Promise<Resume | null> {
+  try {
+    const data: unknown = JSON.parse(await file.text());
+    return isResume(data) ? data : null;
+  } catch {
+    return null;
+  }
 }

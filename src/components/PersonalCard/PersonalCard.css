@@ -1,11 +1,11 @@
 .PersonalCard {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: var(--space-sm) var(--space-md);
 }
 
-@media (max-width: 576px) {
+@media (min-width: 576px) {
     .PersonalCard {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
     }
 }

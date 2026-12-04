@@ -9,7 +9,21 @@
 
 @font-face {
     font-family: 'FiraGO';
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/FiraGO-Medium.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'FiraGO';
     font-weight: 600;
     font-display: swap;
     src: url('/fonts/FiraGO-SemiBold.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'FiraGO';
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/FiraGO-Bold.ttf') format('truetype');
 }

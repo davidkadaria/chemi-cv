@@ -53,7 +53,7 @@ export function ItemList<T extends { id: string }>({
               danger
               onClick={() => onChange(removeItem(items, index))}
             >
-              <Icon name="trash" />
+              <Icon name="close" />
             </CardButton>
           </div>
           <div className="ItemList__fields">{children(item, index)}</div>

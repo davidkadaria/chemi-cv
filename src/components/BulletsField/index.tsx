@@ -1,7 +1,6 @@
 import { useDictionary } from '@/lib/dictionary';
 import { removeItem } from '@/lib/list';
 import { Icon } from '../Icon';
-import '../Field/Field.css';
 import './BulletsField.css';
 
 type BulletsFieldProps = {
@@ -22,11 +21,12 @@ export function BulletsField({ bullets, onChange }: BulletsFieldProps) {
 
   return (
     <div className="BulletsField">
-      <span className="Field__label">{labels.bullets}</span>
+      <span className="BulletsField__label">{labels.bullets}</span>
       {bullets.map((bullet, index) => (
         <div key={index} className="BulletsField__row">
+          <span className="BulletsField__dot" aria-hidden="true" />
           <textarea
-            className="Field__input Field__input--area"
+            className="BulletsField__input"
             rows={2}
             aria-label={`${labels.bullets} ${index + 1}`}
             value={bullet}

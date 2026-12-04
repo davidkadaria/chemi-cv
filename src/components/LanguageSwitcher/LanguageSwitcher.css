@@ -1,11 +1,12 @@
 .LanguageSwitcher {
     display: flex;
-    gap: var(--space-xs);
+    gap: 2px;
 }
 
 .LanguageSwitcher__link {
     padding: var(--space-xs) var(--space-sm);
     font-size: var(--text-sm);
+    font-weight: 600;
     color: var(--color-muted);
     border-radius: var(--radius-sm);
 }
@@ -16,6 +17,5 @@
 
 .LanguageSwitcher__link--active {
     color: var(--color-accent);
-    font-weight: 600;
-    background: var(--color-bg);
+    background: var(--color-accent-soft);
 }

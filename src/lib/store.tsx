@@ -8,8 +8,8 @@ import {
   useReducer,
 } from 'react';
 import type { ReactNode } from 'react';
-import { emptyResume, sampleResume } from '@/data/sample';
-import type { Resume, ResumeLanguage } from './resume';
+import { sampleResume } from '@/data/sample';
+import type { Resume } from './resume';
 
 const STORAGE_KEY = 'chemi-cv-resume-v1';
 
@@ -17,14 +17,19 @@ export type Path = (string | number)[];
 
 type State = {
   resume: Resume;
-  // False until the saved resume has been read from the browser.
+  // False until the browser storage has been read.
   ready: boolean;
+  // True once the visitor has a resume of their own. Only then is it saved.
+  started: boolean;
+  // True while the first-steps wizard is shown in place of the editor.
+  wizard: boolean;
 };
 
 type Action =
+  | { type: 'loaded'; saved: Resume | null }
   | { type: 'set'; path: Path; value: unknown }
   | { type: 'replace'; value: Resume }
-  | { type: 'loaded'; saved: Resume | null };
+  | { type: 'wizard'; open: boolean };
 
 // Path-based updates keep the editor components small:
 // set(['personal', 'email'], value)
@@ -45,16 +50,33 @@ function setPath(target: unknown, path: Path, value: unknown): unknown {
 
 function reducer(state: State, action: Action): State {
   switch (action.type) {
+    case 'loaded':
+      // A visitor with no saved resume begins with the wizard.
+      return {
+        resume: action.saved ?? state.resume,
+        ready: true,
+        started: action.saved !== null,
+        wizard: action.saved === null,
+      };
     case 'set':
       return {
         ...state,
         resume: setPath(state.resume, action.path, action.value) as Resume,
       };
     case 'replace':
-      return { ...state, resume: action.value };
-    case 'loaded':
-      return { resume: action.saved ?? state.resume, ready: true };
+      return { ...state, resume: action.value, started: true, wizard: false };
+    case 'wizard':
+      return { ...state, wizard: action.open };
   }
+}
+
+function start(): State {
+  return {
+    resume: sampleResume('en'),
+    ready: false,
+    started: false,
+    wizard: false,
+  };
 }
 
 function loadSaved(): Resume | null {
@@ -62,27 +84,17 @@ function loadSaved(): Resume | null {
     const raw = localStorage.getItem(STORAGE_KEY);
     return raw ? (JSON.parse(raw) as Resume) : null;
   } catch {
-    // Damaged data: start again from the sample.
+    // Damaged data: begin again with the wizard.
     return null;
   }
 }
 
-// A new visitor starts with the English sample, whatever the language of
-// the interface: most resumes are written in English.
-const DEFAULT_LANGUAGE: ResumeLanguage = 'en';
-
-function start(): State {
-  return { resume: sampleResume(DEFAULT_LANGUAGE), ready: false };
-}
-
-type ResumeStore = {
-  resume: Resume;
-  // False until the saved resume has been read from the browser.
-  ready: boolean;
+type ResumeStore = State & {
   set: (path: Path, value: unknown) => void;
+  // Puts a whole new resume in place of the current one.
   replace: (resume: Resume) => void;
-  loadSample: () => void;
-  clear: () => void;
+  openWizard: () => void;
+  closeWizard: () => void;
 };
 
 const ResumeContext = createContext<ResumeStore | null>(null);
@@ -92,38 +104,33 @@ type ResumeProviderProps = {
 };
 
 export function ResumeProvider({ children }: ResumeProviderProps) {
-  const [{ resume, ready }, dispatch] = useReducer(reducer, null, start);
+  const [state, dispatch] = useReducer(reducer, null, start);
+  const { resume, started } = state;
 
   // localStorage exists only in the browser, so it is read after the first
-  // render. Until then nothing is saved, or the sample would overwrite it.
+  // render.
   useEffect(() => {
     dispatch({ type: 'loaded', saved: loadSaved() });
   }, []);
 
   useEffect(() => {
-    if (!ready) return;
+    if (!started) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(resume));
     } catch {
       // Storage is full or blocked. The resume still works for this visit.
     }
-  }, [resume, ready]);
+  }, [resume, started]);
 
   const store = useMemo<ResumeStore>(
     () => ({
-      resume,
-      ready,
+      ...state,
       set: (path, value) => dispatch({ type: 'set', path, value }),
       replace: (value) => dispatch({ type: 'replace', value }),
-      loadSample: () =>
-        dispatch({
-          type: 'replace',
-          value: sampleResume(resume.meta.language),
-        }),
-      clear: () =>
-        dispatch({ type: 'replace', value: emptyResume(resume.meta.language) }),
+      openWizard: () => dispatch({ type: 'wizard', open: true }),
+      closeWizard: () => dispatch({ type: 'wizard', open: false }),
     }),
-    [resume, ready],
+    [state],
   );
 
   return (

@@ -1,6 +1,6 @@
 .DateRangeField {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: var(--space-sm) var(--space-md);
 }
 
@@ -10,10 +10,15 @@
     align-items: center;
     gap: var(--space-sm);
     font-size: var(--text-sm);
+    color: var(--color-muted);
 }
 
-@media (max-width: 576px) {
+.DateRangeField__current input {
+    accent-color: var(--color-accent);
+}
+
+@media (min-width: 576px) {
     .DateRangeField {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
     }
 }

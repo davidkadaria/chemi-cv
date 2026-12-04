@@ -3,8 +3,12 @@
 import { useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { useDictionary } from '@/lib/dictionary';
-import { isResume } from '@/lib/factory';
-import { dataFilename, pdfFilename, saveFile } from '@/lib/files';
+import {
+  dataFilename,
+  pdfFilename,
+  readResumeFile,
+  saveFile,
+} from '@/lib/files';
 import { useResume } from '@/lib/store';
 import { Icon } from '../Icon';
 import './Toolbar.css';
@@ -15,7 +19,7 @@ type ToolbarProps = {
 
 export function Toolbar({ pdf }: ToolbarProps) {
   const { dictionary } = useDictionary();
-  const { resume, replace, loadSample, clear } = useResume();
+  const { resume, replace, openWizard } = useResume();
   const labels = dictionary.toolbar;
   const fileInput = useRef<HTMLInputElement>(null);
   const [error, setError] = useState('');
@@ -34,32 +38,16 @@ export function Toolbar({ pdf }: ToolbarProps) {
     event.target.value = '';
     if (!file) return;
 
-    try {
-      const data: unknown = JSON.parse(await file.text());
-      if (!isResume(data)) throw new Error('not a resume');
-      replace(data);
-      setError('');
-    } catch {
-      setError(labels.importError);
-    }
-  }
-
-  function clearAll() {
-    if (window.confirm(labels.confirmClear)) clear();
+    const saved = await readResumeFile(file);
+    if (saved) replace(saved);
+    setError(saved ? '' : labels.importError);
   }
 
   return (
     <div className="Toolbar">
-      {error && (
-        <p className="Toolbar__error" role="alert">
-          {error}
-        </p>
-      )}
-      <button type="button" className="Toolbar__button" onClick={loadSample}>
-        {labels.sample}
-      </button>
-      <button type="button" className="Toolbar__button" onClick={clearAll}>
-        {labels.clear}
+      <button type="button" className="Toolbar__button" onClick={openWizard}>
+        <Icon name="plus" />
+        {labels.new}
       </button>
       <button
         type="button"
@@ -87,6 +75,11 @@ export function Toolbar({ pdf }: ToolbarProps) {
         hidden
         onChange={importData}
       />
+      {error && (
+        <p className="Toolbar__error" role="alert">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

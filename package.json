@@ -22,10 +22,18 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "autoprefixer": "^10.7.1",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
+    "postcss": "^8.5.34",
     "prettier": "^3.10.2",
     "tsx": "^4.23.15",
     "typescript": "^5"
-  }
+  },
+  "browserslist": [
+    "chrome >= 111",
+    "edge >= 111",
+    "firefox >= 111",
+    "safari >= 16.4"
+  ]
 }

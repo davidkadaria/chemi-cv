@@ -5,7 +5,6 @@ import { moveItem, removeItem } from '@/lib/list';
 import type { Section } from '@/lib/resume';
 import { useResume } from '@/lib/store';
 import { Card, CardButton } from '../Card';
-import { TextField } from '../Field';
 import { Icon } from '../Icon';
 import { ItemEditor } from '../ItemEditor';
 
@@ -56,12 +55,12 @@ export function SectionCard({ section, index }: SectionCardProps) {
   );
 
   return (
-    <Card title={section.heading} actions={actions} muted={!section.visible}>
-      <TextField
-        label={labels.heading}
-        value={section.heading}
-        onChange={(value) => set(['sections', index, 'heading'], value)}
-      />
+    <Card
+      title={section.heading}
+      onRename={(value) => set(['sections', index, 'heading'], value)}
+      actions={actions}
+      muted={!section.visible}
+    >
       <ItemEditor section={section} index={index} />
     </Card>
   );

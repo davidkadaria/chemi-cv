@@ -1,29 +1,52 @@
 .Card {
     background: var(--color-surface);
-    border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
 }
 
 .Card--muted .Card__title,
 .Card--muted .Card__body {
-    opacity: 0.55;
+    opacity: 0.5;
 }
 
 .Card__header {
     display: flex;
     align-items: center;
-    gap: var(--space-xs);
-    padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-md);
+    gap: 2px;
+    padding: 6px var(--space-sm);
+    background: var(--color-surface-head);
+    border-radius: var(--radius-md);
+}
+
+/* An open card: the strip joins the body below it. */
+.Card__header:not(:last-child) {
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
 }
 
 .Card__title {
     flex: 1;
     min-width: 0;
+    padding: var(--space-xs) var(--space-sm);
     overflow: hidden;
-    font-size: var(--text-base);
-    font-weight: 600;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.04em;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.Card__title--input {
+    background: none;
+    border: 0;
+    border-bottom: 1px dashed transparent;
+}
+
+.Card__title--input:hover {
+    border-bottom-color: var(--color-border);
+}
+
+.Card__title--input:focus {
+    border-bottom: 1px solid var(--color-accent);
+    outline: none;
 }
 
 .Card__body {
@@ -31,12 +54,11 @@
     flex-direction: column;
     gap: var(--space-md);
     padding: var(--space-md);
-    border-top: 1px solid var(--color-border);
 }
 
 .Card__button {
     display: flex;
-    padding: var(--space-sm);
+    padding: 6px;
     color: var(--color-muted);
     background: none;
     border: 0;
@@ -45,7 +67,7 @@
 
 .Card__button:hover:not(:disabled) {
     color: var(--color-text);
-    background: var(--color-bg);
+    background: var(--color-surface);
 }
 
 .Card__button:disabled {
@@ -61,6 +83,7 @@
     transition: transform 0.2s;
 }
 
-.Card__button--open .Icon {
-    transform: rotate(180deg);
+/* The arrow points right when the card is closed, down when it is open. */
+.Card__button[aria-expanded='false'] .Icon {
+    transform: rotate(-90deg);
 }

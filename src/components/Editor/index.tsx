@@ -11,10 +11,7 @@ import './Editor.css';
 
 // The form: every card changes one part of the resume.
 export function Editor() {
-  const { resume, ready } = useResume();
-
-  // Wait for the saved resume, so the sample does not flash before it.
-  if (!ready) return <div className="Editor" />;
+  const { resume } = useResume();
 
   return (
     <div className="Editor">

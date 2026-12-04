@@ -1,26 +1,22 @@
 .SettingsCard {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-sm) var(--space-md);
-}
-
-.SettingsCard__wide {
-    grid-column: 1 / -1;
-}
-
-.SettingsCard__colors {
     display: flex;
+    flex-direction: column;
     gap: var(--space-sm);
 }
 
-.SettingsCard__color {
-    width: 28px;
-    height: 28px;
-    border: 2px solid var(--color-surface);
-    border-radius: 50%;
-    box-shadow: 0 0 0 1px var(--color-border);
+.SettingsCard--row {
+    gap: var(--space-md);
 }
 
-.SettingsCard__color--active {
-    box-shadow: 0 0 0 2px var(--color-text);
+.SettingsCard__label {
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--color-muted);
+}
+
+@media (min-width: 576px) {
+    .SettingsCard--row {
+        flex-direction: row;
+        justify-content: space-between;
+    }
 }

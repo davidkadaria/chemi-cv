@@ -2,15 +2,12 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: flex-end;
     gap: var(--space-sm);
-    padding: var(--space-sm) var(--space-lg);
-    background: var(--color-surface);
-    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-sm) var(--space-md) 0;
 }
 
 .Toolbar__error {
-    flex: 1;
+    width: 100%;
     font-size: var(--text-sm);
     color: var(--color-danger);
 }
@@ -19,27 +16,35 @@
     display: flex;
     align-items: center;
     gap: var(--space-xs);
-    padding: var(--space-sm) var(--space-md);
+    padding: 7px 12px;
     font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-muted);
     background: var(--color-surface);
-    border: 1px solid var(--color-border);
+    border: 1px solid transparent;
     border-radius: var(--radius-sm);
-    transition: background 0.2s;
+    transition:
+        color 0.15s,
+        border-color 0.15s;
 }
 
 .Toolbar__button:hover {
-    background: var(--color-bg);
+    color: var(--color-text);
+    border-color: var(--color-border);
 }
 
 .Toolbar__button--primary {
-    font-weight: 600;
+    /* On a phone the main button takes a row of its own. */
+    flex: 1 0 100%;
+    justify-content: center;
     color: var(--color-on-accent);
     background: var(--color-accent);
-    border-color: var(--color-accent);
 }
 
 .Toolbar__button--primary:hover {
+    color: var(--color-on-accent);
     background: var(--color-accent-hover);
+    border-color: transparent;
 }
 
 .Toolbar__button:disabled {
@@ -47,9 +52,15 @@
     cursor: default;
 }
 
-@media (max-width: 576px) {
+@media (min-width: 576px) {
+    .Toolbar__button--primary {
+        flex: none;
+        margin-left: auto;
+    }
+}
+
+@media (min-width: 992px) {
     .Toolbar {
-        justify-content: flex-start;
-        padding: var(--space-sm) var(--space-md);
+        padding: var(--space-md) var(--space-lg) 0;
     }
 }

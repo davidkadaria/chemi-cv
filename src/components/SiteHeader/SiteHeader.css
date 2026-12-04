@@ -3,32 +3,44 @@
     align-items: center;
     gap: var(--space-md);
     height: var(--header-height);
-    padding: 0 var(--space-lg);
+    padding: 0 var(--space-md);
     background: var(--color-surface);
-    border-bottom: 1px solid var(--color-border);
 }
 
 .SiteHeader__logo {
+    display: flex;
+    align-items: center;
+    gap: 5px;
     font-size: var(--text-lg);
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: -0.01em;
 }
 
-.SiteHeader__logo-accent {
-    color: var(--color-accent);
+.SiteHeader__logo-mark {
+    padding: 1px 6px;
+    font-size: var(--text-base);
+    letter-spacing: 0.04em;
+    color: var(--color-on-accent);
+    background: var(--color-accent);
+    border-radius: var(--radius-sm);
 }
 
 .SiteHeader__tagline {
     flex: 1;
     font-size: var(--text-sm);
     color: var(--color-muted);
+    /* Hidden on a phone, but it keeps pushing the buttons to the right. */
+    visibility: hidden;
 }
 
-@media (max-width: 576px) {
-    .SiteHeader {
-        padding: 0 var(--space-md);
-    }
-
+@media (min-width: 576px) {
     .SiteHeader__tagline {
-        visibility: hidden;
+        visibility: visible;
+    }
+}
+
+@media (min-width: 992px) {
+    .SiteHeader {
+        padding: 0 var(--space-lg);
     }
 }

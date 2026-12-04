@@ -16,6 +16,10 @@ npm run lint
 npm run format
 ```
 
+Styles are plain CSS with BEM names, one file per component, written
+mobile-first with breakpoints at 576px, 768px and 992px. Autoprefixer adds
+vendor prefixes for the browsers listed in `package.json`.
+
 ## How it works
 
 - `src/lib/resume.ts` describes the resume document. The editor changes it;
@@ -25,8 +29,11 @@ npm run format
 - `src/pdf/` builds the PDF in the browser with
   [react-pdf](https://react-pdf.org/). The preview shows the same file the
   visitor downloads.
-- `src/pdf/templates/` holds the templates. To add one, list it in `list.ts`,
-  write its component there and connect the two in `index.ts`.
+- `src/pdf/templates/` holds the templates. `Body.tsx` prints the entries of
+  a section for all of them; a template brings its own layout and styles.
+  The steps to add one are listed in `list.ts`.
+- `src/components/Wizard` is shown on a first visit: it asks for the
+  language, template and colour of the resume before the editor opens.
 - `src/components/Editor` is the form. Each card in it changes one part of
   the document; `ItemEditor` holds the fields of every section type.
 - `src/dictionaries/` holds the texts of the interface in both languages.

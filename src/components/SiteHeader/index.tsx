@@ -14,7 +14,7 @@ export function SiteHeader({ lang, labels }: SiteHeaderProps) {
   return (
     <header className="SiteHeader">
       <Link href={`/${lang}`} className="SiteHeader__logo">
-        Chemi<span className="SiteHeader__logo-accent">CV</span>
+        chemi<span className="SiteHeader__logo-mark">CV</span>
       </Link>
       <span className="SiteHeader__tagline">{labels.tagline}</span>
       <LanguageSwitcher currentLang={lang} />

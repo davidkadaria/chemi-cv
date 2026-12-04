@@ -1,12 +1,13 @@
 import { uid } from '@/lib/resume';
 import type { Resume, ResumeLanguage } from '@/lib/resume';
+import { ACCENTS } from './accents';
 import { SECTION_HEADINGS } from './headings';
 
 // All sample content is fictional.
 
 function sampleEn(): Resume {
   return {
-    meta: { template: 'classic', language: 'en', accent: '#1f3a5f' },
+    meta: { template: 'classic', language: 'en', accent: ACCENTS[0] },
     personal: {
       fullName: 'Name Surname',
       headline: 'Marketing Specialist',
@@ -124,7 +125,7 @@ function sampleEn(): Resume {
 
 function sampleKa(): Resume {
   return {
-    meta: { template: 'classic', language: 'ka', accent: '#1f3a5f' },
+    meta: { template: 'classic', language: 'ka', accent: ACCENTS[0] },
     personal: {
       fullName: 'სახელი გვარი',
       headline: 'მარკეტინგის სპეციალისტი',
@@ -247,7 +248,7 @@ export function sampleResume(language: ResumeLanguage): Resume {
 
 export function emptyResume(language: ResumeLanguage): Resume {
   return {
-    meta: { template: 'classic', language, accent: '#1f3a5f' },
+    meta: { template: 'classic', language, accent: ACCENTS[0] },
     personal: {
       fullName: '',
       headline: '',

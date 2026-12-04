@@ -5,31 +5,34 @@
 }
 
 .Builder__tabs {
-    display: none;
+    display: flex;
+    gap: var(--space-xs);
+    margin: var(--space-sm) var(--space-md) 0;
+    padding: var(--space-xs);
     background: var(--color-surface);
-    border-bottom: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
 }
 
 .Builder__tab {
     flex: 1;
-    padding: var(--space-sm);
+    padding: 6px;
     font-size: var(--text-sm);
+    font-weight: 600;
     color: var(--color-muted);
     background: none;
     border: 0;
-    border-bottom: 2px solid transparent;
+    border-radius: var(--radius-sm);
 }
 
 .Builder__tab--active {
-    font-weight: 600;
-    color: var(--color-accent);
-    border-bottom-color: var(--color-accent);
+    color: var(--color-on-accent);
+    background: var(--color-accent);
 }
 
 .Builder__panes {
     flex: 1;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     min-height: 0;
 }
 
@@ -39,17 +42,31 @@
     min-height: 0;
 }
 
-@media (max-width: 992px) {
+.Builder__pane--preview {
+    padding: var(--space-md);
+}
+
+/* A narrow screen shows the half chosen in the tabs. */
+.Builder__panes--edit .Builder__pane--preview,
+.Builder__panes--preview .Builder__pane--edit {
+    display: none;
+}
+
+@media (min-width: 992px) {
     .Builder__tabs {
-        display: flex;
+        display: none;
     }
 
     .Builder__panes {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
 
-    .Builder--edit .Builder__pane--preview,
-    .Builder--preview .Builder__pane--edit {
-        display: none;
+    .Builder__panes--edit .Builder__pane--preview,
+    .Builder__panes--preview .Builder__pane--edit {
+        display: flex;
+    }
+
+    .Builder__pane--preview {
+        padding: var(--space-md) var(--space-lg) var(--space-lg) 0;
     }
 }

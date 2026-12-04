@@ -8,24 +8,31 @@ import './Card.css';
 
 type CardProps = {
   title: string;
-  // Buttons shown in the header, before the open and close button.
+  // When given, the title can be edited in place.
+  onRename?: (title: string) => void;
+  // Buttons shown in the header, after the title.
   actions?: ReactNode;
   // A hidden section is shown paler.
   muted?: boolean;
   children: ReactNode;
 };
 
-// A block of the editor with a header. It can be closed to save space.
-export function Card({ title, actions, muted = false, children }: CardProps) {
+// A block of the editor: a header strip and a body that can be closed.
+export function Card({
+  title,
+  onRename,
+  actions,
+  muted = false,
+  children,
+}: CardProps) {
   const { dictionary } = useDictionary();
+  const labels = dictionary.section;
   const [open, setOpen] = useState(true);
-  const toggleLabel = open ? dictionary.section.close : dictionary.section.open;
+  const toggleLabel = open ? labels.close : labels.open;
 
   return (
     <section className={muted ? 'Card Card--muted' : 'Card'}>
       <header className="Card__header">
-        <h2 className="Card__title">{title}</h2>
-        {actions}
         <button
           type="button"
           className={open ? 'Card__button Card__button--open' : 'Card__button'}
@@ -36,6 +43,18 @@ export function Card({ title, actions, muted = false, children }: CardProps) {
         >
           <Icon name="chevron" />
         </button>
+        {onRename ? (
+          <input
+            className="Card__title Card__title--input"
+            aria-label={labels.heading}
+            title={labels.heading}
+            value={title}
+            onChange={(event) => onRename(event.target.value)}
+          />
+        ) : (
+          <h2 className="Card__title">{title}</h2>
+        )}
+        {actions}
       </header>
       {open && <div className="Card__body">{children}</div>}
     </section>

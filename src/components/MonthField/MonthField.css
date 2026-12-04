@@ -2,8 +2,8 @@
     display: grid;
     grid-template-columns: 3fr 2fr;
     gap: var(--space-xs);
-}
-
-.MonthField .Field__input:disabled {
-    opacity: 0.5;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
 }
