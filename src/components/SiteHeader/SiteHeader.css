@@ -1,7 +1,7 @@
 .SiteHeader {
     display: flex;
     align-items: center;
-    gap: var(--space-md);
+    gap: var(--space-sm);
     height: var(--header-height);
     padding: 0 var(--space-md);
     background: var(--color-surface);
@@ -33,6 +33,16 @@
     visibility: hidden;
 }
 
+.SiteHeader__link {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-muted);
+}
+
+.SiteHeader__link:hover {
+    color: var(--color-text);
+}
+
 @media (min-width: 576px) {
     .SiteHeader__tagline {
         visibility: visible;
@@ -41,6 +51,7 @@
 
 @media (min-width: 992px) {
     .SiteHeader {
+        gap: var(--space-md);
         padding: 0 var(--space-lg);
     }
 }

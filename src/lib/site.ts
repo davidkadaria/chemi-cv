@@ -1,0 +1,12 @@
+// The address the site is published at. It is used for links that must be
+// absolute: the sitemap, canonical links and social preview pictures.
+// Set NEXT_PUBLIC_SITE_URL when the site moves to its own domain.
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://chemi-cv.vercel.app';
+
+export const SITE_NAME = 'ChemiCV';
+
+export const REPOSITORY_URL = 'https://github.com/davidkadaria/chemi-cv';
+
+// The pages of the site, as the part after the language: '' is the builder.
+export const PAGES = ['', '/about'] as const;

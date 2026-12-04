@@ -39,6 +39,12 @@ vendor prefixes for the browsers listed in `package.json`.
   the document; `ItemEditor` holds the fields of every section type.
 - `src/dictionaries/` holds the texts of the interface in both languages.
 
+## Address of the site
+
+Absolute links (sitemap, canonical links, social preview pictures) use the
+address in `src/lib/site.ts`. Set `NEXT_PUBLIC_SITE_URL` to change it without
+touching the code, for example when the site moves to its own domain.
+
 ## Fonts
 
 The PDF and the interface use [FiraGO](https://bboxtype.com/typefaces/FiraGO/),

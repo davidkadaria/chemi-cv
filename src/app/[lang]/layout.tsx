@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { i18nConfig, type Locale } from '@/i18nConfig';
 import { getDictionary } from '@/get-dictionary';
 import { SiteHeader } from '@/components';
+import { SITE_URL } from '@/lib/site';
 import { THEME_KEY } from '@/lib/theme';
 import '@/styles/reset.css';
 import '@/styles/variables.css';
@@ -23,17 +24,9 @@ export function generateStaticParams() {
   return i18nConfig.locales.map((lang) => ({ lang }));
 }
 
-export async function generateMetadata({
-  params,
-}: LayoutProps): Promise<Metadata> {
-  const { lang } = await params;
-  const dictionary = await getDictionary(lang as Locale);
-
-  return {
-    title: dictionary.meta.title,
-    description: dictionary.meta.description,
-  };
-}
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+};
 
 export default async function RootLayout({ children, params }: LayoutProps) {
   const { lang } = await params;
@@ -47,7 +40,11 @@ export default async function RootLayout({ children, params }: LayoutProps) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <SiteHeader lang={lang as Locale} labels={dictionary.header} />
+        <SiteHeader
+          lang={lang as Locale}
+          labels={dictionary.header}
+          nav={dictionary.nav}
+        />
         {children}
       </body>
     </html>

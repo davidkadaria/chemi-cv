@@ -164,5 +164,43 @@
       "fileText": "Continue from a file you saved here before.",
       "replaceNote": "This replaces the CV you have now."
     }
+  },
+  "nav": {
+    "builder": "Builder",
+    "about": "About"
+  },
+  "about": {
+    "metaTitle": "About ChemiCV",
+    "metaDescription": "What ChemiCV is, what it costs (nothing) and where your data is kept (on your device).",
+    "title": "A CV builder that stays out of your way",
+    "lead": "ChemiCV makes a clean, one-file CV in your browser. Fill in the form, pick a template, download the PDF.",
+    "points": [
+      {
+        "title": "Free, with no account",
+        "text": "There is nothing to pay and nothing to sign up for. Open the site and start."
+      },
+      {
+        "title": "Your data stays with you",
+        "text": "Everything you type is kept in your browser, on your device. Nothing is sent to a server. You can save your data to a file and open it again on another device."
+      },
+      {
+        "title": "Made for Georgian and English",
+        "text": "The interface and the CV can each be in Georgian or English, and every template is tested with Georgian text."
+      },
+      {
+        "title": "A PDF that software can read",
+        "text": "The PDF holds real text in a simple layout, so the systems employers use to sort applications can read it."
+      },
+      {
+        "title": "Sections of your own",
+        "text": "Rename, reorder or hide any section, and add your own: certificates, volunteering, publications, anything."
+      },
+      {
+        "title": "Open source",
+        "text": "The code is public. You can read it, report a problem or suggest a template."
+      }
+    ],
+    "start": "Build my CV",
+    "source": "Source code on GitHub"
   }
 }
