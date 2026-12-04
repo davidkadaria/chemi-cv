@@ -123,7 +123,9 @@
   "preview": {
     "title": "Preview",
     "rendering": "Updating…",
-    "error": "The PDF could not be built"
+    "error": "The PDF could not be built",
+    "onePage": "1 page",
+    "pages": "{count} pages"
   },
   "templates": {
     "classic": {

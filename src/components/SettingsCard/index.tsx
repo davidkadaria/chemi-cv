@@ -22,6 +22,7 @@ export function SettingsCard() {
         <span className="SettingsCard__label">{labels.template}</span>
         <TemplatePicker
           value={meta.template}
+          language={meta.language}
           accent={meta.accent}
           onChange={(template) => set(['meta', 'template'], template)}
         />

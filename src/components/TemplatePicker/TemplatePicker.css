@@ -1,13 +1,13 @@
 .TemplatePicker {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: var(--space-sm);
 }
 
 .TemplatePicker__tile {
     display: flex;
-    align-items: center;
-    gap: var(--space-md);
+    flex-direction: column;
+    gap: var(--space-sm);
     padding: var(--space-sm);
     text-align: left;
     background: var(--color-field);
@@ -24,6 +24,23 @@
 .TemplatePicker__tile--active:hover {
     background: var(--color-accent-soft);
     border-color: var(--color-accent);
+}
+
+/* The picture of a page. The box has the shape of an A4 sheet, so the tile
+   keeps its size while the picture is being made. */
+.TemplatePicker__page {
+    display: block;
+    width: 100%;
+    aspect-ratio: 210 / 297;
+    overflow: hidden;
+    background: #ffffff;
+    border-radius: 2px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.TemplatePicker__page img {
+    display: block;
+    width: 100%;
 }
 
 .TemplatePicker__text {
@@ -43,80 +60,24 @@
     color: var(--color-muted);
 }
 
-/* The small drawing of a page. It is always white, like paper. */
-.TemplatePicker__page {
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    width: 56px;
-    height: 78px;
-    padding: 7px 6px;
-    overflow: hidden;
-    background: #ffffff;
-    border-radius: 2px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-}
-
-.TemplatePicker__head {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    margin-bottom: 2px;
-}
-
-.TemplatePicker__name {
-    width: 60%;
-    height: 5px;
-    background: #2b2d33;
-    border-radius: 1px;
-}
-
-.TemplatePicker__line {
-    height: 2px;
-    background: #c3c7d0;
-    border-radius: 1px;
-}
-
-.TemplatePicker__line--short {
-    width: 65%;
-}
-
-.TemplatePicker__heading {
-    width: 100%;
-    height: 3px;
-    margin-top: 3px;
-    border-radius: 1px;
-}
-
-/* Classic: a coloured rule under every heading. */
-.TemplatePicker__page--classic .TemplatePicker__heading {
-    height: 1px;
-    background: var(--page-accent);
-}
-
-/* Modern: a coloured band on top, short coloured headings. */
-.TemplatePicker__page--modern .TemplatePicker__head {
-    margin: -7px -6px 2px;
-    padding: 8px 6px 6px;
-    background: var(--page-accent);
-}
-
-.TemplatePicker__page--modern .TemplatePicker__name {
-    background: #ffffff;
-}
-
-.TemplatePicker__page--modern .TemplatePicker__head .TemplatePicker__line {
-    background: rgba(255, 255, 255, 0.6);
-}
-
-.TemplatePicker__page--modern .TemplatePicker__heading {
-    width: 40%;
-    background: var(--page-accent);
-}
-
 @media (min-width: 576px) {
-    .TemplatePicker {
-        grid-template-columns: 1fr 1fr;
+    /* Small tiles: the picture beside the text. */
+    .TemplatePicker--small .TemplatePicker__tile {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--space-md);
+    }
+
+    .TemplatePicker--small .TemplatePicker__page {
+        flex-shrink: 0;
+        width: 96px;
+    }
+
+    .TemplatePicker--large {
+        gap: var(--space-md);
+    }
+
+    .TemplatePicker--large .TemplatePicker__tile {
+        padding: var(--space-md);
     }
 }

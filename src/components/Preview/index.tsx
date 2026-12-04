@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
@@ -8,18 +9,21 @@ import './Preview.css';
 
 // Wait this long after the last change before building the PDF again.
 const DELAY = 450;
+// Width of the page pictures in pixels: sharp on a large screen too.
+const PAGE_WIDTH = 1400;
 
 type PreviewProps = {
   onBuilt: (pdf: Blob) => void;
 };
 
-// The preview shows the real PDF, the same file the visitor downloads.
+// The preview shows pictures of the real PDF, the same file the visitor
+// downloads.
 export function Preview({ onBuilt }: PreviewProps) {
   const { dictionary } = useDictionary();
   const labels = dictionary.preview;
-  const { resume, ready } = useResume();
-  const [url, setUrl] = useState<string | null>(null);
-  // The resume the shown PDF was built from. While it is not the current
+  const { resume } = useResume();
+  const [pages, setPages] = useState<string[]>([]);
+  // The resume the shown pages were made from. While it is not the current
   // one, a build is on its way.
   const [builtFrom, setBuiltFrom] = useState<Resume | null>(null);
   const [failed, setFailed] = useState(false);
@@ -27,22 +31,21 @@ export function Preview({ onBuilt }: PreviewProps) {
   const latest = useRef(0);
 
   useEffect(() => {
-    if (!ready) return;
-
     const build = ++latest.current;
 
     const timer = setTimeout(async () => {
       try {
-        // The PDF library is large, so it is loaded only here, in the browser.
-        const { buildPdfBlob } = await import('@/pdf/build');
+        // The PDF code is large, so it is loaded only here, in the browser.
+        const [{ buildPdfBlob }, { pdfToImages }] = await Promise.all([
+          import('@/pdf/build'),
+          import('@/pdf/raster'),
+        ]);
         const pdf = await buildPdfBlob(resume);
+        const images = await pdfToImages(pdf, { width: PAGE_WIDTH });
         if (build !== latest.current) return;
 
         onBuilt(pdf);
-        setUrl((old) => {
-          if (old) URL.revokeObjectURL(old);
-          return URL.createObjectURL(pdf);
-        });
+        setPages(images);
         setFailed(false);
       } catch (error) {
         console.error('[preview]', error);
@@ -53,27 +56,37 @@ export function Preview({ onBuilt }: PreviewProps) {
     }, DELAY);
 
     return () => clearTimeout(timer);
-  }, [resume, ready, onBuilt]);
+  }, [resume, onBuilt]);
+
+  const pageCount =
+    pages.length === 1
+      ? labels.onePage
+      : labels.pages.replace('{count}', String(pages.length));
 
   return (
     <section className="Preview">
       <div className="Preview__bar">
         <h2 className="Preview__title">{labels.title}</h2>
-        {builtFrom !== resume && (
-          <span className="Preview__status">{labels.rendering}</span>
-        )}
+        <span className="Preview__status">
+          {builtFrom !== resume
+            ? labels.rendering
+            : pages.length > 0 && pageCount}
+        </span>
       </div>
 
       {failed ? (
         <p className="Preview__error">{labels.error}</p>
       ) : (
-        url && (
-          <iframe
-            className="Preview__frame"
-            title={labels.title}
-            src={`${url}#toolbar=0&navpanes=0&view=FitH`}
-          />
-        )
+        <div className="Preview__pages">
+          {pages.map((page, index) => (
+            <img
+              key={index}
+              className="Preview__page"
+              src={page}
+              alt={`${labels.title} ${index + 1}`}
+            />
+          ))}
+        </div>
       )}
     </section>
   );

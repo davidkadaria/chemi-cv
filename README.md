@@ -27,8 +27,9 @@ vendor prefixes for the browsers listed in `package.json`.
 - `src/lib/store.tsx` keeps the document in React state and saves it to
   `localStorage`.
 - `src/pdf/` builds the PDF in the browser with
-  [react-pdf](https://react-pdf.org/). The preview shows the same file the
-  visitor downloads.
+  [react-pdf](https://react-pdf.org/). `raster.ts` turns its pages into
+  pictures with pdf.js: the preview and the template tiles show those, so
+  they match the file the visitor downloads.
 - `src/pdf/templates/` holds the templates. `Body.tsx` prints the entries of
   a section for all of them; a template brings its own layout and styles.
   The steps to add one are listed in `list.ts`.

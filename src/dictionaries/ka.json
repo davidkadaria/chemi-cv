@@ -123,7 +123,9 @@
   "preview": {
     "title": "გადახედვა",
     "rendering": "ახლდება…",
-    "error": "PDF-ის შექმნა ვერ მოხერხდა"
+    "error": "PDF-ის შექმნა ვერ მოხერხდა",
+    "onePage": "1 გვერდი",
+    "pages": "{count} გვერდი"
   },
   "templates": {
     "classic": {

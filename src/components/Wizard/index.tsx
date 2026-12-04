@@ -94,7 +94,9 @@ export function Wizard() {
           {step === 'template' && (
             <TemplatePicker
               value={meta.template}
+              language={meta.language}
               accent={meta.accent}
+              size="large"
               onChange={(template) => choose('template', template)}
             />
           )}
