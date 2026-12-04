@@ -1,0 +1,21 @@
+.LanguageSwitcher {
+    display: flex;
+    gap: var(--space-xs);
+}
+
+.LanguageSwitcher__link {
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    border-radius: var(--radius-sm);
+}
+
+.LanguageSwitcher__link:hover {
+    color: var(--color-text);
+}
+
+.LanguageSwitcher__link--active {
+    color: var(--color-accent);
+    font-weight: 600;
+    background: var(--color-bg);
+}

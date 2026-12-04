@@ -1,0 +1,15 @@
+/* The interface uses the same font files as the PDF, so the browser
+   downloads them only once. */
+@font-face {
+    font-family: 'FiraGO';
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/FiraGO-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'FiraGO';
+    font-weight: 600;
+    font-display: swap;
+    src: url('/fonts/FiraGO-SemiBold.ttf') format('truetype');
+}

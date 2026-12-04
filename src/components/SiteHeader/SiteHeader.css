@@ -1,0 +1,34 @@
+.SiteHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    height: var(--header-height);
+    padding: 0 var(--space-lg);
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.SiteHeader__logo {
+    font-size: var(--text-lg);
+    font-weight: 600;
+}
+
+.SiteHeader__logo-accent {
+    color: var(--color-accent);
+}
+
+.SiteHeader__tagline {
+    flex: 1;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+}
+
+@media (max-width: 576px) {
+    .SiteHeader {
+        padding: 0 var(--space-md);
+    }
+
+    .SiteHeader__tagline {
+        visibility: hidden;
+    }
+}

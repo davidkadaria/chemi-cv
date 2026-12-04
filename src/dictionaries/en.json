@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "title": "ChemiCV: free CV builder",
+    "description": "Build a CV in your browser and download it as a PDF. Free, no account, your data stays on your device."
+  },
+  "header": {
+    "tagline": "Free CV builder"
+  },
+  "toolbar": {
+    "download": "Download PDF",
+    "reset": "Load sample",
+    "clear": "Clear all"
+  },
+  "preview": {
+    "title": "Preview",
+    "rendering": "Updating…",
+    "error": "The PDF could not be built"
+  }
+}

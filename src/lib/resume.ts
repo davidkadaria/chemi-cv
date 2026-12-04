@@ -1,0 +1,110 @@
+// The resume document. It is the single source of truth: the editor changes
+// it, the templates only read it.
+
+export type ResumeLanguage = 'ka' | 'en';
+
+export type ResumeMeta = {
+  template: string;
+  language: ResumeLanguage;
+  accent: string;
+};
+
+export type Personal = {
+  fullName: string;
+  headline: string;
+  email: string;
+  phone: string;
+  location: string;
+};
+
+export type ResumeLink = {
+  id: string;
+  label: string;
+  url: string;
+};
+
+// Dates are kept as 'YYYY-MM' (or 'YYYY'); an empty end date with
+// `current: true` prints as "Present".
+export type DateRange = {
+  start: string;
+  end: string;
+  current: boolean;
+};
+
+export type ExperienceItem = DateRange & {
+  id: string;
+  position: string;
+  company: string;
+  location: string;
+  bullets: string[];
+};
+
+export type EducationItem = DateRange & {
+  id: string;
+  degree: string;
+  institution: string;
+  location: string;
+  details: string;
+};
+
+export type ProjectItem = {
+  id: string;
+  name: string;
+  tech: string;
+  link: string;
+  description: string;
+};
+
+export type SkillItem = {
+  id: string;
+  group: string;
+  skills: string;
+};
+
+export type LanguageItem = {
+  id: string;
+  language: string;
+  level: string;
+};
+
+// An entry of a section the user created. Every field is optional, so the
+// same shape fits certificates, awards, volunteering, hobbies and so on.
+export type CustomItem = {
+  id: string;
+  title: string;
+  subtitle: string;
+  date: string;
+  text: string;
+  bullets: string[];
+};
+
+type SectionBase = {
+  id: string;
+  heading: string;
+  visible: boolean;
+};
+
+export type Section =
+  | (SectionBase & { type: 'experience'; items: ExperienceItem[] })
+  | (SectionBase & { type: 'education'; items: EducationItem[] })
+  | (SectionBase & { type: 'projects'; items: ProjectItem[] })
+  | (SectionBase & { type: 'skills'; items: SkillItem[] })
+  | (SectionBase & { type: 'languages'; items: LanguageItem[] })
+  | (SectionBase & { type: 'custom'; items: CustomItem[] });
+
+export type SectionType = Section['type'];
+
+export type Resume = {
+  meta: ResumeMeta;
+  personal: Personal;
+  links: ResumeLink[];
+  summary: string;
+  sections: Section[];
+};
+
+let idCounter = 0;
+
+export function uid() {
+  idCounter += 1;
+  return `id_${Date.now().toString(36)}_${idCounter}`;
+}
