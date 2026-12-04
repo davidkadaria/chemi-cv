@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { Document, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
 import { latinUpper } from '../fonts';
 import { PDF_LABELS } from '../labels';
@@ -7,7 +8,7 @@ import type { TemplateProps } from './types';
 
 const INK = '#1a1a1a';
 const MUTED = '#555555';
-const SEPARATOR = '  ·  ';
+const SEPARATOR = '·';
 
 // Classic: one column, name on top, a thin rule under every heading.
 const styles = StyleSheet.create({
@@ -34,6 +35,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     color: MUTED,
+  },
+  separator: {
+    marginHorizontal: 5,
   },
   section: {
     marginTop: 14,
@@ -108,10 +112,12 @@ export function Classic({ resume }: TemplateProps) {
 
         <View style={styles.contact}>
           {contactParts(resume, styles.link).map((part, index) => (
-            <Text key={index}>
-              {index > 0 ? SEPARATOR : ''}
-              {part}
-            </Text>
+            <Fragment key={index}>
+              {index > 0 ? (
+                <Text style={styles.separator}>{SEPARATOR}</Text>
+              ) : null}
+              <Text>{part}</Text>
+            </Fragment>
           ))}
         </View>
 

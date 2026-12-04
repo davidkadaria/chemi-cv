@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { Document, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
 import { latinUpper } from '../fonts';
 import { PDF_LABELS } from '../labels';
@@ -7,7 +8,7 @@ import type { TemplateProps } from './types';
 
 const INK = '#1f2227';
 const MUTED = '#5b616e';
-const SEPARATOR = '   |   ';
+const SEPARATOR = '|';
 const SIDE = 40;
 const TOP = 34;
 
@@ -53,6 +54,9 @@ const styles = StyleSheet.create({
   },
   content: {
     paddingHorizontal: SIDE,
+  },
+  separator: {
+    marginHorizontal: 8,
   },
   section: {
     marginTop: 16,
@@ -147,10 +151,12 @@ export function Modern({ resume }: TemplateProps) {
           ) : null}
           <View style={styles.contact}>
             {contactParts(resume, styles.contactLink).map((part, index) => (
-              <Text key={index}>
-                {index > 0 ? SEPARATOR : ''}
-                {part}
-              </Text>
+              <Fragment key={index}>
+                {index > 0 ? (
+                  <Text style={styles.separator}>{SEPARATOR}</Text>
+                ) : null}
+                <Text>{part}</Text>
+              </Fragment>
             ))}
           </View>
         </View>

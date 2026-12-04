@@ -13,8 +13,8 @@ type TemplatePickerProps = {
   // The pictures show the sample resume in this language and colour.
   language: ResumeLanguage;
   accent: string;
-  // Large pictures for the wizard, small ones for the settings card.
-  size?: 'small' | 'large';
+  // 'grid' puts the tiles side by side, 'list' one under another.
+  layout?: 'grid' | 'list';
 };
 
 // One tile for every template: a picture of the sample resume printed with
@@ -24,12 +24,12 @@ export function TemplatePicker({
   onChange,
   language,
   accent,
-  size = 'small',
+  layout = 'grid',
 }: TemplatePickerProps) {
   const { dictionary } = useDictionary();
 
   return (
-    <div className={`TemplatePicker TemplatePicker--${size}`}>
+    <div className={`TemplatePicker TemplatePicker--${layout}`}>
       {TEMPLATE_IDS.map((id) => (
         <button
           key={id}
@@ -42,7 +42,14 @@ export function TemplatePicker({
           aria-pressed={id === value}
           onClick={() => onChange(id)}
         >
-          <Thumbnail template={id} language={language} accent={accent} />
+          <span className="TemplatePicker__thumbnail">
+            <TemplateThumbnail
+              template={id}
+              language={language}
+              accent={accent}
+              width={320}
+            />
+          </span>
           <span className="TemplatePicker__text">
             <span className="TemplatePicker__title">
               {dictionary.templates[id].name}
@@ -57,13 +64,21 @@ export function TemplatePicker({
   );
 }
 
-type ThumbnailProps = {
+type TemplateThumbnailProps = {
   template: string;
   language: ResumeLanguage;
   accent: string;
+  // Width of the picture in pixels. The box itself fills its parent.
+  width: number;
 };
 
-function Thumbnail({ template, language, accent }: ThumbnailProps) {
+// A picture of the sample resume printed with one template.
+export function TemplateThumbnail({
+  template,
+  language,
+  accent,
+  width,
+}: TemplateThumbnailProps) {
   const [picture, setPicture] = useState<string | null>(null);
 
   useEffect(() => {
@@ -72,7 +87,7 @@ function Thumbnail({ template, language, accent }: ThumbnailProps) {
     // The PDF code is large, so it is loaded only here, in the browser.
     import('@/pdf/thumbnail')
       .then(({ templateThumbnail }) =>
-        templateThumbnail({ template, language, accent }),
+        templateThumbnail({ template, language, accent }, width),
       )
       .then((url) => {
         if (current) setPicture(url);
@@ -82,7 +97,7 @@ function Thumbnail({ template, language, accent }: ThumbnailProps) {
     return () => {
       current = false;
     };
-  }, [template, language, accent]);
+  }, [template, language, accent, width]);
 
   return (
     <span className="TemplatePicker__page">
