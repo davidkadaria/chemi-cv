@@ -8,14 +8,14 @@ function sampleEn(): Resume {
   return {
     meta: { template: 'classic', language: 'en', accent: '#1f3a5f' },
     personal: {
-      fullName: 'Nino Beridze',
+      fullName: 'Name Surname',
       headline: 'Marketing Specialist',
-      email: 'nino.beridze@example.com',
-      phone: '+995 555 12 34 56',
+      email: 'name.surname@example.com',
+      phone: '+995 555 00 00 00',
       location: 'Tbilisi, Georgia',
     },
     links: [
-      { id: uid(), label: 'LinkedIn', url: 'linkedin.com/in/nino-beridze' },
+      { id: uid(), label: 'LinkedIn', url: 'linkedin.com/in/name-surname' },
     ],
     summary:
       'Marketing specialist with **four years** of experience in digital campaigns and content. I plan campaigns from the brief to the report and like decisions that rest on numbers.',
@@ -126,14 +126,14 @@ function sampleKa(): Resume {
   return {
     meta: { template: 'classic', language: 'ka', accent: '#1f3a5f' },
     personal: {
-      fullName: 'ნინო ბერიძე',
+      fullName: 'სახელი გვარი',
       headline: 'მარკეტინგის სპეციალისტი',
-      email: 'nino.beridze@example.com',
-      phone: '+995 555 12 34 56',
+      email: 'name.surname@example.com',
+      phone: '+995 555 00 00 00',
       location: 'თბილისი, საქართველო',
     },
     links: [
-      { id: uid(), label: 'LinkedIn', url: 'linkedin.com/in/nino-beridze' },
+      { id: uid(), label: 'LinkedIn', url: 'linkedin.com/in/name-surname' },
     ],
     summary:
       'მარკეტინგის სპეციალისტი ციფრული კამპანიებისა და კონტენტის მიმართულებით **ოთხწლიანი** გამოცდილებით. კამპანიებს ვგეგმავ დავალებიდან ანგარიშამდე და ვამჯობინებ გადაწყვეტილებებს, რომლებიც მონაცემებს ეფუძნება.',
