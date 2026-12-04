@@ -64,17 +64,16 @@
     background: var(--color-accent-hover);
 }
 
+/* The second action is a quieter button, not an underlined link. */
 .About__link {
+    padding: calc(var(--space-sm) - 1.5px) var(--space-lg);
     font-weight: 600;
-    color: var(--color-text);
-    text-decoration: underline;
-    text-decoration-color: var(--color-marker);
-    text-decoration-thickness: 3px;
-    text-underline-offset: 3px;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-pill);
 }
 
 .About__link:hover {
-    text-decoration-color: var(--color-text);
+    border-color: var(--color-text);
 }
 
 @media (min-width: 768px) {
