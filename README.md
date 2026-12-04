@@ -43,3 +43,15 @@ vendor prefixes for the browsers listed in `package.json`.
 
 The PDF and the interface use [FiraGO](https://bboxtype.com/typefaces/FiraGO/),
 licensed under the SIL Open Font License (`public/fonts/OFL.txt`).
+
+The files in `public/fonts` are subsets: they keep the Latin, Greek, Cyrillic
+and Georgian letters, punctuation and common symbols, which makes them less
+than half the size. The TTF files are for the PDF, the WOFF2 files for the
+interface. They were made from the original FiraGO 1.001 files with
+[fonttools](https://github.com/fonttools/fonttools):
+
+```bash
+pyftsubset FiraGO-Regular.ttf --layout-features='*' --name-IDs='*' \
+  --unicodes="U+0020-007E,U+00A0-024F,U+0300-036F,U+0370-03FF,U+0400-052F,U+10A0-10FF,U+1C90-1CBF,U+2D00-2D2F,U+2000-206F,U+20A0-20BF,U+2100-214F,U+2190-21FF,U+2200-222F,U+25A0-25FF,U+2713-2714"
+# add --flavor=woff2 for the WOFF2 files
+```
