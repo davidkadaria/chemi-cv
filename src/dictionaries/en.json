@@ -4,7 +4,9 @@
     "description": "Build a CV in your browser and download it as a PDF. Free, no account, your data stays on your device."
   },
   "header": {
-    "tagline": "Free CV builder"
+    "tagline": "Free CV builder",
+    "toLight": "Switch to the light theme",
+    "toDark": "Switch to the dark theme"
   },
   "tabs": {
     "edit": "Edit",

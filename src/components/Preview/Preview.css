@@ -11,7 +11,7 @@
     align-items: center;
     justify-content: space-between;
     padding: var(--space-sm) var(--space-lg);
-    color: var(--color-on-accent);
+    color: #ffffff;
 }
 
 .Preview__title {
@@ -32,5 +32,5 @@
 
 .Preview__error {
     padding: var(--space-lg);
-    color: var(--color-on-accent);
+    color: #ffffff;
 }

@@ -1,0 +1,13 @@
+.ThemeToggle {
+    display: flex;
+    padding: var(--space-sm);
+    color: var(--color-muted);
+    background: none;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+}
+
+.ThemeToggle:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+}

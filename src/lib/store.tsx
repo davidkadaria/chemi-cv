@@ -67,8 +67,12 @@ function loadSaved(): Resume | null {
   }
 }
 
-function start(language: ResumeLanguage): State {
-  return { resume: sampleResume(language), ready: false };
+// A new visitor starts with the English sample, whatever the language of
+// the interface: most resumes are written in English.
+const DEFAULT_LANGUAGE: ResumeLanguage = 'en';
+
+function start(): State {
+  return { resume: sampleResume(DEFAULT_LANGUAGE), ready: false };
 }
 
 type ResumeStore = {
@@ -84,13 +88,11 @@ type ResumeStore = {
 const ResumeContext = createContext<ResumeStore | null>(null);
 
 type ResumeProviderProps = {
-  // Language of the first resume a new visitor sees.
-  language: ResumeLanguage;
   children: ReactNode;
 };
 
-export function ResumeProvider({ language, children }: ResumeProviderProps) {
-  const [{ resume, ready }, dispatch] = useReducer(reducer, language, start);
+export function ResumeProvider({ children }: ResumeProviderProps) {
+  const [{ resume, ready }, dispatch] = useReducer(reducer, null, start);
 
   // localStorage exists only in the browser, so it is read after the first
   // render. Until then nothing is saved, or the sample would overwrite it.

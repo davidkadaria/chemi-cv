@@ -25,7 +25,7 @@ export function Builder({ lang, dictionary }: BuilderProps) {
 
   return (
     <DictionaryProvider lang={lang} dictionary={dictionary}>
-      <ResumeProvider language={lang}>
+      <ResumeProvider>
         <main className={`Builder Builder--${view}`}>
           <Toolbar pdf={pdf} />
 
