@@ -1,17 +1,27 @@
 import { isResume } from './factory';
 import type { Resume } from './resume';
 
-// 'Name Surname' -> 'Name_Surname'
+// Splits a text into its words: runs of letters and digits, in any script.
+function words(text: string) {
+  return text.match(/[\p{L}\p{N}]+/gu) ?? [];
+}
+
+// The name of a saved file, without its ending: the full name as it is
+// written, then the position in snake case.
+// 'Name Surname', 'Marketing Specialist' -> 'Name_Surname_marketing_specialist'
 function baseName(resume: Resume) {
-  return resume.personal.fullName.trim().replace(/\s+/g, '_') || 'resume';
+  const name = words(resume.personal.fullName);
+  const position = words(resume.personal.headline.toLowerCase());
+
+  return [...name, ...position].join('_') || 'resume';
 }
 
 export function pdfFilename(resume: Resume) {
-  return `${baseName(resume)}_CV.pdf`;
+  return `${baseName(resume)}.pdf`;
 }
 
 export function dataFilename(resume: Resume) {
-  return `${baseName(resume)}_CV.json`;
+  return `${baseName(resume)}.json`;
 }
 
 // Hands a file to the browser to save, as a download.
