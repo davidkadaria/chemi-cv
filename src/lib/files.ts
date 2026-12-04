@@ -1,19 +1,14 @@
 import { isResume } from './factory';
 import type { Resume } from './resume';
 
-// Splits a text into its words: runs of letters and digits, in any script.
-function words(text: string) {
-  return text.match(/[\p{L}\p{N}]+/gu) ?? [];
-}
-
 // The name of a saved file, without its ending: the full name as it is
-// written, then the position in snake case.
-// 'Name Surname', 'Marketing Specialist' -> 'Name_Surname_marketing_specialist'
+// written, in its own script, then 'CV'.
+// 'Name Surname' -> 'Name_Surname_CV', 'სახელი გვარი' -> 'სახელი_გვარი_CV'
 function baseName(resume: Resume) {
-  const name = words(resume.personal.fullName);
-  const position = words(resume.personal.headline.toLowerCase());
+  // Words are runs of letters and digits, in any script.
+  const name = resume.personal.fullName.match(/[\p{L}\p{N}]+/gu) ?? [];
 
-  return [...name, ...position].join('_') || 'resume';
+  return [...name, 'CV'].join('_');
 }
 
 export function pdfFilename(resume: Resume) {
