@@ -18,8 +18,8 @@
     --color-warning: #a8590a;
     --color-danger: #b42318;
 
-    /* Where the highlighter band starts behind a line of text. */
-    --marker-from: 58%;
+    /* The band the highlighter leaves behind a title. */
+    --color-marker-band: #ffd84a;
 
     /* Spacing */
     --space-xs: 4px;
@@ -63,8 +63,9 @@
     --color-warning: #ffb454;
     --color-danger: #ff8a80;
 
-    /* On a dark sheet the band is a thin line, so light text stays clear. */
-    --marker-from: 90%;
+    /* Yellow behind light text is hard to read and a thin line under it
+       looks like a link, so titles carry no mark on a dark sheet. */
+    --color-marker-band: transparent;
 
     --shadow-sheet: 0 8px 24px rgba(0, 0, 0, 0.35);
 }

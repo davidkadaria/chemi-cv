@@ -32,10 +32,7 @@
 .Card__title-text,
 .Card__title--input {
     padding: 0 3px;
-    background: linear-gradient(
-        transparent var(--marker-from),
-        var(--color-marker) var(--marker-from)
-    );
+    background: linear-gradient(transparent 55%, var(--color-marker-band) 55%);
 }
 
 .Card__title--input {
