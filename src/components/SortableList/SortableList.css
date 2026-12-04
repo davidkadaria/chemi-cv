@@ -1,0 +1,34 @@
+.SortableList__row {
+    position: relative;
+}
+
+/* The row being dragged floats above the others. */
+.SortableList__row--dragging {
+    z-index: 10;
+    opacity: 0.75;
+}
+
+.SortableList__handle {
+    display: flex;
+    padding: 6px;
+    color: var(--color-muted);
+    background: none;
+    border: 0;
+    border-radius: var(--radius-sm);
+    cursor: grab;
+    /* Without this a finger would scroll the page and not drag the row. */
+    touch-action: none;
+}
+
+.SortableList__handle:hover {
+    color: var(--color-text);
+}
+
+.SortableList__handle:active {
+    cursor: grabbing;
+}
+
+/* The grip is made of dots, which need a thicker line to be seen. */
+.SortableList__handle .Icon {
+    stroke-width: 3;
+}

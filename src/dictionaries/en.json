@@ -53,7 +53,8 @@
     "open": "Open",
     "close": "Close",
     "confirmRemove": "Delete this section and everything in it?",
-    "empty": "Nothing here yet."
+    "empty": "Nothing here yet.",
+    "drag": "Drag to reorder"
   },
   "addSection": {
     "title": "Add a section",

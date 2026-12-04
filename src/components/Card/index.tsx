@@ -10,6 +10,8 @@ type CardProps = {
   title: string;
   // When given, the title can be edited in place.
   onRename?: (title: string) => void;
+  // The button the card is dragged by, shown first in the header.
+  handle?: ReactNode;
   // Buttons shown in the header, after the title.
   actions?: ReactNode;
   // A hidden section is shown paler.
@@ -21,6 +23,7 @@ type CardProps = {
 export function Card({
   title,
   onRename,
+  handle,
   actions,
   muted = false,
   children,
@@ -33,6 +36,7 @@ export function Card({
   return (
     <section className={muted ? 'Card Card--muted' : 'Card'}>
       <header className="Card__header">
+        {handle}
         <button
           type="button"
           className={open ? 'Card__button Card__button--open' : 'Card__button'}

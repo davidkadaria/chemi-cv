@@ -6,12 +6,13 @@ import { LinksCard } from '../LinksCard';
 import { PersonalCard } from '../PersonalCard';
 import { SectionCard } from '../SectionCard';
 import { SettingsCard } from '../SettingsCard';
+import { SortableList } from '../SortableList';
 import { SummaryCard } from '../SummaryCard';
 import './Editor.css';
 
 // The form: every card changes one part of the resume.
 export function Editor() {
-  const { resume } = useResume();
+  const { resume, set } = useResume();
 
   return (
     <div className="Editor">
@@ -19,9 +20,14 @@ export function Editor() {
       <PersonalCard />
       <LinksCard />
       <SummaryCard />
-      {resume.sections.map((section, index) => (
-        <SectionCard key={section.id} section={section} index={index} />
-      ))}
+      <SortableList
+        items={resume.sections}
+        onChange={(sections) => set(['sections'], sections)}
+      >
+        {(section, index, handle) => (
+          <SectionCard section={section} index={index} handle={handle} />
+        )}
+      </SortableList>
       <AddSection />
     </div>
   );

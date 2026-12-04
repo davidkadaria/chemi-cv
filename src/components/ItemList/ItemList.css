@@ -18,8 +18,11 @@
 
 .ItemList__actions {
     display: flex;
-    justify-content: flex-end;
-    margin-right: calc(var(--space-sm) * -1);
+    margin: 0 calc(var(--space-sm) * -1);
+}
+
+.ItemList__spacer {
+    flex: 1;
 }
 
 .ItemList__actions .Card__button:hover:not(:disabled) {

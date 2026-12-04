@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { useDictionary } from '@/lib/dictionary';
 import { moveItem, removeItem } from '@/lib/list';
 import type { Section } from '@/lib/resume';
@@ -11,10 +12,12 @@ import { ItemEditor } from '../ItemEditor';
 type SectionCardProps = {
   section: Section;
   index: number;
+  // The button the card is dragged by.
+  handle: ReactNode;
 };
 
 // One section of the resume: its title, its place, and its entries.
-export function SectionCard({ section, index }: SectionCardProps) {
+export function SectionCard({ section, index, handle }: SectionCardProps) {
   const { dictionary } = useDictionary();
   const { resume, set } = useResume();
   const labels = dictionary.section;
@@ -58,6 +61,7 @@ export function SectionCard({ section, index }: SectionCardProps) {
     <Card
       title={section.heading}
       onRename={(value) => set(['sections', index, 'heading'], value)}
+      handle={handle}
       actions={actions}
       muted={!section.visible}
     >
