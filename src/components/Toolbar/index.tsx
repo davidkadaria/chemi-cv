@@ -2,6 +2,8 @@
 
 import { useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
+import { checkResume } from '@/lib/ats';
+import type { AtsReport } from '@/lib/ats';
 import { useDictionary } from '@/lib/dictionary';
 import {
   dataFilename,
@@ -10,6 +12,7 @@ import {
   saveFile,
 } from '@/lib/files';
 import { useResume } from '@/lib/store';
+import { AtsDialog } from '../AtsDialog';
 import { Icon } from '../Icon';
 import './Toolbar.css';
 
@@ -23,6 +26,7 @@ export function Toolbar({ pdf }: ToolbarProps) {
   const labels = dictionary.toolbar;
   const fileInput = useRef<HTMLInputElement>(null);
   const [error, setError] = useState('');
+  const [report, setReport] = useState<AtsReport | null>(null);
 
   function exportData() {
     const json = JSON.stringify(resume, null, 2);
@@ -43,6 +47,13 @@ export function Toolbar({ pdf }: ToolbarProps) {
     setError(saved ? '' : labels.importError);
   }
 
+  async function runAtsCheck() {
+    if (!pdf) return;
+    // The PDF reader is large, so it is loaded only when it is needed.
+    const { pdfToText } = await import('@/pdf/text');
+    setReport(checkResume(await pdfToText(pdf), resume));
+  }
+
   return (
     <div className="Toolbar">
       <button type="button" className="Toolbar__button" onClick={openWizard}>
@@ -61,6 +72,15 @@ export function Toolbar({ pdf }: ToolbarProps) {
       </button>
       <button
         type="button"
+        className="Toolbar__button Toolbar__button--check"
+        disabled={!pdf}
+        onClick={runAtsCheck}
+      >
+        <Icon name="check" />
+        {dictionary.ats.button}
+      </button>
+      <button
+        type="button"
         className="Toolbar__button Toolbar__button--primary"
         disabled={!pdf}
         onClick={() => pdf && saveFile(pdf, pdfFilename(resume))}
@@ -75,6 +95,7 @@ export function Toolbar({ pdf }: ToolbarProps) {
         hidden
         onChange={importData}
       />
+      <AtsDialog report={report} onClose={() => setReport(null)} />
       {error && (
         <p className="Toolbar__error" role="alert">
           {error}

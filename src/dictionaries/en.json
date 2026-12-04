@@ -202,5 +202,34 @@
     ],
     "start": "Build my CV",
     "source": "Source code on GitHub"
+  },
+  "ats": {
+    "button": "ATS check",
+    "title": "ATS check",
+    "close": "Close",
+    "explain": "Employers often sort applications with software (an ATS) before a person reads them. This reads your PDF back the way such software does and shows what it could find. It is a set of simple rules, not a real ATS.",
+    "found": "Found: {value}",
+    "notFound": "Not found",
+    "points": "{value} pts",
+    "adviceTitle": "Suggestions",
+    "checks": {
+      "text": "The PDF contains real text",
+      "name": "Your name is near the top",
+      "email": "An email address can be read",
+      "phone": "A phone number can be read",
+      "headings": "Standard headings stand on their own line: Experience, Education, Skills",
+      "dates": "Dates can be read",
+      "bullets": "Your work is described in points"
+    },
+    "units": {
+      "text": "{value} characters",
+      "dates": "{value} years",
+      "bullets": "{value} points"
+    },
+    "advice": {
+      "pages": "The CV is longer than two pages. Most employers prefer one or two.",
+      "summary": "There is no \"About me\" text. Two or three sentences on top help a reader place you.",
+      "shortBullets": "Some points are very short. Say what you did and what came of it."
+    }
   }
 }

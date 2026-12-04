@@ -14,6 +14,7 @@
     --color-accent-soft: rgba(10, 125, 92, 0.1);
     --color-on-accent: #ffffff;
     --color-danger: #b42318;
+    --color-warning: #b54708;
     --color-preview-bg: #5a5d65;
 
     /* Spacing */
@@ -53,5 +54,6 @@
     --color-accent-soft: rgba(53, 196, 151, 0.14);
     --color-on-accent: #0c1f18;
     --color-danger: #f97066;
+    --color-warning: #fdb022;
     --color-preview-bg: #1a1b1e;
 }

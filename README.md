@@ -37,6 +37,8 @@ vendor prefixes for the browsers listed in `package.json`.
   language, template and colour of the resume before the editor opens.
 - `src/components/Editor` is the form. Each card in it changes one part of
   the document; `ItemEditor` holds the fields of every section type.
+- `src/lib/ats.ts` scores how well software can read the PDF. It works on
+  the text that `src/pdf/text.ts` reads back from the finished file.
 - `src/dictionaries/` holds the texts of the interface in both languages.
 
 ## Address of the site

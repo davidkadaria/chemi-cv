@@ -53,9 +53,13 @@
 }
 
 @media (min-width: 576px) {
+    /* The two buttons about the finished PDF sit on the right. */
+    .Toolbar__button--check {
+        margin-left: auto;
+    }
+
     .Toolbar__button--primary {
         flex: none;
-        margin-left: auto;
     }
 }
 

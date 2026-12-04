@@ -1,16 +1,7 @@
 // Turns the pages of a PDF into pictures, with pdf.js. The preview and the
 // template tiles show these pictures, so they look the same in every
 // browser, phones included.
-
-// Loaded on first use: the library is large and only the browser needs it.
-async function loadPdfJs() {
-  const pdfjs = await import('pdfjs-dist');
-  pdfjs.GlobalWorkerOptions.workerSrc = new URL(
-    'pdfjs-dist/build/pdf.worker.min.mjs',
-    import.meta.url,
-  ).toString();
-  return pdfjs;
-}
+import { loadPdfJs } from './pdfjs';
 
 type RasterOptions = {
   // Width of every picture, in pixels.
