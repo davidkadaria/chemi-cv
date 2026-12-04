@@ -16,6 +16,8 @@ type CardProps = {
   actions?: ReactNode;
   // A hidden section is shown paler.
   muted?: boolean;
+  // Cards start closed, so the form is short enough to take in at once.
+  defaultOpen?: boolean;
   children: ReactNode;
 };
 
@@ -26,11 +28,12 @@ export function Card({
   handle,
   actions,
   muted = false,
+  defaultOpen = false,
   children,
 }: CardProps) {
   const { dictionary } = useDictionary();
   const labels = dictionary.section;
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(defaultOpen);
   const toggleLabel = open ? labels.close : labels.open;
 
   return (
@@ -61,7 +64,8 @@ export function Card({
             <span className="Card__spacer" />
           </>
         ) : (
-          <h2 className="Card__title">
+          // A click on the title opens and closes the card, like the arrow.
+          <h2 className="Card__title" onClick={() => setOpen(!open)}>
             <span className="Card__title-text">{title}</span>
           </h2>
         )}

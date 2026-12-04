@@ -50,6 +50,10 @@
     outline-offset: 2px;
 }
 
+h2.Card__title {
+    cursor: pointer;
+}
+
 .Card__spacer {
     flex: 1;
 }

@@ -48,12 +48,23 @@ export function newItem(type: SectionType): Section['items'][number] {
   }
 }
 
+// Sections added during this visit. Their cards open at once, ready to be
+// filled in; the others start closed.
+const added = new Set<string>();
+
+export function isJustAdded(id: string) {
+  return added.has(id);
+}
+
 export function newSection(
   type: SectionType,
   language: ResumeLanguage,
 ): Section {
+  const id = uid();
+  added.add(id);
+
   return {
-    id: uid(),
+    id,
     type,
     heading: SECTION_HEADINGS[type][language],
     visible: true,

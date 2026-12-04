@@ -17,7 +17,7 @@ export function PersonalCard() {
     set(['personal', key], value);
 
   return (
-    <Card title={labels.title}>
+    <Card title={labels.title} defaultOpen>
       <div className="PersonalCard">
         <TextField
           label={labels.fullName}

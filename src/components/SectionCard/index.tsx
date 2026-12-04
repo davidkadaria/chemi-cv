@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { useDictionary } from '@/lib/dictionary';
+import { isJustAdded } from '@/lib/factory';
 import { moveItem, removeItem } from '@/lib/list';
 import type { Section } from '@/lib/resume';
 import { useResume } from '@/lib/store';
@@ -64,6 +65,7 @@ export function SectionCard({ section, index, handle }: SectionCardProps) {
       handle={handle}
       actions={actions}
       muted={!section.visible}
+      defaultOpen={isJustAdded(section.id)}
     >
       <ItemEditor section={section} index={index} />
     </Card>
