@@ -3,7 +3,9 @@ import { Link, Text, View } from '@react-pdf/renderer';
 import type { Style } from '@react-pdf/types';
 import type { Resume, Section } from '@/lib/resume';
 import { ensureUrl, formatRange, joinParts } from '@/lib/format';
+import { detectPlatform, displayUrl } from '@/lib/platform';
 import { PDF_LABELS } from '../labels';
+import { LinkIcon } from '../LinkIcon';
 import { Rich } from '../Rich';
 
 // Every template prints the entries of a section through this file, so the
@@ -17,6 +19,7 @@ export type BodyStyles = Record<
   | 'itemSub'
   | 'body'
   | 'link'
+  | 'bullets'
   | 'bulletRow'
   | 'bulletDot'
   | 'bulletText'
@@ -24,6 +27,13 @@ export type BodyStyles = Record<
   | 'skillGroup',
   Style
 >;
+
+// The space between entries is set as a top margin. The first entry of a
+// section has nothing above it to keep away from, so it gets none: the gap
+// under a heading is then the same in every section.
+function entryStyle(style: Style, index: number): Style {
+  return index === 0 ? { ...style, marginTop: 0 } : style;
+}
 
 type ItemHeaderProps = {
   title: string;
@@ -46,14 +56,19 @@ type BulletsProps = {
 };
 
 function Bullets({ bullets, styles }: BulletsProps) {
-  return bullets
-    .filter((bullet) => bullet.trim())
-    .map((bullet, index) => (
-      <View key={index} style={styles.bulletRow}>
-        <Text style={styles.bulletDot}>•</Text>
-        <Rich style={styles.bulletText}>{bullet}</Rich>
-      </View>
-    ));
+  const filled = bullets.filter((bullet) => bullet.trim());
+  if (filled.length === 0) return null;
+
+  return (
+    <View style={styles.bullets}>
+      {filled.map((bullet, index) => (
+        <View key={index} style={styles.bulletRow}>
+          <Text style={styles.bulletDot}>•</Text>
+          <Rich style={styles.bulletText}>{bullet}</Rich>
+        </View>
+      ))}
+    </View>
+  );
 }
 
 type SectionBodyProps = {
@@ -68,8 +83,8 @@ export function SectionBody({ section, resume, styles }: SectionBodyProps) {
 
   switch (section.type) {
     case 'experience':
-      return section.items.map((item) => (
-        <View key={item.id} style={styles.item} wrap={false}>
+      return section.items.map((item, index) => (
+        <View key={item.id} style={entryStyle(styles.item, index)} wrap={false}>
           <ItemHeader
             title={item.position}
             date={formatRange(item, language, labels.present)}
@@ -83,8 +98,8 @@ export function SectionBody({ section, resume, styles }: SectionBodyProps) {
       ));
 
     case 'education':
-      return section.items.map((item) => (
-        <View key={item.id} style={styles.item} wrap={false}>
+      return section.items.map((item, index) => (
+        <View key={item.id} style={entryStyle(styles.item, index)} wrap={false}>
           <ItemHeader
             title={item.degree}
             date={formatRange(item, language, labels.present)}
@@ -100,8 +115,8 @@ export function SectionBody({ section, resume, styles }: SectionBodyProps) {
       ));
 
     case 'projects':
-      return section.items.map((item) => (
-        <View key={item.id} style={styles.item} wrap={false}>
+      return section.items.map((item, index) => (
+        <View key={item.id} style={entryStyle(styles.item, index)} wrap={false}>
           <ItemHeader title={item.name} date={item.tech} styles={styles} />
           {item.link ? (
             <Link src={ensureUrl(item.link)} style={styles.link}>
@@ -115,8 +130,8 @@ export function SectionBody({ section, resume, styles }: SectionBodyProps) {
       ));
 
     case 'skills':
-      return section.items.map((item) => (
-        <Text key={item.id} style={styles.skillRow}>
+      return section.items.map((item, index) => (
+        <Text key={item.id} style={entryStyle(styles.skillRow, index)}>
           {item.group ? (
             <Text style={styles.skillGroup}>{item.group}: </Text>
           ) : null}
@@ -137,8 +152,8 @@ export function SectionBody({ section, resume, styles }: SectionBodyProps) {
       );
 
     case 'custom':
-      return section.items.map((item) => (
-        <View key={item.id} style={styles.item} wrap={false}>
+      return section.items.map((item, index) => (
+        <View key={item.id} style={entryStyle(styles.item, index)} wrap={false}>
           {item.title ? (
             <ItemHeader title={item.title} date={item.date} styles={styles} />
           ) : null}
@@ -159,9 +174,9 @@ export function printedSections(resume: Resume) {
   );
 }
 
-// The contact line: location, phone, email, links.
+// The contact line: location, phone, email.
 export function contactParts(resume: Resume, linkStyle: Style) {
-  const { personal, links } = resume;
+  const { personal } = resume;
   const parts: ReactNode[] = [personal.location, personal.phone].filter(
     (part) => part.trim(),
   );
@@ -173,13 +188,54 @@ export function contactParts(resume: Resume, linkStyle: Style) {
       </Link>,
     );
   }
-  for (const link of links) {
-    if (!link.url.trim()) continue;
-    parts.push(
-      <Link src={ensureUrl(link.url)} style={linkStyle}>
-        {link.url}
-      </Link>,
-    );
-  }
   return parts;
+}
+
+type LinksProps = {
+  resume: Resume;
+  color: string;
+  // Size of the text and of the icons, in points.
+  size: number;
+};
+
+// The links of the resume in a row, each with the icon of its site.
+export function Links({ resume, color, size }: LinksProps) {
+  const links = resume.links.filter((link) => link.url.trim());
+  if (links.length === 0) return null;
+
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
+      {links.map((link) => (
+        <View
+          key={link.id}
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            marginRight: 14,
+            marginTop: 6,
+          }}
+        >
+          <LinkIcon
+            platform={detectPlatform(link.url)}
+            color={color}
+            size={size}
+          />
+          <Link
+            src={ensureUrl(link.url)}
+            style={{
+              marginLeft: 4,
+              fontSize: size,
+              // One line high, so the icon is centred on the letters and
+              // not on the taller line box of the page.
+              lineHeight: 1,
+              color,
+              textDecoration: 'none',
+            }}
+          >
+            {displayUrl(link.url)}
+          </Link>
+        </View>
+      ))}
+    </View>
+  );
 }

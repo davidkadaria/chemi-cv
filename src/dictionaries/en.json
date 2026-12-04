@@ -36,9 +36,9 @@
   },
   "links": {
     "title": "Links",
-    "label": "Name",
     "url": "Address",
-    "add": "Add a link"
+    "add": "Add a link",
+    "hint": "LinkedIn, GitHub and other known sites get their icon in the CV."
   },
   "summary": {
     "title": "About me",

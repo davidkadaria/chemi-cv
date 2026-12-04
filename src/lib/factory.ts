@@ -11,7 +11,7 @@ import type {
 // Empty entries and sections, ready to be filled in the editor.
 
 export function newLink(): ResumeLink {
-  return { id: uid(), label: '', url: '' };
+  return { id: uid(), url: '' };
 }
 
 export function newItem(type: SectionType): Section['items'][number] {

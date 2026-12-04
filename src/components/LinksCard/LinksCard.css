@@ -1,0 +1,4 @@
+.LinksCard__hint {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+}

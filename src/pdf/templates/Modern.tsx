@@ -4,46 +4,50 @@ import { isLight } from '@/lib/color';
 import { latinUpper } from '../fonts';
 import { PDF_LABELS } from '../labels';
 import { Rich } from '../Rich';
-import { SectionBody, contactParts, printedSections } from './Body';
+import { Links, SectionBody, contactParts, printedSections } from './Body';
 import type { TemplateProps } from './types';
 
 const INK = '#1f2227';
 const MUTED = '#5b616e';
 const SEPARATOR = '|';
-const SIDE = 40;
-const TOP = 34;
+const SIDE = 42;
+const TOP = 36;
 
 // Modern: a coloured band with the name on top, headings in the same colour
 // with a short bar beside them.
+//
+// Spacing follows one scale, from small to large: between the lines of a
+// text, between points, between the parts of an entry, between entries,
+// between sections.
 const styles = StyleSheet.create({
   page: {
     // The band cancels the top padding on the first page; later pages keep it.
     paddingTop: TOP,
-    paddingBottom: 34,
+    paddingBottom: 36,
     fontFamily: 'FiraGO',
     fontSize: 9.5,
-    lineHeight: 1.4,
+    lineHeight: 1.5,
     color: INK,
   },
   band: {
     marginTop: -TOP,
-    paddingTop: 30,
-    paddingBottom: 20,
+    paddingTop: 32,
+    paddingBottom: 24,
     paddingHorizontal: SIDE,
   },
   name: {
-    fontSize: 24,
+    fontSize: 25,
     fontWeight: 700,
     lineHeight: 1.2,
   },
   headline: {
-    marginTop: 2,
-    fontSize: 11.5,
+    marginTop: 3,
+    fontSize: 12,
     fontWeight: 500,
     opacity: 0.9,
   },
   contact: {
-    marginTop: 10,
+    marginTop: 12,
     flexDirection: 'row',
     flexWrap: 'wrap',
     fontSize: 9,
@@ -51,42 +55,46 @@ const styles = StyleSheet.create({
   contactLink: {
     textDecoration: 'none',
   },
+  separator: {
+    marginHorizontal: 8,
+    opacity: 0.6,
+  },
   content: {
     paddingHorizontal: SIDE,
   },
-  separator: {
-    marginHorizontal: 8,
-  },
   section: {
-    marginTop: 16,
+    marginTop: 20,
   },
   headingRow: {
-    marginBottom: 7,
+    marginBottom: 9,
     flexDirection: 'row',
     alignItems: 'center',
   },
   headingBar: {
     width: 14,
     height: 3,
-    marginRight: 6,
+    marginRight: 7,
   },
   heading: {
     fontSize: 10.5,
     fontWeight: 700,
-    letterSpacing: 0.8,
+    letterSpacing: 0.9,
+    lineHeight: 1.3,
   },
   item: {
-    marginBottom: 8,
+    marginTop: 12,
   },
   itemHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    alignItems: 'baseline',
   },
   itemTitle: {
     flex: 1,
     paddingRight: 8,
     fontSize: 10.5,
     fontWeight: 700,
+    lineHeight: 1.35,
   },
   itemDate: {
     fontSize: 9,
@@ -94,28 +102,32 @@ const styles = StyleSheet.create({
     color: MUTED,
   },
   itemSub: {
+    marginTop: 1,
     fontWeight: 500,
     color: MUTED,
   },
   body: {
-    marginTop: 2,
+    marginTop: 5,
   },
   link: {
     color: MUTED,
     textDecoration: 'none',
   },
+  bullets: {
+    marginTop: 3,
+  },
   bulletRow: {
-    marginTop: 2,
+    marginTop: 3,
     flexDirection: 'row',
   },
   bulletDot: {
-    width: 10,
+    width: 11,
   },
   bulletText: {
     flex: 1,
   },
   skillRow: {
-    marginBottom: 2,
+    marginTop: 4,
   },
   skillGroup: {
     fontWeight: 700,
@@ -165,6 +177,7 @@ export function Modern({ resume }: TemplateProps) {
               </Fragment>
             ))}
           </View>
+          <Links resume={resume} color={onBand} size={9} />
         </View>
 
         <View style={styles.content}>

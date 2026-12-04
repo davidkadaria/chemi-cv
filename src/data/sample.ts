@@ -16,7 +16,8 @@ function sampleEn(): Resume {
       location: 'Tbilisi, Georgia',
     },
     links: [
-      { id: uid(), label: 'LinkedIn', url: 'linkedin.com/in/name-surname' },
+      { id: uid(), url: 'linkedin.com/in/name-surname' },
+      { id: uid(), url: 'name-surname.example.com' },
     ],
     summary:
       'Marketing specialist with **four years** of experience in digital campaigns and content. I plan campaigns from the brief to the report and like decisions that rest on numbers.',
@@ -134,7 +135,8 @@ function sampleKa(): Resume {
       location: 'თბილისი, საქართველო',
     },
     links: [
-      { id: uid(), label: 'LinkedIn', url: 'linkedin.com/in/name-surname' },
+      { id: uid(), url: 'linkedin.com/in/name-surname' },
+      { id: uid(), url: 'name-surname.example.com' },
     ],
     summary:
       'მარკეტინგის სპეციალისტი ციფრული კამპანიებისა და კონტენტის მიმართულებით **ოთხწლიანი** გამოცდილებით. კამპანიებს ვგეგმავ დავალებიდან ანგარიშამდე და ვამჯობინებ გადაწყვეტილებებს, რომლებიც მონაცემებს ეფუძნება.',

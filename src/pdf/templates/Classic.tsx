@@ -3,7 +3,7 @@ import { Document, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
 import { latinUpper } from '../fonts';
 import { PDF_LABELS } from '../labels';
 import { Rich } from '../Rich';
-import { SectionBody, contactParts, printedSections } from './Body';
+import { Links, SectionBody, contactParts, printedSections } from './Body';
 import type { TemplateProps } from './types';
 
 const INK = '#1a1a1a';
@@ -11,84 +11,97 @@ const MUTED = '#555555';
 const SEPARATOR = '·';
 
 // Classic: one column, name on top, a thin rule under every heading.
+//
+// Spacing follows one scale, from small to large: between the lines of a
+// text, between points, between the parts of an entry, between entries,
+// between sections.
 const styles = StyleSheet.create({
   page: {
-    paddingVertical: 36,
-    paddingHorizontal: 44,
+    paddingVertical: 40,
+    paddingHorizontal: 46,
     fontFamily: 'FiraGO',
     fontSize: 9.5,
-    lineHeight: 1.4,
+    lineHeight: 1.5,
     color: INK,
   },
   name: {
-    fontSize: 22,
+    fontSize: 23,
     fontWeight: 700,
     lineHeight: 1.2,
   },
   headline: {
-    marginTop: 2,
-    fontSize: 11,
+    marginTop: 3,
+    fontSize: 11.5,
     fontWeight: 500,
   },
   contact: {
-    marginTop: 6,
+    marginTop: 9,
     flexDirection: 'row',
     flexWrap: 'wrap',
+    fontSize: 9,
     color: MUTED,
   },
   separator: {
-    marginHorizontal: 5,
+    marginHorizontal: 6,
   },
   section: {
-    marginTop: 14,
+    marginTop: 18,
   },
   heading: {
-    marginBottom: 6,
-    paddingBottom: 2,
+    marginBottom: 9,
+    paddingBottom: 3,
     borderBottomWidth: 0.75,
     fontSize: 10,
     fontWeight: 700,
-    letterSpacing: 0.6,
+    letterSpacing: 0.8,
+    lineHeight: 1.3,
   },
   item: {
-    marginBottom: 7,
+    marginTop: 11,
   },
   itemHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    alignItems: 'baseline',
   },
   itemTitle: {
     flex: 1,
     paddingRight: 8,
-    fontSize: 10,
+    fontSize: 10.5,
     fontWeight: 600,
+    lineHeight: 1.35,
   },
   itemDate: {
+    fontSize: 9,
     color: MUTED,
   },
   itemSub: {
+    marginTop: 1,
     fontStyle: 'italic',
     color: MUTED,
   },
   body: {
-    marginTop: 2,
+    marginTop: 5,
   },
   link: {
     color: MUTED,
     textDecoration: 'none',
   },
+  bullets: {
+    marginTop: 3,
+  },
   bulletRow: {
-    marginTop: 2,
+    marginTop: 3,
     flexDirection: 'row',
   },
   bulletDot: {
-    width: 10,
+    width: 11,
   },
   bulletText: {
     flex: 1,
   },
   skillRow: {
-    marginBottom: 2,
+    marginTop: 4,
   },
   skillGroup: {
     fontWeight: 600,
@@ -120,6 +133,7 @@ export function Classic({ resume }: TemplateProps) {
             </Fragment>
           ))}
         </View>
+        <Links resume={resume} color={meta.accent} size={9} />
 
         {summary.trim() ? (
           <View style={styles.section}>

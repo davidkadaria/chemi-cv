@@ -19,7 +19,6 @@ export type Personal = {
 
 export type ResumeLink = {
   id: string;
-  label: string;
   url: string;
 };
 
