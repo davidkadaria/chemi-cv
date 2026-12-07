@@ -43,6 +43,41 @@
     box-shadow: var(--shadow-sheet);
 }
 
+.TemplatePicker__page {
+    position: relative;
+}
+
+/* Until the picture is ready the sheet shows faint lines of text that
+   pulse, so it reads as loading and not as broken. */
+.TemplatePicker__page:empty::before {
+    content: '';
+    position: absolute;
+    inset: 12% 10%;
+    background: repeating-linear-gradient(
+        #e3e6f0 0,
+        #e3e6f0 4%,
+        transparent 4%,
+        transparent 11%
+    );
+    animation: TemplatePicker-pulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes TemplatePicker-pulse {
+    from {
+        opacity: 0.4;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .TemplatePicker__page:empty::before {
+        animation: none;
+    }
+}
+
 .TemplatePicker__page img {
     display: block;
     width: 100%;

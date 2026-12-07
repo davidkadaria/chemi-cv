@@ -1,4 +1,4 @@
-import { SECTION_HEADINGS } from '@/data/headings';
+import { SAMPLE_CUSTOM_HEADING, SECTION_HEADINGS } from '@/data/headings';
 import { uid } from './resume';
 import type {
   Resume,
@@ -77,14 +77,25 @@ export function newSection(
 export function withLanguage(resume: Resume, language: ResumeLanguage): Resume {
   const previous = resume.meta.language;
 
+  // The headings the app itself wrote in the previous language, each with
+  // its form in the new one.
+  function translate(section: Section) {
+    if (section.heading === SECTION_HEADINGS[section.type][previous]) {
+      return SECTION_HEADINGS[section.type][language];
+    }
+    if (section.heading === SAMPLE_CUSTOM_HEADING[previous]) {
+      return SAMPLE_CUSTOM_HEADING[language];
+    }
+    return section.heading;
+  }
+
   return {
     ...resume,
     meta: { ...resume.meta, language },
-    sections: resume.sections.map((section) =>
-      section.heading === SECTION_HEADINGS[section.type][previous]
-        ? { ...section, heading: SECTION_HEADINGS[section.type][language] }
-        : section,
-    ),
+    sections: resume.sections.map((section) => ({
+      ...section,
+      heading: translate(section),
+    })) as Section[],
   };
 }
 

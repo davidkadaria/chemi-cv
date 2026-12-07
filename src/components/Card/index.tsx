@@ -8,7 +8,7 @@ import './Card.css';
 
 type CardProps = {
   title: string;
-  // When given, the title can be edited in place.
+  // When given, a pencil button lets the user rename the card.
   onRename?: (title: string) => void;
   // The button the card is dragged by, shown first in the header.
   handle?: ReactNode;
@@ -34,6 +34,8 @@ export function Card({
   const { dictionary } = useDictionary();
   const labels = dictionary.section;
   const [open, setOpen] = useState(defaultOpen);
+  // True while the title is a field the user is typing a new name into.
+  const [renaming, setRenaming] = useState(false);
   const toggleLabel = open ? labels.close : labels.open;
 
   return (
@@ -50,24 +52,31 @@ export function Card({
         >
           <Icon name="chevron" />
         </button>
-        {onRename ? (
-          <>
-            <input
-              className="Card__title Card__title--input"
-              aria-label={labels.heading}
-              title={labels.heading}
-              // For browsers that cannot size a field to its text.
-              size={Math.max(title.length, 4)}
-              value={title}
-              onChange={(event) => onRename(event.target.value)}
-            />
-            <span className="Card__spacer" />
-          </>
+        {renaming && onRename ? (
+          <input
+            className="Card__title Card__title--input"
+            aria-label={labels.heading}
+            autoFocus
+            value={title}
+            onChange={(event) => onRename(event.target.value)}
+            // Leaving the field or pressing Enter ends the renaming.
+            onBlur={() => setRenaming(false)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === 'Escape') {
+                setRenaming(false);
+              }
+            }}
+          />
         ) : (
           // A click on the title opens and closes the card, like the arrow.
           <h2 className="Card__title" onClick={() => setOpen(!open)}>
-            <span className="Card__title-text">{title}</span>
+            {title}
           </h2>
+        )}
+        {onRename && (
+          <CardButton label={labels.heading} onClick={() => setRenaming(true)}>
+            <Icon name="pencil" />
+          </CardButton>
         )}
         {actions}
       </header>

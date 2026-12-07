@@ -12,3 +12,10 @@ export const SECTION_HEADINGS: Record<
   languages: { en: 'Languages', ka: 'ენები' },
   custom: { en: 'New section', ka: 'ახალი სექცია' },
 };
+
+// The heading of the section the sample adds on its own. It is not a
+// built-in type, but it follows the language like the others.
+export const SAMPLE_CUSTOM_HEADING: Record<ResumeLanguage, string> = {
+  en: 'Certificates',
+  ka: 'სერტიფიკატები',
+};

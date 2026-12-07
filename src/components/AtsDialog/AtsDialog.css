@@ -22,10 +22,8 @@
 }
 
 .AtsDialog__title {
-    padding: 0 3px;
     font-size: var(--text-lg);
     font-weight: 700;
-    background: linear-gradient(transparent 55%, var(--color-marker-band) 55%);
 }
 
 .AtsDialog__close {

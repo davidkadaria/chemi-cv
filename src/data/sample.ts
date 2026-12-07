@@ -1,7 +1,7 @@
 import { uid } from '@/lib/resume';
 import type { Resume, ResumeLanguage } from '@/lib/resume';
 import { ACCENTS } from './accents';
-import { SECTION_HEADINGS } from './headings';
+import { SAMPLE_CUSTOM_HEADING, SECTION_HEADINGS } from './headings';
 
 // All sample content is fictional.
 
@@ -107,7 +107,7 @@ function sampleEn(): Resume {
       {
         id: uid(),
         type: 'custom',
-        heading: 'Certificates',
+        heading: SAMPLE_CUSTOM_HEADING.en,
         visible: true,
         items: [
           {
@@ -227,7 +227,7 @@ function sampleKa(): Resume {
       {
         id: uid(),
         type: 'custom',
-        heading: 'სერტიფიკატები',
+        heading: SAMPLE_CUSTOM_HEADING.ka,
         visible: true,
         items: [
           {

@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { i18nConfig, type Locale } from '@/i18nConfig';
 import './LanguageSwitcher.css';
@@ -19,7 +18,10 @@ export function LanguageSwitcher({ currentLang }: LanguageSwitcherProps) {
   return (
     <nav className="LanguageSwitcher">
       {i18nConfig.locales.map((locale) => (
-        <Link
+        // A plain link, not next/link: changing the language changes the
+        // <html> element, and a full load lets the theme script in the
+        // layout set the theme on it again before the page is painted.
+        <a
           key={locale}
           href={`/${locale}${pathWithoutLang}`}
           className={
@@ -29,7 +31,7 @@ export function LanguageSwitcher({ currentLang }: LanguageSwitcherProps) {
           }
         >
           {NAMES[locale]}
-        </Link>
+        </a>
       ))}
     </nav>
   );

@@ -45,7 +45,7 @@
     "hint": "Formatting: **bold**, *italic*"
   },
   "section": {
-    "heading": "Section title",
+    "heading": "Rename the section",
     "show": "Show in the CV",
     "hide": "Hide from the CV",
     "moveUp": "Move up",

@@ -16,46 +16,30 @@
     padding: 10px var(--space-sm);
 }
 
+/* A click on the title opens and closes the card. */
 .Card__title {
     flex: 1;
     min-width: 0;
-    padding: 0 var(--space-xs);
+    padding: 2px var(--space-sm);
     overflow: hidden;
     font-size: 1.0625rem;
     font-weight: 700;
     text-overflow: ellipsis;
     white-space: nowrap;
-}
-
-/* The title is marked with the highlighter. The band is as long as the
-   text, on a heading and on a field alike. */
-.Card__title-text,
-.Card__title--input {
-    padding: 0 3px;
-    background: linear-gradient(transparent 55%, var(--color-marker-band) 55%);
-}
-
-.Card__title--input {
-    flex: none;
-    /* The field is as wide as its text where the browser can do it. */
-    field-sizing: content;
-    max-width: 100%;
-    margin: 0 var(--space-xs);
-    border: 0;
-    border-radius: 2px;
-}
-
-.Card__title--input:focus {
-    outline: 2px solid var(--color-text);
-    outline-offset: 2px;
-}
-
-h2.Card__title {
     cursor: pointer;
 }
 
-.Card__spacer {
-    flex: 1;
+/* The title while it is being renamed: a field in the same place. */
+.Card__title--input {
+    background: var(--color-field);
+    border: 0;
+    border-bottom: 2px solid var(--color-marker);
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    cursor: text;
+}
+
+.Card__title--input:focus {
+    outline: none;
 }
 
 .Card__body {
