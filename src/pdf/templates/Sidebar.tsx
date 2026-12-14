@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import {
   Document,
   Link,
@@ -6,16 +7,18 @@ import {
   Text,
   View,
 } from '@react-pdf/renderer';
-import { isLight } from '@/lib/color';
+import { isLight, onPaper } from '@/lib/color';
 import { ensureUrl } from '@/lib/format';
 import { detectPlatform, displayUrl } from '@/lib/platform';
 import type { Resume, Section } from '@/lib/resume';
 import { latinUpper } from '../fonts';
 import { PDF_LABELS } from '../labels';
+import { ContactIcon } from '../ContactIcon';
+import type { ContactKind } from '../ContactIcon';
 import { LinkIcon } from '../LinkIcon';
 import { Photo } from '../Photo';
 import { Rich } from '../Rich';
-import { SectionBody, printedSections } from './Body';
+import { Headed, printedSections, sectionEntries } from './Body';
 import type { TemplateProps } from './types';
 
 const INK = '#1f2227';
@@ -26,14 +29,16 @@ const COLUMN = 178;
 const COLUMN_SIDE = 20;
 const SIDE = 30;
 const PHOTO = 104;
+// The icon of a link in the column, and the space after it.
+const LINK_ICON = 9;
+const LINK_GAP = 5;
 
 // Sidebar: a coloured column on the left with the photo, the contacts,
 // the skills and the languages; the name and the rest of the resume on
 // the right.
 //
 // The colour of the column is drawn on every page. What is written in it
-// is on the first page only, so it should stay short: a column that is
-// longer than the page is cut.
+// starts on the first page and goes on to the next when it is long.
 const styles = StyleSheet.create({
   page: {
     paddingTop: TOP,
@@ -77,21 +82,18 @@ const styles = StyleSheet.create({
   columnRow: {
     marginTop: 4,
   },
-  columnLink: {
-    textDecoration: 'none',
+  firstLinkRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
   },
   linkRow: {
-    marginTop: 5,
+    marginTop: 4,
     flexDirection: 'row',
     // A long address takes two lines; the icon stays beside the first.
     alignItems: 'flex-start',
   },
   linkText: {
-    flex: 1,
-    marginTop: -1.5,
-    marginLeft: 5,
-    lineHeight: 1.3,
-    textDecoration: 'none',
+    marginLeft: LINK_GAP,
   },
   skillGroupName: {
     fontWeight: 700,
@@ -176,6 +178,63 @@ const styles = StyleSheet.create({
   },
 });
 
+// The room for a line of text in the column, in points.
+const COLUMN_TEXT = COLUMN - 2 * COLUMN_SIDE;
+
+// An email or a web address is one long word, and a word is never broken
+// here, so a long one would run out of the column and over the text beside
+// it. It is cut into pieces after the marks a reader expects a break at;
+// the pieces stand in a row that goes on to a next line when it is full.
+function pieces(address: string) {
+  return address.match(/[^@./_-]+[@./_-]*|[@./_-]+/g) ?? [address];
+}
+
+type AddressProps = {
+  children: string;
+  // Where it leads when it is clicked.
+  src: string;
+  color: string;
+  // The room it has, in points.
+  width: number;
+  // The size of its letters, in points.
+  fontSize: number;
+};
+
+// The height of a line of an address, as a share of the size of its
+// letters.
+const ADDRESS_LINE = 1.5;
+
+// An address that is a little too long for one line is written a little
+// smaller, so that it still fits. A letter of this font is a little over
+// half as wide as it is high.
+function addressSize(address: string, width: number) {
+  return Math.min(9, Math.max(7.8, width / (address.length * 0.56)));
+}
+
+function Address({ children, src, color, width, fontSize }: AddressProps) {
+  return (
+    <Link src={src} style={{ textDecoration: 'none' }}>
+      <View
+        style={{
+          width,
+          flexDirection: 'row',
+          flexWrap: 'wrap',
+          alignContent: 'flex-start',
+        }}
+      >
+        {pieces(children).map((piece, index) => (
+          <Text
+            key={index}
+            style={{ color, fontSize, lineHeight: ADDRESS_LINE }}
+          >
+            {piece}
+          </Text>
+        ))}
+      </View>
+    </Link>
+  );
+}
+
 // The skills and the languages are short lists, so they stand in the
 // column. Everything else needs the width of the main part.
 function inColumn(section: Section) {
@@ -192,12 +251,48 @@ function Column({ resume, color }: ColumnProps) {
   const { personal, meta } = resume;
   const labels = PDF_LABELS[meta.language];
   const rule = { borderBottomColor: color };
-  const contacts = [personal.location, personal.phone].filter((part) =>
-    part.trim(),
-  );
   const links = resume.links.filter((link) => link.url.trim());
-  const hasContacts =
-    contacts.length > 0 || personal.email.trim() !== '' || links.length > 0;
+  const room = COLUMN_TEXT - LINK_ICON - LINK_GAP;
+
+  // Every way to reach the person is a row of the same build: an icon,
+  // then the text. `src` is where a click on the text leads; the place
+  // and the phone number lead nowhere.
+  const rows: { icon: ReactNode; text: string; src?: string }[] = [];
+  const add = (kind: ContactKind, text: string, src?: string) => {
+    if (!text.trim()) return;
+    rows.push({
+      icon: <ContactIcon kind={kind} color={color} size={LINK_ICON} />,
+      text,
+      src,
+    });
+  };
+  add('place', personal.location);
+  add('phone', personal.phone);
+  add('email', personal.email, `mailto:${personal.email}`);
+  for (const link of links) {
+    rows.push({
+      icon: (
+        <LinkIcon
+          platform={detectPlatform(link.url)}
+          color={color}
+          size={LINK_ICON}
+        />
+      ),
+      text: displayUrl(link.url),
+      src: ensureUrl(link.url),
+    });
+  }
+
+  // The rows are written in one size: the size the longest address needs
+  // to fit, so the column does not mix sizes.
+  const fontSize = Math.min(
+    ...rows.filter((row) => row.src).map((row) => addressSize(row.text, room)),
+    9,
+  );
+  // An icon stands in the middle of the first line of its text. The
+  // letters sit a little above the middle of their line, so the icon is
+  // raised by as much.
+  const iconTop = (fontSize * ADDRESS_LINE - LINK_ICON) / 2 - 0.5;
 
   return (
     <View style={[styles.column, { color }]}>
@@ -207,37 +302,35 @@ function Column({ resume, color }: ColumnProps) {
         </View>
       ) : null}
 
-      {hasContacts ? (
+      {rows.length > 0 ? (
         <View style={styles.columnSection}>
           <Text style={[styles.columnHeading, rule]}>
             {latinUpper(labels.contact)}
           </Text>
-          {contacts.map((part, index) => (
-            <Text key={index} style={index > 0 ? styles.columnRow : undefined}>
-              {part}
-            </Text>
-          ))}
-          {personal.email.trim() ? (
-            <Link
-              src={`mailto:${personal.email}`}
-              style={[styles.columnRow, styles.columnLink, { color }]}
+          {rows.map((row, index) => (
+            <View
+              key={index}
+              style={index > 0 ? styles.linkRow : styles.firstLinkRow}
             >
-              {personal.email}
-            </Link>
-          ) : null}
-          {links.map((link) => (
-            <View key={link.id} style={styles.linkRow}>
-              <LinkIcon
-                platform={detectPlatform(link.url)}
-                color={color}
-                size={9}
-              />
-              <Link
-                src={ensureUrl(link.url)}
-                style={[styles.linkText, { color }]}
-              >
-                {displayUrl(link.url)}
-              </Link>
+              <View style={{ marginTop: iconTop }}>{row.icon}</View>
+              <View style={styles.linkText}>
+                {row.src ? (
+                  <Address
+                    src={row.src}
+                    color={color}
+                    width={room}
+                    fontSize={fontSize}
+                  >
+                    {row.text}
+                  </Address>
+                ) : (
+                  <Text
+                    style={{ width: room, fontSize, lineHeight: ADDRESS_LINE }}
+                  >
+                    {row.text}
+                  </Text>
+                )}
+              </View>
             </View>
           ))}
         </View>
@@ -289,7 +382,8 @@ export function Sidebar({ resume }: TemplateProps) {
   const labels = PDF_LABELS[meta.language];
   // A light column needs dark text, a dark column white text.
   const onColumn = isLight(meta.accent) ? INK : '#ffffff';
-  const accent = { color: meta.accent };
+  // The colour of the headings, dark enough to be read on white.
+  const accent = { color: onPaper(meta.accent) };
 
   return (
     <Document title={personal.fullName} author={personal.fullName}>
@@ -324,13 +418,13 @@ export function Sidebar({ resume }: TemplateProps) {
             .filter((section) => !inColumn(section))
             .map((section) => (
               <View key={section.id} style={styles.section}>
-                <Text style={[styles.heading, accent]} minPresenceAhead={40}>
-                  {latinUpper(section.heading)}
-                </Text>
-                <SectionBody
-                  section={section}
-                  resume={resume}
-                  styles={styles}
+                <Headed
+                  heading={
+                    <Text style={[styles.heading, accent]}>
+                      {latinUpper(section.heading)}
+                    </Text>
+                  }
+                  entries={sectionEntries({ section, resume, styles })}
                 />
               </View>
             ))}

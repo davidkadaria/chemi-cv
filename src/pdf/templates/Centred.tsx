@@ -1,9 +1,16 @@
 import { Fragment } from 'react';
 import { Document, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
+import { onPaper } from '@/lib/color';
 import { latinUpper } from '../fonts';
 import { PDF_LABELS } from '../labels';
 import { Rich } from '../Rich';
-import { Links, SectionBody, contactParts, printedSections } from './Body';
+import {
+  Headed,
+  Links,
+  contactParts,
+  printedSections,
+  sectionEntries,
+} from './Body';
 import type { TemplateProps } from './types';
 
 const INK = '#1a1a1a';
@@ -128,7 +135,7 @@ type HeadingProps = {
 
 function Heading({ children, color }: HeadingProps) {
   return (
-    <View style={styles.headingRow} minPresenceAhead={40}>
+    <View style={styles.headingRow}>
       <View style={styles.headingRule} />
       <Text style={[styles.heading, { color }]}>{latinUpper(children)}</Text>
       <View style={styles.headingRule} />
@@ -139,6 +146,8 @@ function Heading({ children, color }: HeadingProps) {
 export function Centred({ resume }: TemplateProps) {
   const { personal, summary, meta } = resume;
   const labels = PDF_LABELS[meta.language];
+  // The colour of the resume, dark enough to be read on white.
+  const ink = onPaper(meta.accent);
 
   return (
     <Document title={personal.fullName} author={personal.fullName}>
@@ -146,7 +155,7 @@ export function Centred({ resume }: TemplateProps) {
         <View style={styles.top}>
           <Text style={styles.name}>{personal.fullName}</Text>
           {personal.headline ? (
-            <Text style={[styles.headline, { color: meta.accent }]}>
+            <Text style={[styles.headline, { color: ink }]}>
               {personal.headline}
             </Text>
           ) : null}
@@ -160,20 +169,22 @@ export function Centred({ resume }: TemplateProps) {
               </Fragment>
             ))}
           </View>
-          <Links resume={resume} color={meta.accent} size={9} />
+          <Links resume={resume} color={ink} size={9} />
         </View>
 
         {summary.trim() ? (
           <View style={styles.section}>
-            <Heading color={meta.accent}>{labels.summary}</Heading>
+            <Heading color={ink}>{labels.summary}</Heading>
             <Rich>{summary}</Rich>
           </View>
         ) : null}
 
         {printedSections(resume).map((section) => (
           <View key={section.id} style={styles.section}>
-            <Heading color={meta.accent}>{section.heading}</Heading>
-            <SectionBody section={section} resume={resume} styles={styles} />
+            <Headed
+              heading={<Heading color={ink}>{section.heading}</Heading>}
+              entries={sectionEntries({ section, resume, styles })}
+            />
           </View>
         ))}
       </Page>

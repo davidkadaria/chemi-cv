@@ -1,9 +1,16 @@
 import { Fragment } from 'react';
 import { Document, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
+import { onPaper } from '@/lib/color';
 import { latinUpper } from '../fonts';
 import { PDF_LABELS } from '../labels';
 import { Rich } from '../Rich';
-import { Links, SectionBody, contactParts, printedSections } from './Body';
+import {
+  Headed,
+  Links,
+  contactParts,
+  printedSections,
+  sectionEntries,
+} from './Body';
 import type { TemplateProps } from './types';
 
 const INK = '#1a1a1a';
@@ -111,14 +118,16 @@ const styles = StyleSheet.create({
 export function Classic({ resume }: TemplateProps) {
   const { personal, summary, meta } = resume;
   const labels = PDF_LABELS[meta.language];
-  const accent = { color: meta.accent, borderBottomColor: meta.accent };
+  // The colour of the resume, dark enough to be read on white.
+  const ink = onPaper(meta.accent);
+  const accent = { color: ink, borderBottomColor: ink };
 
   return (
     <Document title={personal.fullName} author={personal.fullName}>
       <Page size="A4" style={styles.page}>
         <Text style={styles.name}>{personal.fullName}</Text>
         {personal.headline ? (
-          <Text style={[styles.headline, { color: meta.accent }]}>
+          <Text style={[styles.headline, { color: ink }]}>
             {personal.headline}
           </Text>
         ) : null}
@@ -133,7 +142,7 @@ export function Classic({ resume }: TemplateProps) {
             </Fragment>
           ))}
         </View>
-        <Links resume={resume} color={meta.accent} size={9} />
+        <Links resume={resume} color={ink} size={9} />
 
         {summary.trim() ? (
           <View style={styles.section}>
@@ -146,10 +155,14 @@ export function Classic({ resume }: TemplateProps) {
 
         {printedSections(resume).map((section) => (
           <View key={section.id} style={styles.section}>
-            <Text style={[styles.heading, accent]} minPresenceAhead={40}>
-              {latinUpper(section.heading)}
-            </Text>
-            <SectionBody section={section} resume={resume} styles={styles} />
+            <Headed
+              heading={
+                <Text style={[styles.heading, accent]}>
+                  {latinUpper(section.heading)}
+                </Text>
+              }
+              entries={sectionEntries({ section, resume, styles })}
+            />
           </View>
         ))}
       </Page>

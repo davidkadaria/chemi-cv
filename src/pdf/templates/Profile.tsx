@@ -1,10 +1,17 @@
 import { Fragment } from 'react';
 import { Document, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
+import { onPaper } from '@/lib/color';
 import { latinUpper } from '../fonts';
 import { PDF_LABELS } from '../labels';
 import { Photo } from '../Photo';
 import { Rich } from '../Rich';
-import { Links, SectionBody, contactParts, printedSections } from './Body';
+import {
+  Headed,
+  Links,
+  contactParts,
+  printedSections,
+  sectionEntries,
+} from './Body';
 import type { TemplateProps } from './types';
 
 const INK = '#1f2227';
@@ -122,7 +129,9 @@ const styles = StyleSheet.create({
 export function Profile({ resume }: TemplateProps) {
   const { personal, summary, meta } = resume;
   const labels = PDF_LABELS[meta.language];
-  const accent = { color: meta.accent };
+  // The colour of the resume, dark enough to be read on white.
+  const ink = onPaper(meta.accent);
+  const accent = { color: ink };
 
   return (
     <Document title={personal.fullName} author={personal.fullName}>
@@ -148,7 +157,7 @@ export function Profile({ resume }: TemplateProps) {
                 </Fragment>
               ))}
             </View>
-            <Links resume={resume} color={meta.accent} size={9} />
+            <Links resume={resume} color={ink} size={9} />
           </View>
         </View>
 
@@ -163,10 +172,14 @@ export function Profile({ resume }: TemplateProps) {
 
         {printedSections(resume).map((section) => (
           <View key={section.id} style={styles.section}>
-            <Text style={[styles.heading, accent]} minPresenceAhead={40}>
-              {latinUpper(section.heading)}
-            </Text>
-            <SectionBody section={section} resume={resume} styles={styles} />
+            <Headed
+              heading={
+                <Text style={[styles.heading, accent]}>
+                  {latinUpper(section.heading)}
+                </Text>
+              }
+              entries={sectionEntries({ section, resume, styles })}
+            />
           </View>
         ))}
       </Page>

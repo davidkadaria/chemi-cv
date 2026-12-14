@@ -1,10 +1,11 @@
 import { Fragment } from 'react';
 import type { ReactNode } from 'react';
 import { Document, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
+import { onPaper } from '@/lib/color';
 import { latinUpper } from '../fonts';
 import { PDF_LABELS } from '../labels';
 import { Rich } from '../Rich';
-import { Links, SectionBody, contactParts, printedSections } from './Body';
+import { Links, contactParts, printedSections, sectionEntries } from './Body';
 import type { TemplateProps } from './types';
 
 const INK = '#1a1a1a';
@@ -68,6 +69,10 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
   },
+  // The entries after the first: under it, clear of the headings.
+  more: {
+    marginLeft: HEADINGS,
+  },
   item: {
     marginTop: 11,
   },
@@ -122,29 +127,37 @@ const styles = StyleSheet.create({
 type RowProps = {
   heading: string;
   color: string;
-  children: ReactNode;
+  entries: ReactNode[];
 };
 
-// One section: its heading on the left, its content on the right.
-function Row({ heading, color, children }: RowProps) {
+// One section: its heading on the left, its entries on the right. The
+// heading and the first entry are never parted by the end of a page.
+function Row({ heading, color, entries }: RowProps) {
+  const [first, ...rest] = entries;
+
   return (
-    <View style={styles.section}>
-      <Text style={[styles.heading, { color }]}>{latinUpper(heading)}</Text>
-      <View style={styles.content}>{children}</View>
-    </View>
+    <>
+      <View style={styles.section} wrap={false}>
+        <Text style={[styles.heading, { color }]}>{latinUpper(heading)}</Text>
+        <View style={styles.content}>{first}</View>
+      </View>
+      {rest.length > 0 ? <View style={styles.more}>{rest}</View> : null}
+    </>
   );
 }
 
 export function Split({ resume }: TemplateProps) {
   const { personal, summary, meta } = resume;
   const labels = PDF_LABELS[meta.language];
+  // The colour of the resume, dark enough to be read on white.
+  const ink = onPaper(meta.accent);
 
   return (
     <Document title={personal.fullName} author={personal.fullName}>
       <Page size="A4" style={styles.page}>
         <Text style={styles.name}>{personal.fullName}</Text>
         {personal.headline ? (
-          <Text style={[styles.headline, { color: meta.accent }]}>
+          <Text style={[styles.headline, { color: ink }]}>
             {personal.headline}
           </Text>
         ) : null}
@@ -159,18 +172,23 @@ export function Split({ resume }: TemplateProps) {
             </Fragment>
           ))}
         </View>
-        <Links resume={resume} color={meta.accent} size={9} />
+        <Links resume={resume} color={ink} size={9} />
 
         {summary.trim() ? (
-          <Row heading={labels.summary} color={meta.accent}>
-            <Rich>{summary}</Rich>
-          </Row>
+          <Row
+            heading={labels.summary}
+            color={ink}
+            entries={[<Rich key="summary">{summary}</Rich>]}
+          />
         ) : null}
 
         {printedSections(resume).map((section) => (
-          <Row key={section.id} heading={section.heading} color={meta.accent}>
-            <SectionBody section={section} resume={resume} styles={styles} />
-          </Row>
+          <Row
+            key={section.id}
+            heading={section.heading}
+            color={ink}
+            entries={sectionEntries({ section, resume, styles })}
+          />
         ))}
       </Page>
     </Document>

@@ -71,13 +71,19 @@ function Bullets({ bullets, styles }: BulletsProps) {
   );
 }
 
-type SectionBodyProps = {
+type SectionEntriesProps = {
   section: Section;
   resume: Resume;
   styles: BodyStyles;
 };
 
-export function SectionBody({ section, resume, styles }: SectionBodyProps) {
+// The entries of a section, one piece for each: a job, a school, a row of
+// skills. A template puts them on the page through `Headed`, below.
+export function sectionEntries({
+  section,
+  resume,
+  styles,
+}: SectionEntriesProps): ReactNode[] {
   const { language } = resume.meta;
   const labels = PDF_LABELS[language];
 
@@ -140,16 +146,16 @@ export function SectionBody({ section, resume, styles }: SectionBodyProps) {
       ));
 
     case 'languages':
-      return (
-        <Text>
+      return [
+        <Text key={section.id}>
           {section.items
             .filter((item) => item.language)
             .map((item) =>
               item.level ? `${item.language} (${item.level})` : item.language,
             )
             .join(' · ')}
-        </Text>
-      );
+        </Text>,
+      ];
 
     case 'custom':
       return section.items.map((item, index) => (
@@ -165,6 +171,29 @@ export function SectionBody({ section, resume, styles }: SectionBodyProps) {
         </View>
       ));
   }
+}
+
+type HeadedProps = {
+  // The heading of the section, as the template draws it.
+  heading: ReactNode;
+  entries: ReactNode[];
+};
+
+// A heading with the entries under it. The heading and the first entry
+// are never parted: without this a heading can be the last line of a
+// page, with everything it names on the next one.
+export function Headed({ heading, entries }: HeadedProps) {
+  const [first, ...rest] = entries;
+
+  return (
+    <>
+      <View wrap={false}>
+        {heading}
+        {first}
+      </View>
+      {rest}
+    </>
+  );
 }
 
 // Sections that are hidden or empty are not printed at all.

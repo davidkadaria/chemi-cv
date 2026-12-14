@@ -1,10 +1,16 @@
 import { Fragment } from 'react';
 import { Document, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
-import { isLight } from '@/lib/color';
+import { isLight, onPaper } from '@/lib/color';
 import { latinUpper } from '../fonts';
 import { PDF_LABELS } from '../labels';
 import { Rich } from '../Rich';
-import { Links, SectionBody, contactParts, printedSections } from './Body';
+import {
+  Headed,
+  Links,
+  contactParts,
+  printedSections,
+  sectionEntries,
+} from './Body';
 import type { TemplateProps } from './types';
 
 const INK = '#1f2227';
@@ -141,7 +147,7 @@ type HeadingProps = {
 
 function Heading({ children, color }: HeadingProps) {
   return (
-    <View style={styles.headingRow} minPresenceAhead={40}>
+    <View style={styles.headingRow}>
       <View style={[styles.headingBar, { backgroundColor: color }]} />
       <Text style={[styles.heading, { color }]}>{latinUpper(children)}</Text>
     </View>
@@ -153,6 +159,8 @@ export function Modern({ resume }: TemplateProps) {
   const labels = PDF_LABELS[meta.language];
   // A light band needs dark text, a dark band white text.
   const onBand = isLight(meta.accent) ? INK : '#ffffff';
+  // The colour of the headings, dark enough to be read on white.
+  const ink = onPaper(meta.accent);
 
   return (
     <Document title={personal.fullName} author={personal.fullName}>
@@ -183,15 +191,17 @@ export function Modern({ resume }: TemplateProps) {
         <View style={styles.content}>
           {summary.trim() ? (
             <View style={styles.section}>
-              <Heading color={meta.accent}>{labels.summary}</Heading>
+              <Heading color={ink}>{labels.summary}</Heading>
               <Rich>{summary}</Rich>
             </View>
           ) : null}
 
           {printedSections(resume).map((section) => (
             <View key={section.id} style={styles.section}>
-              <Heading color={meta.accent}>{section.heading}</Heading>
-              <SectionBody section={section} resume={resume} styles={styles} />
+              <Headed
+                heading={<Heading color={ink}>{section.heading}</Heading>}
+                entries={sectionEntries({ section, resume, styles })}
+              />
             </View>
           ))}
         </View>
