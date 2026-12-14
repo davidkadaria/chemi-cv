@@ -10,7 +10,7 @@ import {
 import type { ReactNode } from 'react';
 import { sampleResume } from '@/data/sample';
 import { isResume, withDefaults } from './factory';
-import type { Resume } from './resume';
+import type { Resume, ResumeLanguage } from './resume';
 
 const STORAGE_KEY = 'chemi-cv-resume-v1';
 
@@ -71,9 +71,11 @@ function reducer(state: State, action: Action): State {
   }
 }
 
-function start(): State {
+// Until the saved resume is read, and for a visitor who has none, the
+// resume is the sample in the language the site is read in.
+function start(language: ResumeLanguage): State {
   return {
-    resume: sampleResume('en'),
+    resume: sampleResume(language),
     ready: false,
     started: false,
     wizard: false,
@@ -103,11 +105,13 @@ type ResumeStore = State & {
 const ResumeContext = createContext<ResumeStore | null>(null);
 
 type ResumeProviderProps = {
+  // The language of the interface: a new resume begins in it.
+  language: ResumeLanguage;
   children: ReactNode;
 };
 
-export function ResumeProvider({ children }: ResumeProviderProps) {
-  const [state, dispatch] = useReducer(reducer, null, start);
+export function ResumeProvider({ language, children }: ResumeProviderProps) {
+  const [state, dispatch] = useReducer(reducer, language, start);
   const { resume, started } = state;
 
   // localStorage exists only in the browser, so it is read after the first

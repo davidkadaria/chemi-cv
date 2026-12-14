@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
 import { useDictionary } from '@/lib/dictionary';
-import { moveItem, removeItem } from '@/lib/list';
+import { moveItem } from '@/lib/list';
 import { CardButton } from '../Card';
 import { Icon } from '../Icon';
 import { SortableList } from '../SortableList';
+import { Undo, useUndo } from '../Undo';
 import './ItemList.css';
 
 type ItemListProps<T> = {
@@ -27,6 +28,7 @@ export function ItemList<T extends { id: string }>({
 }: ItemListProps<T>) {
   const { dictionary } = useDictionary();
   const labels = dictionary.section;
+  const { canUndo, remove, undo } = useUndo(items, onChange);
 
   return (
     <div className="ItemList">
@@ -55,7 +57,7 @@ export function ItemList<T extends { id: string }>({
               <CardButton
                 label={labels.remove}
                 danger
-                onClick={() => onChange(removeItem(items, index))}
+                onClick={() => remove(index)}
               >
                 <Icon name="close" />
               </CardButton>
@@ -64,6 +66,10 @@ export function ItemList<T extends { id: string }>({
           </div>
         )}
       </SortableList>
+
+      {canUndo && (
+        <Undo text={labels.removed} label={labels.undo} onUndo={undo} />
+      )}
 
       <button
         type="button"

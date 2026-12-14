@@ -19,7 +19,7 @@ type BuilderProps = {
 export function Builder({ lang, dictionary }: BuilderProps) {
   return (
     <DictionaryProvider lang={lang} dictionary={dictionary}>
-      <ResumeProvider>
+      <ResumeProvider language={lang}>
         <main className="Builder">
           <Workspace />
         </main>

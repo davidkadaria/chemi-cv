@@ -100,6 +100,47 @@
     color: var(--color-muted);
 }
 
+/* Pictures and names only, several in a row. */
+/* As many in a row as there is room for: three in the wizard and on a
+   phone, all six in the settings. */
+.TemplatePicker--tiles {
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+}
+
+.TemplatePicker--tiles .TemplatePicker__tile {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-sm);
+    text-align: center;
+}
+
+.TemplatePicker--tiles .TemplatePicker__thumbnail {
+    width: 100%;
+}
+
+.TemplatePicker--tiles .TemplatePicker__tile {
+    padding: 6px 6px var(--space-sm);
+}
+
+.TemplatePicker--tiles .TemplatePicker__title {
+    font-size: var(--text-xs);
+    line-height: 1.3;
+    /* A long name goes on to a second line and stays in its tile. */
+    overflow-wrap: anywhere;
+}
+
+.TemplatePicker--tiles .TemplatePicker__blurb {
+    display: none;
+}
+
+/* The line about the chosen template, under all the tiles. */
+.TemplatePicker__chosen {
+    grid-column: 1 / -1;
+    min-height: 2.8em;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+}
+
 @media (min-width: 576px) {
     .TemplatePicker--grid {
         grid-template-columns: 1fr 1fr;

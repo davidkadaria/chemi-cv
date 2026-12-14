@@ -65,7 +65,7 @@ export function PhotoField({ value, onChange, printed }: PhotoFieldProps) {
           </p>
         ) : (
           <p className="PhotoField__hint">
-            {printed ? labels.hint : labels.notPrinted}
+            {!printed ? labels.notPrinted : value ? labels.hint : labels.wanted}
           </p>
         )}
       </div>

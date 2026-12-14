@@ -24,6 +24,7 @@ export function SettingsCard() {
           value={meta.template}
           language={meta.language}
           accent={meta.accent}
+          layout="tiles"
           onChange={(template) => set(['meta', 'template'], template)}
         />
       </div>

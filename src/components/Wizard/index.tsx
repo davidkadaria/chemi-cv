@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { emptyResume, sampleResume } from '@/data/sample';
 import { useDictionary } from '@/lib/dictionary';
@@ -26,6 +26,13 @@ export function Wizard() {
   // The choices made so far. Nothing changes in the resume until the end.
   const [meta, setMeta] = useState<ResumeMeta>(resume.meta);
   const [error, setError] = useState('');
+
+  // Every step begins at its top, wherever the step before was left.
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    box.current?.scrollTo(0, 0);
+    window.scrollTo(0, 0);
+  }, [position]);
 
   const step = STEPS[position];
   const isLast = position === STEPS.length - 1;
@@ -57,7 +64,7 @@ export function Wizard() {
   }
 
   return (
-    <div className="Wizard">
+    <div className="Wizard" ref={box}>
       <div className={isLast ? 'Wizard__box' : 'Wizard__box Wizard__box--wide'}>
         <div className="Wizard__main">
           <div className="Wizard__progress" aria-hidden="true">
@@ -97,7 +104,7 @@ export function Wizard() {
                 value={meta.template}
                 language={meta.language}
                 accent={meta.accent}
-                layout="list"
+                layout="tiles"
                 onChange={(template) => choose('template', template)}
               />
             )}

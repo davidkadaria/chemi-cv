@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { useDictionary } from '@/lib/dictionary';
 import type { ResumeLanguage } from '@/lib/resume';
 import { TEMPLATE_IDS } from '@/pdf/templates/list';
+import type { TemplateId } from '@/pdf/templates/list';
 import './TemplatePicker.css';
 
 type TemplatePickerProps = {
@@ -13,8 +14,10 @@ type TemplatePickerProps = {
   // The pictures show the sample resume in this language and colour.
   language: ResumeLanguage;
   accent: string;
-  // 'grid' puts the tiles side by side, 'list' one under another.
-  layout?: 'grid' | 'list';
+  // 'grid' puts the tiles side by side, 'list' one under another. 'tiles'
+  // shows only pictures and names, several in a row, with the line about
+  // the chosen template under them: all templates are seen at once.
+  layout?: 'grid' | 'list' | 'tiles';
 };
 
 // One tile for every template: a picture of the sample resume printed with
@@ -60,6 +63,11 @@ export function TemplatePicker({
           </span>
         </button>
       ))}
+      {layout === 'tiles' && value in dictionary.templates && (
+        <p className="TemplatePicker__chosen">
+          {dictionary.templates[value as TemplateId].blurb}
+        </p>
+      )}
     </div>
   );
 }

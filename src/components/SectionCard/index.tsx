@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import { useDictionary } from '@/lib/dictionary';
 import { isJustAdded } from '@/lib/factory';
-import { moveItem, removeItem } from '@/lib/list';
+import { moveItem } from '@/lib/list';
 import type { Section } from '@/lib/resume';
 import { useResume } from '@/lib/store';
 import { Card, CardButton } from '../Card';
@@ -15,20 +15,21 @@ type SectionCardProps = {
   index: number;
   // The button the card is dragged by.
   handle: ReactNode;
+  // Deletes the section. The editor keeps it for a while, to put it back.
+  onRemove: () => void;
 };
 
 // One section of the resume: its title, its place, and its entries.
-export function SectionCard({ section, index, handle }: SectionCardProps) {
+export function SectionCard({
+  section,
+  index,
+  handle,
+  onRemove,
+}: SectionCardProps) {
   const { dictionary } = useDictionary();
   const { resume, set } = useResume();
   const labels = dictionary.section;
   const { sections } = resume;
-
-  function remove() {
-    if (window.confirm(labels.confirmRemove)) {
-      set(['sections'], removeItem(sections, index));
-    }
-  }
 
   const actions = (
     <>
@@ -52,7 +53,7 @@ export function SectionCard({ section, index, handle }: SectionCardProps) {
       >
         <Icon name={section.visible ? 'eye' : 'eyeOff'} />
       </CardButton>
-      <CardButton label={labels.remove} danger onClick={remove}>
+      <CardButton label={labels.remove} danger onClick={onRemove}>
         <Icon name="trash" />
       </CardButton>
     </>

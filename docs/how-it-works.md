@@ -77,6 +77,9 @@ the document. `src/components/ItemEditor` holds the fields of every kind
 of section. The sections can be dragged into another order
 (`src/components/SortableList`).
 
+Nothing is asked before a section or an entry is deleted. For eight
+seconds after it, a line offers to put it back (`src/components/Undo`).
+
 `src/components/Wizard` is shown on a first visit. It asks for the
 language, the template and the colour, and how to start: with the
 sample, with an empty resume, or from a data file saved earlier.

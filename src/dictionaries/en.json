@@ -40,7 +40,8 @@
       "remove": "Remove",
       "hint": "It is cut to a square around its middle.",
       "notPrinted": "The chosen template does not print a photo. Sidebar and Profile do.",
-      "refused": "This file is not a picture the browser can read."
+      "refused": "This file is not a picture the browser can read.",
+      "wanted": "The chosen template has a place for your photo."
     }
   },
   "links": {
@@ -62,9 +63,11 @@
     "remove": "Delete",
     "open": "Open",
     "close": "Close",
-    "confirmRemove": "Delete this section and everything in it?",
     "empty": "Nothing here yet.",
-    "drag": "Drag to reorder"
+    "drag": "Drag to reorder",
+    "removed": "The entry was deleted.",
+    "undo": "Put it back",
+    "sectionRemoved": "The section was deleted."
   },
   "addSection": {
     "title": "Add a section",
