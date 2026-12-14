@@ -1,7 +1,8 @@
 {
   "meta": {
     "title": "ChemiCV: free CV builder",
-    "description": "Build a CV in your browser and download it as a PDF. Free, no account, your data stays on your device."
+    "description": "Build a CV in your browser and download it as a PDF. Free, no account, your data stays on your device.",
+    "tagline": "Free CV builder"
   },
   "header": {
     "toLight": "Switch to the light theme",
@@ -200,8 +201,7 @@
     "label": "Pages"
   },
   "footer": {
-    "tagline": "Free CV builder",
-    "portfolio": "Dato Kadaria's portfolio"
+    "source": "Source code on GitHub"
   },
   "about": {
     "metaTitle": "About ChemiCV",

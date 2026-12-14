@@ -8,17 +8,28 @@
 
 .SiteHeader__logo {
     display: flex;
-    align-items: baseline;
-    gap: 3px;
+    align-items: center;
+    gap: 9px;
     font-size: 1.375rem;
     font-weight: 700;
     letter-spacing: -0.02em;
 }
 
+/* The drawn word is in the size of the letters beside it: its frame is
+   as high, in units of the font, as this share of a line. */
+.SiteHeader__logo-word {
+    flex-shrink: 0;
+    height: 0.748em;
+    aspect-ratio: 2406 / 748;
+}
+
 /* "CV" is struck through with the highlighter, a little askew, as a hand
    would do it. */
 .SiteHeader__logo-mark {
-    padding: 0 7px;
+    /* The two letters stand a little apart. The space that follows the
+       last one is taken back from the padding, so the mark stays even. */
+    padding: 0 6px 0 8px;
+    letter-spacing: 0.07em;
     color: #1d2142;
     background: var(--color-marker);
     border-radius: 3px;

@@ -6,10 +6,6 @@ export const SITE_URL =
 
 export const SITE_NAME = 'ChemiCV';
 
-// The portfolio of the person who made this site. The logo in the footer
-// leads to it.
-export const AUTHOR_URL = 'https://datokadaria.ge';
-
 export const REPOSITORY_URL = 'https://github.com/davidkadaria/chemi-cv';
 
 // The pages of the site, as the part after the language: '' is the builder.

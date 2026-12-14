@@ -13,9 +13,8 @@ environment variables that it needs.
   without changing the file, set the environment variable
   `NEXT_PUBLIC_SITE_URL` on the host.
 - `SITE_NAME`.
-- `AUTHOR_URL`: where the logo in the footer leads.
 - `REPOSITORY_URL`: where the "Source code" button of the About page
-  leads. The button works for a visitor only while the repository is
+  and the GitHub icon of the footer lead. The button works for a visitor only while the repository is
   public.
 
 ## Before a release
