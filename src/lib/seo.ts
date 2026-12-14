@@ -24,13 +24,27 @@ type PageMetadata = {
 };
 
 // The metadata every page needs: title, description, canonical link and the
-// texts shown when the page is shared.
+// texts and the picture shown when the page is shared.
+//
+// The picture is named here: what a page writes as `openGraph` takes the
+// place of the picture its folder would give it otherwise.
 export function pageMetadata({
   lang,
   path,
   title,
   description,
 }: PageMetadata): Metadata {
+  // The picture of the site, drawn in src/app/[lang]/opengraph-image.tsx.
+  const images = [
+    {
+      url: `/${lang}/opengraph-image`,
+      width: 1200,
+      height: 630,
+      type: 'image/png',
+      alt: SITE_NAME,
+    },
+  ];
+
   return {
     title,
     description,
@@ -42,11 +56,13 @@ export function pageMetadata({
       description,
       url: `/${lang}${path}`,
       locale: lang === 'ka' ? 'ka_GE' : 'en_US',
+      images,
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
+      images,
     },
   };
 }
