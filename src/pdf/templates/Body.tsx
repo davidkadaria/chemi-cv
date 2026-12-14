@@ -153,7 +153,7 @@ export function sectionEntries({
             .map((item) =>
               item.level ? `${item.language} (${item.level})` : item.language,
             )
-            .join(' · ')}
+            .join(' | ')}
         </Text>,
       ];
 

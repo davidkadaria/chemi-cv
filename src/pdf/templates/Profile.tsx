@@ -16,7 +16,7 @@ import type { TemplateProps } from './types';
 
 const INK = '#1f2227';
 const MUTED = '#5b616e';
-const SEPARATOR = '·';
+const SEPARATOR = '|';
 const PHOTO = 88;
 
 // Profile: the photo beside the name on top, a thick line in the colour
@@ -60,8 +60,10 @@ const styles = StyleSheet.create({
     fontSize: 9,
     color: MUTED,
   },
+  // A bar between the contacts, paler than the text it parts.
   separator: {
-    marginHorizontal: 6,
+    marginHorizontal: 8,
+    opacity: 0.6,
   },
   section: {
     marginTop: 18,

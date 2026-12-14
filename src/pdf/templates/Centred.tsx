@@ -16,7 +16,7 @@ import type { TemplateProps } from './types';
 const INK = '#1a1a1a';
 const MUTED = '#555555';
 const RULE = '#c9cdd4';
-const SEPARATOR = '·';
+const SEPARATOR = '|';
 
 // Centred: the name and the contacts in the middle of the page, and every
 // heading in the middle of a thin line. Quiet and formal.
@@ -53,8 +53,10 @@ const styles = StyleSheet.create({
     fontSize: 9,
     color: MUTED,
   },
+  // A bar between the contacts, paler than the text it parts.
   separator: {
-    marginHorizontal: 6,
+    marginHorizontal: 8,
+    opacity: 0.6,
   },
   section: {
     marginTop: 18,

@@ -54,6 +54,6 @@ export function ensureUrl(url: string) {
   return /^[a-z]+:/i.test(url) ? url : `https://${url}`;
 }
 
-export function joinParts(parts: string[], separator = ' · ') {
+export function joinParts(parts: string[], separator = ' | ') {
   return parts.filter((part) => part.trim()).join(separator);
 }

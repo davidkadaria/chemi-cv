@@ -15,7 +15,7 @@ import type { TemplateProps } from './types';
 
 const INK = '#1a1a1a';
 const MUTED = '#555555';
-const SEPARATOR = '·';
+const SEPARATOR = '|';
 
 // Classic: one column, name on top, a thin rule under every heading.
 //
@@ -48,8 +48,10 @@ const styles = StyleSheet.create({
     fontSize: 9,
     color: MUTED,
   },
+  // A bar between the contacts, paler than the text it parts.
   separator: {
-    marginHorizontal: 6,
+    marginHorizontal: 8,
+    opacity: 0.6,
   },
   section: {
     marginTop: 18,
