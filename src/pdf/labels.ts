@@ -4,8 +4,8 @@ import type { ResumeLanguage } from '@/lib/resume';
 // not the language of the interface.
 export const PDF_LABELS: Record<
   ResumeLanguage,
-  { present: string; summary: string }
+  { present: string; summary: string; contact: string }
 > = {
-  en: { present: 'Present', summary: 'Summary' },
-  ka: { present: 'დღემდე', summary: 'ჩემ შესახებ' },
+  en: { present: 'Present', summary: 'Summary', contact: 'Contact' },
+  ka: { present: 'დღემდე', summary: 'ჩემ შესახებ', contact: 'კონტაქტი' },
 };

@@ -9,6 +9,7 @@ import {
 } from 'react';
 import type { ReactNode } from 'react';
 import { sampleResume } from '@/data/sample';
+import { isResume, withDefaults } from './factory';
 import type { Resume } from './resume';
 
 const STORAGE_KEY = 'chemi-cv-resume-v1';
@@ -82,7 +83,9 @@ function start(): State {
 function loadSaved(): Resume | null {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as Resume) : null;
+    if (!raw) return null;
+    const saved: unknown = JSON.parse(raw);
+    return isResume(saved) ? withDefaults(saved) : null;
   } catch {
     // Damaged data: begin again with the wizard.
     return null;

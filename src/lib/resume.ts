@@ -15,6 +15,9 @@ export type Personal = {
   email: string;
   phone: string;
   location: string;
+  // A picture of the person, as a data URL ('data:image/jpeg;base64,…'),
+  // or '' for none. Only some templates print it.
+  photo: string;
 };
 
 export type ResumeLink = {

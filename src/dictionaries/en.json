@@ -32,7 +32,16 @@
     "headline": "Job title",
     "email": "Email",
     "phone": "Phone",
-    "location": "City, country"
+    "location": "City, country",
+    "photo": {
+      "label": "Photo",
+      "add": "Choose a photo",
+      "change": "Change",
+      "remove": "Remove",
+      "hint": "It is cut to a square around its middle.",
+      "notPrinted": "The chosen template does not print a photo. Sidebar and Profile do.",
+      "refused": "This file is not a picture the browser can read."
+    }
   },
   "links": {
     "title": "Links",
@@ -137,6 +146,22 @@
     "modern": {
       "name": "Modern",
       "blurb": "A coloured header band. Compact and bold."
+    },
+    "sidebar": {
+      "name": "Sidebar",
+      "blurb": "A coloured column with your photo, contacts and skills."
+    },
+    "profile": {
+      "name": "Profile",
+      "blurb": "Your photo beside your name, one column below."
+    },
+    "split": {
+      "name": "Split",
+      "blurb": "Headings on the left, content on the right. Easy for a person to scan, harder for ATS software."
+    },
+    "centred": {
+      "name": "Centred",
+      "blurb": "Name and headings in the middle. Quiet and formal."
     }
   },
   "wizard": {

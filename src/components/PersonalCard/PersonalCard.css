@@ -8,4 +8,9 @@
     .PersonalCard {
         grid-template-columns: 1fr 1fr;
     }
+
+    /* The photo takes the whole row. */
+    .PersonalCard__wide {
+        grid-column: 1 / -1;
+    }
 }

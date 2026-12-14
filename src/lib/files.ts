@@ -1,4 +1,4 @@
-import { isResume } from './factory';
+import { isResume, withDefaults } from './factory';
 import type { Resume } from './resume';
 
 // The name of a saved file, without its ending: the full name as it is
@@ -33,7 +33,7 @@ export function saveFile(file: Blob, name: string) {
 export async function readResumeFile(file: File): Promise<Resume | null> {
   try {
     const data: unknown = JSON.parse(await file.text());
-    return isResume(data) ? data : null;
+    return isResume(data) ? withDefaults(data) : null;
   } catch {
     return null;
   }

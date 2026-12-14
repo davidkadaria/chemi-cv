@@ -1,4 +1,4 @@
-import { sampleResume } from '@/data/sample';
+import { SAMPLE_PHOTO, sampleResume } from '@/data/sample';
 import type { ResumeMeta } from '@/lib/resume';
 import { buildPdfBlob } from './build';
 import { pdfToImages } from './raster';
@@ -20,7 +20,13 @@ export function templateThumbnail(
 
   let picture = cache.get(key);
   if (!picture) {
-    picture = buildPdfBlob({ ...sampleResume(meta.language), meta })
+    const sample = sampleResume(meta.language);
+    picture = buildPdfBlob({
+      ...sample,
+      // The sample has a picture here, to show where a template puts it.
+      personal: { ...sample.personal, photo: SAMPLE_PHOTO },
+      meta,
+    })
       .then((pdf) => pdfToImages(pdf, { width, maxPages: 1 }))
       .then((images) => images[0]);
     cache.set(key, picture);

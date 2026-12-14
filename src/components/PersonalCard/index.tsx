@@ -3,8 +3,10 @@
 import { useDictionary } from '@/lib/dictionary';
 import type { Personal } from '@/lib/resume';
 import { useResume } from '@/lib/store';
+import { printsPhoto } from '@/pdf/templates/list';
 import { Card } from '../Card';
 import { TextField } from '../Field';
+import { PhotoField } from '../PhotoField';
 import './PersonalCard.css';
 
 export function PersonalCard() {
@@ -13,12 +15,20 @@ export function PersonalCard() {
   const labels = dictionary.personal;
   const { personal } = resume;
 
-  const change = (key: keyof Personal) => (value: string) =>
+  // Every field of this card but the photo, which has a field of its own.
+  const change = (key: Exclude<keyof Personal, 'photo'>) => (value: string) =>
     set(['personal', key], value);
 
   return (
     <Card title={labels.title} defaultOpen>
       <div className="PersonalCard">
+        <div className="PersonalCard__wide">
+          <PhotoField
+            value={personal.photo}
+            onChange={(photo) => set(['personal', 'photo'], photo)}
+            printed={printsPhoto(resume.meta.template)}
+          />
+        </div>
         <TextField
           label={labels.fullName}
           value={personal.fullName}

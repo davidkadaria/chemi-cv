@@ -17,6 +17,11 @@ async function main() {
     for (const language of ['ka', 'en'] as const) {
       const resume = sampleResume(language);
       resume.meta.template = template;
+      resume.personal.photo = path.join(
+        process.cwd(),
+        'public',
+        'sample-photo.png',
+      );
       const file = path.join(out, `${template}-${language}.pdf`);
       await renderToFile(renderTemplate(resume), file);
       console.log('rendered', file);

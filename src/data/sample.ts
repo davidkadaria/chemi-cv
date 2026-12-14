@@ -5,6 +5,10 @@ import { SAMPLE_CUSTOM_HEADING, SECTION_HEADINGS } from './headings';
 
 // All sample content is fictional.
 
+// The picture the sample resume carries in the tiles of the template
+// picker: a grey outline of a person, not a photograph of anyone.
+export const SAMPLE_PHOTO = '/sample-photo.png';
+
 function sampleEn(): Resume {
   return {
     meta: { template: 'classic', language: 'en', accent: ACCENTS[0] },
@@ -14,6 +18,7 @@ function sampleEn(): Resume {
       email: 'name.surname@example.com',
       phone: '+995 555 00 00 00',
       location: 'Tbilisi, Georgia',
+      photo: '',
     },
     links: [
       { id: uid(), url: 'linkedin.com/in/name-surname' },
@@ -133,6 +138,7 @@ function sampleKa(): Resume {
       email: 'name.surname@example.com',
       phone: '+995 555 00 00 00',
       location: 'თბილისი, საქართველო',
+      photo: '',
     },
     links: [
       { id: uid(), url: 'linkedin.com/in/name-surname' },
@@ -257,6 +263,7 @@ export function emptyResume(language: ResumeLanguage): Resume {
       email: '',
       phone: '',
       location: '',
+      photo: '',
     },
     links: [],
     summary: '',

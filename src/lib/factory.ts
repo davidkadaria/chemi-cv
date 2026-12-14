@@ -99,6 +99,15 @@ export function withLanguage(resume: Resume, language: ResumeLanguage): Resume {
   };
 }
 
+// Fills in what a resume saved by an older version of the app does not
+// have yet, so the rest of the code can count on every field.
+export function withDefaults(resume: Resume): Resume {
+  return {
+    ...resume,
+    personal: { ...resume.personal, photo: resume.personal.photo ?? '' },
+  };
+}
+
 // A light check of a file the user opens: enough to refuse a wrong file.
 export function isResume(value: unknown): value is Resume {
   if (!value || typeof value !== 'object') return false;

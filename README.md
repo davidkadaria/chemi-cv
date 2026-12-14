@@ -33,6 +33,10 @@ vendor prefixes for the browsers listed in `package.json`.
 - `src/pdf/templates/` holds the templates. `Body.tsx` prints the entries of
   a section for all of them; a template brings its own layout and styles.
   The steps to add one are listed in `list.ts`.
+- A resume can carry a photo. It is kept inside the resume as text
+  (`src/lib/photo.ts` cuts it to a square and makes it small first), so it
+  is saved with everything else. Only the templates named in `list.ts`
+  print it.
 - `src/components/Wizard` is shown on a first visit: it asks for the
   language, template and colour of the resume before the editor opens.
 - `src/components/Editor` is the form. Each card in it changes one part of

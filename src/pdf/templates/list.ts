@@ -3,6 +3,21 @@
 // To add a template: add its id here, its name to the dictionaries and its
 // component to this folder (connected in index.ts). Its picture in the
 // template picker is made from the sample resume, with no extra work.
-export const TEMPLATE_IDS = ['classic', 'modern'] as const;
+export const TEMPLATE_IDS = [
+  'classic',
+  'modern',
+  'sidebar',
+  'profile',
+  'split',
+  'centred',
+] as const;
 
 export type TemplateId = (typeof TEMPLATE_IDS)[number];
+
+// The templates that print the photo of the person. The others leave it
+// out, whether the resume has one or not.
+const WITH_PHOTO: readonly string[] = ['sidebar', 'profile'];
+
+export function printsPhoto(template: string) {
+  return WITH_PHOTO.includes(template);
+}
