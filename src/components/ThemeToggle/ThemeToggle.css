@@ -1,12 +1,18 @@
 .ThemeToggle {
     display: flex;
-    padding: var(--space-sm);
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--tool-height, 36px);
+    height: var(--tool-height, 36px);
     color: var(--color-muted);
     background: var(--color-surface);
     border: 0;
     border-radius: 50%;
+    transition: background 0.15s;
 }
 
 .ThemeToggle:hover {
-    color: var(--color-text);
+    color: #1d2142;
+    background: var(--color-marker);
 }

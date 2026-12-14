@@ -1,0 +1,42 @@
+.HeaderNav {
+    display: flex;
+    gap: var(--space-xs);
+    min-width: 0;
+}
+
+.HeaderNav__link {
+    padding: 6px 12px;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--color-muted);
+    border-radius: var(--radius-pill);
+}
+
+.HeaderNav__link:hover {
+    color: var(--color-text);
+}
+
+/* The open page is drawn over with the highlighter, like the chosen
+   language and the chosen tab of the builder. */
+.HeaderNav__link--active,
+.HeaderNav__link--active:hover {
+    color: #1d2142;
+    background: var(--color-marker);
+}
+
+/* On a phone the logo leads to the builder, so its link gives its place
+   to the buttons. */
+.HeaderNav__link:first-child {
+    display: none;
+}
+
+@media (min-width: 576px) {
+    .HeaderNav {
+        margin-left: var(--space-md);
+    }
+
+    .HeaderNav__link:first-child {
+        display: block;
+    }
+}

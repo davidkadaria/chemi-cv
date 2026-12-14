@@ -9,6 +9,7 @@ import { PersonalCard } from '../PersonalCard';
 import { SectionCard } from '../SectionCard';
 import { SettingsCard } from '../SettingsCard';
 import { SortableList } from '../SortableList';
+import { SiteFooter } from '../SiteFooter';
 import { SummaryCard } from '../SummaryCard';
 import { Undo, useUndo } from '../Undo';
 import './Editor.css';
@@ -54,6 +55,7 @@ export function Editor() {
         )}
         <AddSection />
       </div>
+      <SiteFooter labels={dictionary.footer} />
     </div>
   );
 }

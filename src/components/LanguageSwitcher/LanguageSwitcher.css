@@ -1,12 +1,19 @@
+/* The languages as one piece of paper; the current one is drawn over with
+   the highlighter, like the chosen tab of the builder. */
 .LanguageSwitcher {
     display: flex;
-    gap: 2px;
+    height: var(--tool-height, 36px);
+    padding: 3px;
+    background: var(--color-surface);
+    border-radius: var(--radius-pill);
 }
 
 .LanguageSwitcher__link {
-    padding: var(--space-xs) var(--space-sm);
-    font-size: var(--text-sm);
-    font-weight: 600;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    font-size: var(--text-xs);
+    font-weight: 700;
     color: var(--color-muted);
     border-radius: var(--radius-pill);
 }
@@ -15,7 +22,8 @@
     color: var(--color-text);
 }
 
-.LanguageSwitcher__link--active {
-    color: var(--color-text);
-    background: var(--color-surface);
+.LanguageSwitcher__link--active,
+.LanguageSwitcher__link--active:hover {
+    color: #1d2142;
+    background: var(--color-marker);
 }

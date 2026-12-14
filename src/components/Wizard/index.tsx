@@ -9,6 +9,7 @@ import type { ResumeMeta } from '@/lib/resume';
 import { useResume } from '@/lib/store';
 import { AccentPicker } from '../AccentPicker';
 import { CvLanguagePicker } from '../CvLanguagePicker';
+import { SiteFooter } from '../SiteFooter';
 import { TemplatePicker, TemplateThumbnail } from '../TemplatePicker';
 import './Wizard.css';
 
@@ -217,6 +218,7 @@ export function Wizard() {
           </div>
         )}
       </div>
+      <SiteFooter labels={dictionary.footer} />
     </div>
   );
 }

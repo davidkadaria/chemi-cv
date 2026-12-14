@@ -25,34 +25,13 @@
     transform: rotate(-3deg);
 }
 
-.SiteHeader__tagline {
-    flex: 1;
-    /* It gives way when the header is short of room. */
-    min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    margin-left: var(--space-sm);
-    font-size: var(--text-sm);
-    color: var(--color-muted);
-    /* Hidden on a phone, but it keeps pushing the buttons to the right. */
-    visibility: hidden;
-}
-
-.SiteHeader__link {
-    padding: var(--space-xs) var(--space-sm);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    color: var(--color-muted);
-}
-
-.SiteHeader__link:hover {
-    color: var(--color-text);
-}
-
-@media (min-width: 576px) {
-    .SiteHeader__tagline {
-        visibility: visible;
-    }
+/* The two controls are of one height, each on its own piece of paper. */
+.SiteHeader__tools {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-left: auto;
+    --tool-height: 36px;
 }
 
 @media (min-width: 992px) {

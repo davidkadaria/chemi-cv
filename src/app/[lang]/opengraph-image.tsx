@@ -65,7 +65,7 @@ export default async function Image({ params }: ImageProps) {
         </div>
       </div>
       <div style={{ marginTop: 36, fontSize: 46, fontWeight: 700 }}>
-        {dictionary.header.tagline}
+        {dictionary.footer.tagline}
       </div>
       <div
         style={{

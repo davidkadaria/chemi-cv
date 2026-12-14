@@ -26,5 +26,11 @@ export default async function AboutPage({ params }: PageProps) {
   const { lang } = await params;
   const dictionary = await getDictionary(lang as Locale);
 
-  return <About lang={lang as Locale} labels={dictionary.about} />;
+  return (
+    <About
+      lang={lang as Locale}
+      labels={dictionary.about}
+      footer={dictionary.footer}
+    />
+  );
 }

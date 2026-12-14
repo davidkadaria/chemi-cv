@@ -1,0 +1,33 @@
+.SiteFooter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs) var(--space-md);
+    padding: var(--space-lg) var(--space-md) var(--space-sm);
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+}
+
+/* The mark of the author, in the blue of the portfolio it leads to. */
+.SiteFooter__author {
+    display: flex;
+    padding: var(--space-xs);
+    color: #2563eb;
+    border-radius: var(--radius-sm);
+    transition: transform 0.15s;
+}
+
+.SiteFooter__author:hover {
+    transform: scale(1.12);
+}
+
+.SiteFooter__logo {
+    width: 22px;
+    height: 18px;
+}
+
+/* On the dark desk a lighter blue is seen better. */
+[data-theme='dark'] .SiteFooter__author {
+    color: #60a5fa;
+}
