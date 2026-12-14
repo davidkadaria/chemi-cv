@@ -16,10 +16,11 @@ import './Wizard.css';
 const STEPS = ['language', 'template', 'accent', 'content'] as const;
 
 // The first steps of a new resume: its language, template and colour, then
-// what it starts with. The editor opens after the last step.
+// what it starts with. The editor opens after the last step. A visitor who
+// has a resume already keeps it: the new one is added beside it.
 export function Wizard() {
   const { dictionary } = useDictionary();
-  const { resume, started, replace, closeWizard } = useResume();
+  const { resume, started, add, closeWizard } = useResume();
   const labels = dictionary.wizard;
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -50,7 +51,7 @@ export function Wizard() {
       content === 'sample'
         ? sampleResume(meta.language)
         : emptyResume(meta.language);
-    replace({ ...base, meta });
+    add({ ...base, meta });
   }
 
   async function openFile(event: ChangeEvent<HTMLInputElement>) {
@@ -60,8 +61,8 @@ export function Wizard() {
     if (!file) return;
 
     const saved = await readResumeFile(file);
-    if (saved) replace(saved);
-    else setError(dictionary.toolbar.importError);
+    if (saved) add(saved);
+    else setError(dictionary.resumes.importError);
   }
 
   return (
@@ -119,9 +120,6 @@ export function Wizard() {
 
             {step === 'content' && (
               <>
-                {started && (
-                  <p className="Wizard__note">{labels.content.replaceNote}</p>
-                )}
                 <button
                   type="button"
                   className="Wizard__option"

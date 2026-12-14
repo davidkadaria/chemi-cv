@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The mark of the logo: "CV" on the yellow of the highlighter, a little
+       askew. The letters are outlines of FiraGO Bold. -->
   <rect width="64" height="64" rx="14" fill="#1d2142"/>
-  <rect x="17" y="12" width="30" height="40" rx="3" fill="#ffffff"/>
-  <rect x="21" y="17" width="17" height="7" rx="1.5" fill="#ffd84a"/>
-  <rect x="22" y="28" width="20" height="2.5" rx="1.25" fill="#b9bfdb"/>
-  <rect x="22" y="34" width="20" height="2.5" rx="1.25" fill="#b9bfdb"/>
-  <rect x="22" y="40" width="13" height="2.5" rx="1.25" fill="#b9bfdb"/>
+  <g transform="rotate(-4 32 32)">
+    <rect x="9" y="15" width="46" height="34" rx="5" fill="#ffd84a"/>
+    <path transform="translate(16.16 40.84) scale(0.02551)" fill="#1d2142" d="M348 -710Q413 -710 464 -691Q514 -672 559 -634L481 -541Q450 -565 420 -577Q390 -589 356 -589Q286 -589 246 -530Q205 -471 205 -348Q205 -227 246 -168Q286 -110 358 -110Q396 -110 427 -124Q458 -139 494 -166L567 -72Q528 -33 473 -8Q417 17 350 17Q254 17 183 -25Q112 -67 73 -149Q33 -232 33 -348Q33 -461 74 -543Q114 -625 186 -667Q257 -710 348 -710ZM1016 0L812 0L612 -693L785 -693L917 -128L1041 -693L1209 -693Z"/>
+  </g>
 </svg>

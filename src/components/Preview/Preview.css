@@ -24,6 +24,15 @@
     color: var(--color-muted);
 }
 
+/* Said over a page that is still white. */
+.Preview__hint {
+    margin: var(--space-sm) var(--space-md) 0;
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--text-sm);
+    background: var(--color-accent-soft);
+    border-radius: var(--radius-sm);
+}
+
 .Preview__pages {
     flex: 1;
     display: flex;

@@ -12,6 +12,17 @@ const DELAY = 450;
 // Width of the page pictures in pixels: sharp on a large screen too.
 const PAGE_WIDTH = 1400;
 
+// True for a resume with nothing written in it yet: its page is white.
+function isBlank(resume: Resume) {
+  const { fullName, headline, email, phone, location } = resume.personal;
+  const written = [fullName, headline, email, phone, location, resume.summary];
+  return (
+    written.every((text) => !text.trim()) &&
+    resume.links.length === 0 &&
+    resume.sections.every((section) => section.items.length === 0)
+  );
+}
+
 type PreviewProps = {
   onBuilt: (pdf: Blob) => void;
 };
@@ -73,6 +84,8 @@ export function Preview({ onBuilt }: PreviewProps) {
             : pages.length > 0 && pageCount}
         </span>
       </div>
+
+      {isBlank(resume) && <p className="Preview__hint">{labels.blank}</p>}
 
       {failed ? (
         <p className="Preview__error">{labels.error}</p>

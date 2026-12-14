@@ -1,6 +1,8 @@
+'use client';
+
 import { useDictionary } from '@/lib/dictionary';
-import { removeItem } from '@/lib/list';
 import { Icon } from '../Icon';
+import { Undo, useUndo } from '../Undo';
 import './BulletsField.css';
 
 type BulletsFieldProps = {
@@ -12,6 +14,7 @@ type BulletsFieldProps = {
 export function BulletsField({ bullets, onChange }: BulletsFieldProps) {
   const { dictionary } = useDictionary();
   const labels = dictionary.item;
+  const { canUndo, remove, undo } = useUndo(bullets, onChange);
 
   function changeOne(index: number, value: string) {
     onChange(
@@ -37,12 +40,19 @@ export function BulletsField({ bullets, onChange }: BulletsFieldProps) {
             className="BulletsField__remove"
             aria-label={labels.removeBullet}
             title={labels.removeBullet}
-            onClick={() => onChange(removeItem(bullets, index))}
+            onClick={() => remove(index)}
           >
             <Icon name="close" />
           </button>
         </div>
       ))}
+      {canUndo && (
+        <Undo
+          text={labels.bulletRemoved}
+          label={dictionary.section.undo}
+          onUndo={undo}
+        />
+      )}
       <button
         type="button"
         className="BulletsField__add"

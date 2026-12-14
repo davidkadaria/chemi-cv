@@ -12,6 +12,7 @@ Georgian text.
 npm install
 npm run dev            # http://localhost:3000
 npm run render:sample  # sample PDFs of every template in out/
+npm test               # the tests
 ```
 
 ## Documentation
@@ -29,6 +30,7 @@ Everything is in [`docs`](./docs/README.md):
 - [Texts and choices](./docs/texts-and-choices.md): dictionaries, headings,
   colours, link icons, languages.
 - [Design](./docs/design.md): how the site itself looks.
+- [Tests](./docs/testing.md): what is checked, and what is not.
 - [Publishing](./docs/publishing.md): the address, a release, the fonts.
 - [When something breaks](./docs/troubleshooting.md).
 

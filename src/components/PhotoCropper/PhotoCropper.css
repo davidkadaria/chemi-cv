@@ -1,0 +1,104 @@
+.PhotoCropper {
+    width: calc(100% - var(--space-lg));
+    max-width: 380px;
+    padding: 0;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 0;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sheet);
+}
+
+.PhotoCropper::backdrop {
+    background: rgba(18, 20, 40, 0.6);
+}
+
+.PhotoCropper__box {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+}
+
+.PhotoCropper__title {
+    font-size: var(--text-lg);
+    font-weight: 700;
+}
+
+.PhotoCropper__text {
+    margin-top: calc(var(--space-sm) * -1);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+}
+
+/* The round window the picture is seen through. What is outside it is
+   not printed by the template with a round photo; a template with a
+   square one prints the corners too, so they are shown, paler. */
+.PhotoCropper__window {
+    position: relative;
+    align-self: center;
+    width: min(260px, 100%);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+}
+
+.PhotoCropper__window::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 0 200px rgba(18, 20, 40, 0.45);
+    pointer-events: none;
+}
+
+.PhotoCropper__picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    /* The picture is dragged, so the page under it must not scroll. */
+    touch-action: none;
+}
+
+.PhotoCropper__picture:active {
+    cursor: grabbing;
+}
+
+.PhotoCropper__zoom {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+}
+
+.PhotoCropper__zoom input {
+    flex: 1;
+    accent-color: var(--color-accent);
+}
+
+.PhotoCropper__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-sm);
+}
+
+.PhotoCropper__button {
+    padding: 8px var(--space-md);
+    font-weight: 600;
+    background: none;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-pill);
+}
+
+.PhotoCropper__button:hover {
+    border-color: var(--color-text);
+}
+
+.PhotoCropper__button--primary,
+.PhotoCropper__button--primary:hover {
+    color: var(--color-on-accent);
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+}

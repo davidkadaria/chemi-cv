@@ -40,5 +40,6 @@ when it needs other fields.
 ## Change the key the resume is saved under
 
 `STORAGE_KEY` in `src/lib/store.tsx`. Changing it makes every visitor
-start again with an empty resume, so do it only when the document changes
-so much that old ones cannot be read.
+start again with no resumes, unless the old key is still read: see how
+`loadSaved` reads `OLD_STORAGE_KEY`. Do it only when what is saved changes
+so much that the old form cannot be read as it is.

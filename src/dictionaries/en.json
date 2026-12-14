@@ -13,11 +13,20 @@
     "preview": "Preview"
   },
   "toolbar": {
-    "download": "Download PDF",
+    "download": "Download PDF"
+  },
+  "resumes": {
+    "title": "My CVs",
+    "untitled": "No name yet",
     "new": "New CV",
-    "export": "Save data",
-    "import": "Open data",
-    "importError": "This file is not a ChemiCV data file."
+    "duplicate": "Make a copy",
+    "remove": "Delete this CV",
+    "removed": "The CV was deleted.",
+    "undo": "Put it back",
+    "import": "Open a data file",
+    "export": "Save this CV as a data file",
+    "importError": "This file is not a ChemiCV data file.",
+    "hint": "Your CVs are kept in this browser only. A data file is a copy you can keep or open on another device."
   },
   "settings": {
     "title": "Settings",
@@ -38,10 +47,14 @@
       "add": "Choose a photo",
       "change": "Change",
       "remove": "Remove",
-      "hint": "It is cut to a square around its middle.",
-      "notPrinted": "The chosen template does not print a photo. Sidebar and Profile do.",
+      "hint": "Choose again to move or change it.",
       "refused": "This file is not a picture the browser can read.",
-      "wanted": "The chosen template has a place for your photo."
+      "wanted": "The chosen template has a place for your photo.",
+      "cropTitle": "Place the photo",
+      "cropText": "Drag the picture to move it. The circle shows what a round photo keeps.",
+      "zoom": "Size",
+      "use": "Use this photo",
+      "cancel": "Cancel"
     }
   },
   "links": {
@@ -101,7 +114,8 @@
       "October",
       "November",
       "December"
-    ]
+    ],
+    "bulletRemoved": "The point was deleted."
   },
   "experience": {
     "position": "Position",
@@ -139,7 +153,8 @@
     "rendering": "Updating…",
     "error": "The PDF could not be built",
     "onePage": "1 page",
-    "pages": "{count} pages"
+    "pages": "{count} pages",
+    "blank": "Your CV will appear here as you fill in the form. Start with your name."
   },
   "templates": {
     "classic": {
@@ -161,6 +176,10 @@
     "split": {
       "name": "Split",
       "blurb": "Headings on the left, content on the right. Easy for a person to scan, harder for ATS software."
+    },
+    "timeline": {
+      "name": "Timeline",
+      "blurb": "Dates in a column on the left. Easy to follow through the years."
     },
     "centred": {
       "name": "Centred",
@@ -191,8 +210,7 @@
       "empty": "With an empty CV",
       "emptyText": "Only the section titles, nothing filled in.",
       "file": "Open my saved data",
-      "fileText": "Continue from a file you saved here before.",
-      "replaceNote": "This replaces the CV you have now."
+      "fileText": "Continue from a file you saved here before."
     }
   },
   "nav": {

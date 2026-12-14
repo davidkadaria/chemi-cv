@@ -8,6 +8,7 @@ import { Modern } from './Modern';
 import { Profile } from './Profile';
 import { Sidebar } from './Sidebar';
 import { Split } from './Split';
+import { Timeline } from './Timeline';
 import { TEMPLATE_IDS } from './list';
 import type { TemplateId } from './list';
 import type { TemplateProps } from './types';
@@ -18,6 +19,7 @@ const DOCUMENTS: Record<TemplateId, ComponentType<TemplateProps>> = {
   sidebar: Sidebar,
   profile: Profile,
   split: Split,
+  timeline: Timeline,
   centred: Centred,
 };
 

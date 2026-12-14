@@ -3,31 +3,38 @@
 
 import { useRef, useState } from 'react';
 import { useDictionary } from '@/lib/dictionary';
-import { readPhoto } from '@/lib/photo';
+import { loadPicture } from '@/lib/photo';
+import { PhotoCropper } from '../PhotoCropper';
 import './PhotoField.css';
 
 type PhotoFieldProps = {
   // A data URL, or '' for no photo.
   value: string;
   onChange: (photo: string) => void;
-  // False when the chosen template leaves the photo out.
-  printed: boolean;
 };
 
 // The photo of the person: a small picture of it, a button to choose a
 // file and one to take the photo away.
-export function PhotoField({ value, onChange, printed }: PhotoFieldProps) {
+export function PhotoField({ value, onChange }: PhotoFieldProps) {
   const { dictionary } = useDictionary();
   const labels = dictionary.personal.photo;
   const input = useRef<HTMLInputElement>(null);
   const [refused, setRefused] = useState(false);
+  // The picture that was just chosen, until its square is chosen too.
+  const [picture, setPicture] = useState<ImageBitmap | null>(null);
 
   async function choose(file: File | undefined) {
     if (!file) return;
 
-    const photo = await readPhoto(file);
-    setRefused(photo === null);
-    if (photo) onChange(photo);
+    const loaded = await loadPicture(file);
+    setRefused(loaded === null);
+    // A picture that was read is shown next, to choose its square.
+    setPicture(loaded);
+  }
+
+  function close() {
+    picture?.close();
+    setPicture(null);
   }
 
   return (
@@ -65,10 +72,19 @@ export function PhotoField({ value, onChange, printed }: PhotoFieldProps) {
           </p>
         ) : (
           <p className="PhotoField__hint">
-            {!printed ? labels.notPrinted : value ? labels.hint : labels.wanted}
+            {value ? labels.hint : labels.wanted}
           </p>
         )}
       </div>
+
+      <PhotoCropper
+        picture={picture}
+        onDone={(photo) => {
+          onChange(photo);
+          close();
+        }}
+        onCancel={close}
+      />
 
       {/* The real file field is hidden; the button above opens it. */}
       <input

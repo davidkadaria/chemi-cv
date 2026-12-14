@@ -22,13 +22,16 @@ export function PersonalCard() {
   return (
     <Card title={labels.title} defaultOpen>
       <div className="PersonalCard">
-        <div className="PersonalCard__wide">
-          <PhotoField
-            value={personal.photo}
-            onChange={(photo) => set(['personal', 'photo'], photo)}
-            printed={printsPhoto(resume.meta.template)}
-          />
-        </div>
+        {/* The photo is asked for only by the templates that print it. A
+            photo chosen earlier is kept, and comes back with them. */}
+        {printsPhoto(resume.meta.template) && (
+          <div className="PersonalCard__wide">
+            <PhotoField
+              value={personal.photo}
+              onChange={(photo) => set(['personal', 'photo'], photo)}
+            />
+          </div>
+        )}
         <TextField
           label={labels.fullName}
           value={personal.fullName}

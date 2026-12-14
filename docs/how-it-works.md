@@ -22,15 +22,24 @@ read it, and the saved file is this object as JSON.
 - Dates are kept as `'YYYY-MM'` or `'YYYY'`. An entry that still goes on
   has `current: true`.
 - Text can carry `**bold**` and `*italic*`. `src/pdf/Rich.tsx` prints it.
-- The photo is a data URL inside the document, or `''`.
-  `src/lib/photo.ts` cuts it to a square and makes it small before it is
-  kept, so it fits in the browser's storage.
+- The photo is a data URL inside the document, or `''`. The visitor
+  chooses which square of the picture to keep
+  (`src/components/PhotoCropper`); `src/lib/photo.ts` cuts it out and
+  makes it small, so it fits in the browser's storage. The field for it
+  is shown only with a template that prints a photo.
 
 ## Where it is kept
 
-`src/lib/store.tsx` holds the document in React state and writes it to
-`localStorage` under `chemi-cv-resume-v1` after every change. Nothing is
-sent anywhere.
+`src/lib/store.tsx` holds the visitor's resumes in React state and writes
+them to `localStorage` under `chemi-cv-resumes-v2` after every change.
+Nothing is sent anywhere.
+
+A visitor can keep several resumes: one for each kind of job, or one in
+each language. One of them is open in the editor. The "My CVs" menu of
+the toolbar (`src/components/ResumeMenu`) lists them, makes a new one or
+a copy, and deletes one. The first version of the site kept a single
+resume under `chemi-cv-resume-v1`; it is still read, so nobody lost
+theirs.
 
 A component changes one value by its path:
 
@@ -39,8 +48,8 @@ set(['personal', 'email'], value);
 set(['sections', 0, 'items', 2, 'position'], value);
 ```
 
-"Save data" in the toolbar downloads the document as a `.json` file, and
-"Open data" reads one back (`src/lib/files.ts`).
+The same menu saves the open resume as a `.json` file and opens such a
+file as one more resume (`src/lib/files.ts`).
 
 A resume saved by an older version of the site may lack a field that was
 added later. `withDefaults` in `src/lib/factory.ts` fills such fields in
@@ -77,7 +86,8 @@ the document. `src/components/ItemEditor` holds the fields of every kind
 of section. The sections can be dragged into another order
 (`src/components/SortableList`).
 
-Nothing is asked before a section or an entry is deleted. For eight
+Nothing is asked before a section, an entry, a point or a whole resume is
+deleted. For eight
 seconds after it, a line offers to put it back (`src/components/Undo`).
 
 `src/components/Wizard` is shown on a first visit. It asks for the

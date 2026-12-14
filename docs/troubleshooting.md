@@ -17,15 +17,15 @@
 
 ## In the site
 
-| What you see                                 | Cause and fix                                                                                                                     |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| The preview says it could not be made        | The template threw an error. Open the browser console: the message is there.                                                      |
-| The preview does not change                  | It is built 450 ms after the last change. If it stays, look at the console.                                                       |
-| The wizard does not appear                   | A resume is saved. Delete `chemi-cv-resume-v1` from `localStorage`.                                                               |
-| "Open data" refuses a file                   | The file is not a resume saved by the site (`isResume` in `src/lib/factory.ts`).                                                  |
-| An old resume breaks after a field was added | Fill the field in `withDefaults` in `src/lib/factory.ts`.                                                                         |
-| A photo is refused                           | The browser cannot read that kind of picture. JPEG and PNG always work.                                                           |
-| The resume is gone                           | It lives in one browser. Another browser, a private window or cleared site data starts empty. "Save data" keeps a copy as a file. |
+| What you see                                 | Cause and fix                                                                                                                                                  |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The preview says it could not be made        | The template threw an error. Open the browser console: the message is there.                                                                                   |
+| The preview does not change                  | It is built 450 ms after the last change. If it stays, look at the console.                                                                                    |
+| The wizard does not appear                   | A resume is saved. Delete `chemi-cv-resumes-v2` (and `chemi-cv-resume-v1`, if it is there) from `localStorage`.                                                |
+| Opening a data file is refused               | The file is not a resume saved by the site (`isResume` in `src/lib/factory.ts`).                                                                               |
+| An old resume breaks after a field was added | Fill the field in `withDefaults` in `src/lib/factory.ts`.                                                                                                      |
+| A photo is refused                           | The browser cannot read that kind of picture. JPEG and PNG always work.                                                                                        |
+| The resume is gone                           | It lives in one browser. Another browser, a private window or cleared site data starts empty. "Save this CV as a data file" in the "My CVs" menu keeps a copy. |
 
 ## A change does not show
 

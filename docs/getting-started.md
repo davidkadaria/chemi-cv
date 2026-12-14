@@ -15,8 +15,8 @@ Open `http://localhost:3000`. It sends you to `/ka`, the Georgian
 interface; the English one is under `/en`.
 
 A first visit opens the wizard. To see it again, clear the saved resume:
-in the browser's developer tools, delete `chemi-cv-resume-v1` from
-`localStorage`, or press "New CV" in the toolbar.
+in the browser's developer tools, delete `chemi-cv-resumes-v2` from
+`localStorage`, or choose "New CV" in the "My CVs" menu.
 
 ## Commands
 
@@ -25,13 +25,15 @@ npm run dev            # development server, http://localhost:3000
 npm run build          # production build
 npm run start          # serve the production build
 npm run lint           # look for mistakes in the code
+npm test               # the tests, a few seconds
+npm run test:watch     # the tests, run again on every change
 npm run render:sample  # a PDF of every template, in out/
 npm run format         # format every file with Prettier
 npm run format:check   # say which files are not formatted
 ```
 
-There are no automated tests. Before a commit, run `npm run format`,
-`npm run lint` and `npx tsc --noEmit`, and look at what you changed.
+Before a commit, run `npm run format`, `npm run lint`, `npx tsc --noEmit`
+and `npm test`, and look at what you changed. See [Tests](./testing.md).
 
 ## Where things are
 
@@ -51,6 +53,7 @@ src/
   pdf/                 everything that builds or reads the PDF
     templates/         one file for each template
   styles/              colours, sizes, fonts of the interface
+tests/                 the tests, and the resumes they print
 ```
 
 ## How the code is written

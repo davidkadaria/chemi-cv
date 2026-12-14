@@ -34,7 +34,7 @@ type View = 'edit' | 'preview';
 // wizard on a first visit, the editor and the preview after that.
 function Workspace() {
   const { dictionary } = useDictionary();
-  const { ready, wizard } = useResume();
+  const { ready, wizard, currentId } = useResume();
   // The newest PDF. The preview builds it, the toolbar downloads it.
   const [pdf, setPdf] = useState<Blob | null>(null);
   // A narrow screen shows one half at a time; a wide one shows both.
@@ -67,7 +67,9 @@ function Workspace() {
 
       <div className={`Builder__panes Builder__panes--${view}`}>
         <div className="Builder__pane Builder__pane--edit">
-          <Editor />
+          {/* Another resume gets a form of its own: its cards closed, and
+              nothing left to put back from the one before. */}
+          <Editor key={currentId} />
         </div>
         <div className="Builder__pane Builder__pane--preview">
           <Preview onBuilt={setPdf} />

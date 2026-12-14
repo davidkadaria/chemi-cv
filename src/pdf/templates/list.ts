@@ -11,6 +11,7 @@ export const TEMPLATE_IDS = [
   'sidebar',
   'profile',
   'split',
+  'timeline',
   'centred',
 ] as const;
 

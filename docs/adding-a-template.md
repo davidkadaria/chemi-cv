@@ -13,13 +13,14 @@ work.
 2. **Write it.** Copy the nearest existing template to
    `src/pdf/templates/YourName.tsx` and change it.
 
-   | To make…                      | Copy          |
-   | ----------------------------- | ------------- |
-   | one column, another look      | `Classic.tsx` |
-   | a coloured band on top        | `Modern.tsx`  |
-   | a photo beside the name       | `Profile.tsx` |
-   | two columns                   | `Sidebar.tsx` |
-   | headings drawn as a component | `Centred.tsx` |
+   | To make…                      | Copy           |
+   | ----------------------------- | -------------- |
+   | one column, another look      | `Classic.tsx`  |
+   | a coloured band on top        | `Modern.tsx`   |
+   | a photo beside the name       | `Profile.tsx`  |
+   | two columns                   | `Sidebar.tsx`  |
+   | entries laid out its own way  | `Timeline.tsx` |
+   | headings drawn as a component | `Centred.tsx`  |
 
 3. **Connect it.** In `src/pdf/templates/index.ts`, import the component
    and add it to `DOCUMENTS`.
@@ -73,8 +74,9 @@ the same in every template:
 `skillGroup`. A copied template has them all.
 
 A template that lays a section out its own way draws it itself. `Sidebar`
-does so for the skills and the languages in its narrow column, and `Split`
-for its row of heading and content.
+does so for the skills and the languages in its narrow column, `Split` for
+its row of heading and content, and `Timeline` for every entry: a date on
+the left, the entry on the right.
 
 ## react-pdf is not CSS
 
@@ -110,9 +112,19 @@ Each of these was learned from a fault.
    description says so.
 7. **An address is one long word.** In a narrow column, give it a width
    and let it break (see `Address` in `Sidebar`), or it runs over the text
-   beside it.
+   beside it. Any other word of more than 30 letters is broken by
+   `src/pdf/fonts.ts`.
 
 ## Check it
+
+```
+npm test
+```
+
+prints the new template with five difficult resumes and reads the PDFs
+back: nothing lost, nothing off the page, no heading alone at the end of
+a page, the name first, the ATS score. A new template is tested with no
+test to write. Then look at it:
 
 ```
 npm run render:sample

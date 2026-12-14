@@ -6,12 +6,6 @@
     padding: 0 var(--space-md) var(--space-sm);
 }
 
-.Toolbar__error {
-    width: 100%;
-    font-size: var(--text-sm);
-    color: var(--color-danger);
-}
-
 .Toolbar__button {
     display: flex;
     align-items: center;
@@ -49,12 +43,12 @@
     cursor: default;
 }
 
-@media (min-width: 576px) {
-    /* The two buttons about the finished PDF sit on the right. */
-    .Toolbar__button--check {
-        margin-left: auto;
-    }
+/* The two buttons about the finished PDF sit on the right. */
+.Toolbar__button--check {
+    margin-left: auto;
+}
 
+@media (min-width: 576px) {
     .Toolbar__button--primary {
         flex: none;
     }
