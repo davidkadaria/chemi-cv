@@ -3,6 +3,8 @@
 // To add a template: add its id here, its name to the dictionaries and its
 // component to this folder (connected in index.ts). Its picture in the
 // template picker is made from the sample resume, with no extra work.
+// The steps in full, and the rules a template keeps, are in
+// docs/adding-a-template.md.
 export const TEMPLATE_IDS = [
   'classic',
   'modern',
