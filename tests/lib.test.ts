@@ -4,7 +4,7 @@ import { isLight, onPaper } from '@/lib/color';
 import { isResume, withDefaults, withLanguage } from '@/lib/factory';
 import { dataFilename, pdfFilename } from '@/lib/files';
 import { ensureUrl, formatDate, formatRange, joinParts } from '@/lib/format';
-import { moveItem, removeItem } from '@/lib/list';
+import { moveItem } from '@/lib/list';
 import { MIDDLE, cropSquare } from '@/lib/photo';
 import { detectPlatform, displayUrl } from '@/lib/platform';
 import type { Resume } from '@/lib/resume';
@@ -49,6 +49,8 @@ describe('dates', () => {
     expect(formatDate('2024-03', 'ka')).toBe('მარ 2024');
     expect(formatDate('2024', 'en')).toBe('2024');
     expect(formatDate('', 'en')).toBe('');
+    // A month whose year is not written yet prints as nothing.
+    expect(formatDate('-03', 'en')).toBe('');
   });
 
   it('make a range, open when the work goes on', () => {
@@ -75,11 +77,10 @@ describe('small helpers', () => {
     expect(ensureUrl('http://example.com')).toBe('http://example.com');
   });
 
-  it('move and remove without touching the old list', () => {
+  it('move without touching the old list', () => {
     const list = ['a', 'b', 'c'];
     expect(moveItem(list, 0, 2)).toEqual(['b', 'c', 'a']);
     expect(moveItem(list, 0, 5)).toBe(list);
-    expect(removeItem(list, 1)).toEqual(['a', 'c']);
     expect(list).toEqual(['a', 'b', 'c']);
   });
 });

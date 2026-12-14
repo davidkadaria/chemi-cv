@@ -4,7 +4,8 @@ import './MonthField.css';
 
 type MonthFieldProps = {
   label: string;
-  // 'YYYY-MM', 'YYYY' or an empty string.
+  // 'YYYY-MM', 'YYYY', '-MM' while the year is not written yet, or an
+  // empty string.
   value: string;
   onChange: (value: string) => void;
   disabled?: boolean;
@@ -27,8 +28,11 @@ export function MonthField({
     label: name,
   }));
 
+  // The month stands first in the form, so it is often chosen first. It is
+  // kept then as '-MM', a date without a year yet, and not thrown away.
+  // Nothing is printed for it until the year is written.
   function change(nextYear: string, nextMonth: string) {
-    onChange(nextMonth && nextYear ? `${nextYear}-${nextMonth}` : nextYear);
+    onChange(nextMonth ? `${nextYear}-${nextMonth}` : nextYear);
   }
 
   return (

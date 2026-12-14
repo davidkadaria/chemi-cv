@@ -26,7 +26,8 @@ export type ResumeLink = {
 };
 
 // Dates are kept as 'YYYY-MM' (or 'YYYY'); an empty end date with
-// `current: true` prints as "Present".
+// `current: true` prints as "Present". While a month is chosen and its year
+// is not written yet, the date is '-MM'; it is printed as nothing.
 export type DateRange = {
   start: string;
   end: string;

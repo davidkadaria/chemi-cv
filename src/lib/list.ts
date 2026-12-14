@@ -9,7 +9,3 @@ export function moveItem<T>(list: T[], from: number, to: number): T[] {
   copy.splice(to, 0, item);
   return copy;
 }
-
-export function removeItem<T>(list: T[], index: number): T[] {
-  return list.filter((_, position) => position !== index);
-}

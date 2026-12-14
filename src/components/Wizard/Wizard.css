@@ -87,7 +87,6 @@
     width: 100%;
 }
 
-.Wizard__note,
 .Wizard__error {
     font-size: var(--text-sm);
     color: var(--color-danger);
