@@ -1,7 +1,7 @@
 # Adding a template
 
 A template is a React component that draws the resume with
-[react-pdf](https://react-pdf.org/). Adding one touches four files; the
+[react-pdf](https://react-pdf.org/). Adding one touches five files; the
 picker, the wizard, the preview and the download then use it with no more
 work.
 
@@ -26,8 +26,52 @@ work.
    and add it to `DOCUMENTS`.
 4. **Describe it.** In both dictionaries, under `templates`, add its
    `name` and a one-line `blurb`.
+5. **Give its spacing.** In `src/pdf/templates/layout.ts`, add a row to
+   `OWN`: its four margins, the space above a section and the space under
+   a heading, in points. The advanced settings begin with these numbers,
+   and the density setting makes them smaller or larger.
 
-TypeScript does not compile until steps 3 and 4 are done.
+TypeScript does not compile until steps 3, 4 and 5 are done.
+
+## Spacing and text size come from the layout
+
+A visitor can change the margins, the two gaps and the text size in the
+advanced settings. So a template does not write these numbers itself; it
+asks for them:
+
+```tsx
+const stylesFor = (layout: Layout) =>
+  sized(
+    {
+      page: {
+        paddingTop: layout.top,
+        paddingRight: layout.right,
+        paddingBottom: layout.bottom,
+        paddingLeft: layout.left,
+        fontSize: 9.5,
+      },
+      section: { marginTop: layout.sectionGap },
+      heading: { marginBottom: layout.headingGap, fontSize: 10 },
+    },
+    layout.scale,
+  );
+
+export function YourName({ resume }: TemplateProps) {
+  const layout = layoutOf(resume.meta);
+  const styles = stylesFor(layout);
+  …
+}
+```
+
+- `layoutOf(meta)` gives the numbers in points: what the visitor set, or
+  the row of `OWN` at the chosen density when nothing is set.
+- `sized` multiplies every `fontSize` by `layout.scale`. Write the sizes
+  for body text of 9.5 points, as the other templates do. A size given
+  outside the styles is multiplied by hand: `size={9 * layout.scale}`.
+- A part drawn by a component of its own gets `styles` as a prop (see
+  `Heading` in `Modern`).
+- A template with no gap under a heading has `null` for it in `OWN`, and
+  the form closes that field (see `split`).
 
 ## What a template is made of
 

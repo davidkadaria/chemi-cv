@@ -1,12 +1,5 @@
 import type { ReactNode } from 'react';
-import {
-  Document,
-  Link,
-  Page,
-  StyleSheet,
-  Text,
-  View,
-} from '@react-pdf/renderer';
+import { Document, Link, Page, Text, View } from '@react-pdf/renderer';
 import { isLight, onPaper } from '@/lib/color';
 import { ensureUrl } from '@/lib/format';
 import { detectPlatform, displayUrl } from '@/lib/platform';
@@ -19,15 +12,15 @@ import { LinkIcon } from '../LinkIcon';
 import { Photo } from '../Photo';
 import { Rich } from '../Rich';
 import { Headed, printedSections, sectionEntries } from './Body';
+import { layoutOf, sized } from './layout';
+import type { Layout } from './layout';
 import type { TemplateProps } from './types';
 
 const INK = '#1f2227';
 const MUTED = '#5b616e';
-const TOP = 38;
 // The width of the coloured column, and the space at its sides.
 const COLUMN = 178;
 const COLUMN_SIDE = 20;
-const SIDE = 30;
 const PHOTO = 104;
 // The icon of a link in the column, and the space after it.
 const LINK_ICON = 9;
@@ -39,144 +32,153 @@ const LINK_GAP = 5;
 //
 // The colour of the column is drawn on every page. What is written in it
 // starts on the first page and goes on to the next when it is long.
-const styles = StyleSheet.create({
-  page: {
-    paddingTop: TOP,
-    paddingBottom: 36,
-    fontFamily: 'FiraGO',
-    fontSize: 9.5,
-    lineHeight: 1.5,
-    color: INK,
-  },
-  columnColour: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    left: 0,
-    width: COLUMN,
-  },
-  column: {
-    position: 'absolute',
-    top: TOP,
-    left: 0,
-    width: COLUMN,
-    paddingHorizontal: COLUMN_SIDE,
-    fontSize: 9,
-  },
-  photo: {
-    marginBottom: 20,
-    alignItems: 'center',
-  },
-  columnSection: {
-    marginBottom: 18,
-  },
-  columnHeading: {
-    marginBottom: 7,
-    paddingBottom: 3,
-    borderBottomWidth: 0.75,
-    fontSize: 9.5,
-    fontWeight: 700,
-    letterSpacing: 0.8,
-    lineHeight: 1.3,
-  },
-  columnRow: {
-    marginTop: 4,
-  },
-  firstLinkRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-  },
-  linkRow: {
-    marginTop: 4,
-    flexDirection: 'row',
-    // A long address takes two lines; the icon stays beside the first.
-    alignItems: 'flex-start',
-  },
-  linkText: {
-    marginLeft: LINK_GAP,
-  },
-  skillGroupName: {
-    fontWeight: 700,
-  },
-  level: {
-    opacity: 0.75,
-  },
-  main: {
-    marginLeft: COLUMN,
-    paddingHorizontal: SIDE,
-  },
-  name: {
-    fontSize: 24,
-    fontWeight: 700,
-    lineHeight: 1.2,
-  },
-  headline: {
-    marginTop: 3,
-    fontSize: 12,
-    fontWeight: 500,
-  },
-  section: {
-    marginTop: 18,
-  },
-  heading: {
-    marginBottom: 9,
-    fontSize: 10.5,
-    fontWeight: 700,
-    letterSpacing: 0.9,
-    lineHeight: 1.3,
-  },
-  item: {
-    marginTop: 12,
-  },
-  itemHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'baseline',
-  },
-  itemTitle: {
-    flex: 1,
-    paddingRight: 8,
-    fontSize: 10.5,
-    fontWeight: 700,
-    lineHeight: 1.35,
-  },
-  itemDate: {
-    fontSize: 9,
-    fontWeight: 500,
-    color: MUTED,
-  },
-  itemSub: {
-    marginTop: 1,
-    fontWeight: 500,
-    color: MUTED,
-  },
-  body: {
-    marginTop: 5,
-  },
-  link: {
-    color: MUTED,
-    textDecoration: 'none',
-  },
-  bullets: {
-    marginTop: 3,
-  },
-  bulletRow: {
-    marginTop: 3,
-    flexDirection: 'row',
-  },
-  bulletDot: {
-    width: 11,
-  },
-  bulletText: {
-    flex: 1,
-  },
-  skillRow: {
-    marginTop: 4,
-  },
-  skillGroup: {
-    fontWeight: 700,
-  },
-});
+const stylesFor = (layout: Layout) =>
+  sized(
+    {
+      page: {
+        paddingTop: layout.top,
+        paddingBottom: layout.bottom,
+        fontFamily: 'FiraGO',
+        fontSize: 9.5,
+        lineHeight: 1.5,
+        color: INK,
+      },
+      columnColour: {
+        position: 'absolute',
+        top: 0,
+        bottom: 0,
+        left: 0,
+        width: COLUMN,
+      },
+      column: {
+        position: 'absolute',
+        top: layout.top,
+        left: 0,
+        width: COLUMN,
+        paddingHorizontal: COLUMN_SIDE,
+        fontSize: 9,
+      },
+      photo: {
+        marginBottom: 20,
+        alignItems: 'center',
+      },
+      columnSection: {
+        marginBottom: layout.sectionGap,
+      },
+      // The headings of the column stand a little nearer to their lists than
+      // those of the main part.
+      columnHeading: {
+        marginBottom: Math.max(layout.headingGap - 2, 0),
+        paddingBottom: 3,
+        borderBottomWidth: 0.75,
+        fontSize: 9.5,
+        fontWeight: 700,
+        letterSpacing: 0.8,
+        lineHeight: 1.3,
+      },
+      columnRow: {
+        marginTop: 4,
+      },
+      firstLinkRow: {
+        flexDirection: 'row',
+        alignItems: 'flex-start',
+      },
+      linkRow: {
+        marginTop: 4,
+        flexDirection: 'row',
+        // A long address takes two lines; the icon stays beside the first.
+        alignItems: 'flex-start',
+      },
+      linkText: {
+        marginLeft: LINK_GAP,
+      },
+      skillGroupName: {
+        fontWeight: 700,
+      },
+      level: {
+        opacity: 0.75,
+      },
+      main: {
+        marginLeft: COLUMN,
+        paddingRight: layout.right,
+        paddingLeft: layout.left,
+      },
+      name: {
+        fontSize: 24,
+        fontWeight: 700,
+        lineHeight: 1.2,
+      },
+      headline: {
+        marginTop: 3,
+        fontSize: 12,
+        fontWeight: 500,
+      },
+      section: {
+        marginTop: layout.sectionGap,
+      },
+      heading: {
+        marginBottom: layout.headingGap,
+        fontSize: 10.5,
+        fontWeight: 700,
+        letterSpacing: 0.9,
+        lineHeight: 1.3,
+      },
+      item: {
+        marginTop: 12,
+      },
+      itemHeader: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'baseline',
+      },
+      itemTitle: {
+        flex: 1,
+        paddingRight: 8,
+        fontSize: 10.5,
+        fontWeight: 700,
+        lineHeight: 1.35,
+      },
+      itemDate: {
+        fontSize: 9,
+        fontWeight: 500,
+        color: MUTED,
+      },
+      itemSub: {
+        marginTop: 1,
+        fontWeight: 500,
+        color: MUTED,
+      },
+      body: {
+        marginTop: 5,
+      },
+      link: {
+        color: MUTED,
+        textDecoration: 'none',
+      },
+      bullets: {
+        marginTop: 3,
+      },
+      bulletRow: {
+        marginTop: 3,
+        flexDirection: 'row',
+      },
+      bulletDot: {
+        width: 11,
+      },
+      bulletText: {
+        flex: 1,
+      },
+      skillRow: {
+        marginTop: 4,
+      },
+      skillGroup: {
+        fontWeight: 700,
+      },
+    },
+    layout.scale,
+  );
+
+type Styles = ReturnType<typeof stylesFor>;
 
 // The room for a line of text in the column, in points.
 const COLUMN_TEXT = COLUMN - 2 * COLUMN_SIDE;
@@ -207,8 +209,11 @@ const ADDRESS_LINE = 1.5;
 // An address that is a little too long for one line is written a little
 // smaller, so that it still fits. A letter of this font is a little over
 // half as wide as it is high.
-function addressSize(address: string, width: number) {
-  return Math.min(9, Math.max(7.8, width / (address.length * 0.56)));
+function addressSize(address: string, width: number, scale: number) {
+  return Math.min(
+    9 * scale,
+    Math.max(7.8 * scale, width / (address.length * 0.56)),
+  );
 }
 
 function Address({ children, src, color, width, fontSize }: AddressProps) {
@@ -245,9 +250,11 @@ type ColumnProps = {
   resume: Resume;
   // The colour of the text on the column.
   color: string;
+  layout: Layout;
+  styles: Styles;
 };
 
-function Column({ resume, color }: ColumnProps) {
+function Column({ resume, color, layout, styles }: ColumnProps) {
   const { personal, meta } = resume;
   const labels = PDF_LABELS[meta.language];
   const rule = { borderBottomColor: color };
@@ -286,8 +293,10 @@ function Column({ resume, color }: ColumnProps) {
   // The rows are written in one size: the size the longest address needs
   // to fit, so the column does not mix sizes.
   const fontSize = Math.min(
-    ...rows.filter((row) => row.src).map((row) => addressSize(row.text, room)),
-    9,
+    ...rows
+      .filter((row) => row.src)
+      .map((row) => addressSize(row.text, room, layout.scale)),
+    9 * layout.scale,
   );
   // An icon stands in the middle of the first line of its text. The
   // letters sit a little above the middle of their line, so the icon is
@@ -379,6 +388,8 @@ function Column({ resume, color }: ColumnProps) {
 
 export function Sidebar({ resume }: TemplateProps) {
   const { personal, summary, meta } = resume;
+  const layout = layoutOf(meta);
+  const styles = stylesFor(layout);
   const labels = PDF_LABELS[meta.language];
   // A light column needs dark text, a dark column white text.
   const onColumn = isLight(meta.accent) ? INK : '#ffffff';
@@ -402,7 +413,12 @@ export function Sidebar({ resume }: TemplateProps) {
           ) : null}
         </View>
 
-        <Column resume={resume} color={onColumn} />
+        <Column
+          resume={resume}
+          color={onColumn}
+          layout={layout}
+          styles={styles}
+        />
 
         <View style={styles.main}>
           {summary.trim() ? (

@@ -1,0 +1,26 @@
+.DensityPicker {
+    display: inline-flex;
+    padding: 3px;
+    background: var(--color-field);
+    border-radius: var(--radius-pill);
+}
+
+.DensityPicker__option {
+    padding: 6px 14px;
+    font-weight: 600;
+    color: var(--color-muted);
+    background: none;
+    border: 0;
+    border-radius: var(--radius-pill);
+    transition: color 0.15s;
+}
+
+.DensityPicker__option:hover {
+    color: var(--color-text);
+}
+
+.DensityPicker__option--active,
+.DensityPicker__option--active:hover {
+    color: #1d2142;
+    background: var(--color-marker);
+}

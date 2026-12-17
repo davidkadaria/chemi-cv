@@ -10,6 +10,7 @@
 }
 
 .SettingsCard--row {
+    flex-wrap: wrap;
     gap: var(--space-md);
 }
 
@@ -22,6 +23,6 @@
 @media (min-width: 576px) {
     .SettingsCard--row {
         flex-direction: row;
-        gap: var(--space-xl);
+        gap: var(--space-md) var(--space-xl);
     }
 }

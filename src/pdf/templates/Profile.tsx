@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { Document, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
+import { Document, Page, Text, View } from '@react-pdf/renderer';
 import { onPaper } from '@/lib/color';
 import { latinUpper } from '../fonts';
 import { PDF_LABELS } from '../labels';
@@ -12,6 +12,8 @@ import {
   printedSections,
   sectionEntries,
 } from './Body';
+import { layoutOf, sized } from './layout';
+import type { Layout } from './layout';
 import type { TemplateProps } from './types';
 
 const INK = '#1f2227';
@@ -22,114 +24,122 @@ const PHOTO = 88;
 // Profile: the photo beside the name on top, a thick line in the colour
 // of the resume under them, and one column below. Without a photo the
 // name takes the whole width.
-const styles = StyleSheet.create({
-  page: {
-    paddingVertical: 38,
-    paddingHorizontal: 44,
-    fontFamily: 'FiraGO',
-    fontSize: 9.5,
-    lineHeight: 1.5,
-    color: INK,
-  },
-  top: {
-    paddingBottom: 16,
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderBottomWidth: 2.5,
-  },
-  photo: {
-    marginRight: 20,
-  },
-  person: {
-    flex: 1,
-  },
-  name: {
-    fontSize: 24,
-    fontWeight: 700,
-    lineHeight: 1.2,
-  },
-  headline: {
-    marginTop: 3,
-    fontSize: 12,
-    fontWeight: 500,
-  },
-  contact: {
-    marginTop: 8,
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    fontSize: 9,
-    color: MUTED,
-  },
-  // A bar between the contacts, paler than the text it parts.
-  separator: {
-    marginHorizontal: 8,
-    opacity: 0.6,
-  },
-  section: {
-    marginTop: 18,
-  },
-  heading: {
-    marginBottom: 9,
-    fontSize: 10.5,
-    fontWeight: 700,
-    letterSpacing: 0.9,
-    lineHeight: 1.3,
-  },
-  item: {
-    marginTop: 12,
-  },
-  itemHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'baseline',
-  },
-  itemTitle: {
-    flex: 1,
-    paddingRight: 8,
-    fontSize: 10.5,
-    fontWeight: 700,
-    lineHeight: 1.35,
-  },
-  itemDate: {
-    fontSize: 9,
-    fontWeight: 500,
-    color: MUTED,
-  },
-  itemSub: {
-    marginTop: 1,
-    fontWeight: 500,
-    color: MUTED,
-  },
-  body: {
-    marginTop: 5,
-  },
-  link: {
-    color: MUTED,
-    textDecoration: 'none',
-  },
-  bullets: {
-    marginTop: 3,
-  },
-  bulletRow: {
-    marginTop: 3,
-    flexDirection: 'row',
-  },
-  bulletDot: {
-    width: 11,
-  },
-  bulletText: {
-    flex: 1,
-  },
-  skillRow: {
-    marginTop: 4,
-  },
-  skillGroup: {
-    fontWeight: 700,
-  },
-});
+const stylesFor = (layout: Layout) =>
+  sized(
+    {
+      page: {
+        paddingTop: layout.top,
+        paddingRight: layout.right,
+        paddingBottom: layout.bottom,
+        paddingLeft: layout.left,
+        fontFamily: 'FiraGO',
+        fontSize: 9.5,
+        lineHeight: 1.5,
+        color: INK,
+      },
+      top: {
+        paddingBottom: 16,
+        flexDirection: 'row',
+        alignItems: 'center',
+        borderBottomWidth: 2.5,
+      },
+      photo: {
+        marginRight: 20,
+      },
+      person: {
+        flex: 1,
+      },
+      name: {
+        fontSize: 24,
+        fontWeight: 700,
+        lineHeight: 1.2,
+      },
+      headline: {
+        marginTop: 3,
+        fontSize: 12,
+        fontWeight: 500,
+      },
+      contact: {
+        marginTop: 8,
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        fontSize: 9,
+        color: MUTED,
+      },
+      // A bar between the contacts, paler than the text it parts.
+      separator: {
+        marginHorizontal: 8,
+        opacity: 0.6,
+      },
+      section: {
+        marginTop: layout.sectionGap,
+      },
+      heading: {
+        marginBottom: layout.headingGap,
+        fontSize: 10.5,
+        fontWeight: 700,
+        letterSpacing: 0.9,
+        lineHeight: 1.3,
+      },
+      item: {
+        marginTop: 12,
+      },
+      itemHeader: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'baseline',
+      },
+      itemTitle: {
+        flex: 1,
+        paddingRight: 8,
+        fontSize: 10.5,
+        fontWeight: 700,
+        lineHeight: 1.35,
+      },
+      itemDate: {
+        fontSize: 9,
+        fontWeight: 500,
+        color: MUTED,
+      },
+      itemSub: {
+        marginTop: 1,
+        fontWeight: 500,
+        color: MUTED,
+      },
+      body: {
+        marginTop: 5,
+      },
+      link: {
+        color: MUTED,
+        textDecoration: 'none',
+      },
+      bullets: {
+        marginTop: 3,
+      },
+      bulletRow: {
+        marginTop: 3,
+        flexDirection: 'row',
+      },
+      bulletDot: {
+        width: 11,
+      },
+      bulletText: {
+        flex: 1,
+      },
+      skillRow: {
+        marginTop: 4,
+      },
+      skillGroup: {
+        fontWeight: 700,
+      },
+    },
+    layout.scale,
+  );
 
 export function Profile({ resume }: TemplateProps) {
   const { personal, summary, meta } = resume;
+  const layout = layoutOf(meta);
+  const styles = stylesFor(layout);
   const labels = PDF_LABELS[meta.language];
   // The colour of the resume, dark enough to be read on white.
   const ink = onPaper(meta.accent);
@@ -159,7 +169,7 @@ export function Profile({ resume }: TemplateProps) {
                 </Fragment>
               ))}
             </View>
-            <Links resume={resume} color={ink} size={9} />
+            <Links resume={resume} color={ink} size={9 * layout.scale} />
           </View>
         </View>
 

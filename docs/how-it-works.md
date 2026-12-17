@@ -7,7 +7,7 @@ Everything a visitor types is one object, described in
 
 ```ts
 type Resume = {
-  meta: { template; language; accent }; // how it is printed
+  meta: { template; language; accent; density?; layout? }; // how it is printed
   personal: { fullName; headline; email; phone; location; photo };
   links: { id; url }[];
   summary: string;
@@ -19,6 +19,15 @@ type Resume = {
 It is the single source of truth. The form changes it, the templates only
 read it, and the saved file is this object as JSON.
 
+- `meta.density` is `'compact'`, `'normal'` or `'roomy'`; none is
+  normal. It moves the margins, the gaps and the text size of the
+  template together.
+- `meta.layout` holds what the visitor set in the advanced settings:
+  margins in millimetres, two gaps and the text size in points. Only a
+  number that differs from what the template and the density give is
+  kept; the rest is `null`,
+  and a resume with nothing set has no `layout` at all. The template's
+  own numbers and the limits are in `src/pdf/templates/layout.ts`.
 - Dates are kept as `'YYYY-MM'` or `'YYYY'`. An entry that still goes on
   has `current: true`.
 - Text can carry `**bold**` and `*italic*`. `src/pdf/Rich.tsx` prints it.

@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import './Field.css';
 
 type TextFieldProps = {
@@ -45,6 +45,59 @@ export function TextField({
         />
       )}
       {hint && <p className="Field__hint">{hint}</p>}
+    </div>
+  );
+}
+
+type NumberFieldProps = {
+  label: string;
+  // Null is shown as an empty field; only a disabled field has it.
+  value: number | null;
+  onChange: (value: number) => void;
+  min: number;
+  max: number;
+  step: number;
+  disabled?: boolean;
+};
+
+// A field for a number. It always shows one: while it is being written in
+// it may be empty or half-written, and when it is left so, the number it
+// had comes back.
+export function NumberField({
+  label,
+  value,
+  onChange,
+  min,
+  max,
+  step,
+  disabled = false,
+}: NumberFieldProps) {
+  const id = useId();
+  // What is typed, from the first key until the field is left.
+  const [draft, setDraft] = useState<string | null>(null);
+
+  return (
+    <div className="Field">
+      <label className="Field__label" htmlFor={id} title={label}>
+        {label}
+      </label>
+      <input
+        id={id}
+        className="Field__input"
+        type="number"
+        inputMode="decimal"
+        min={min}
+        max={max}
+        step={step}
+        disabled={disabled}
+        value={draft ?? (value === null ? '' : String(value))}
+        onChange={(event) => {
+          setDraft(event.target.value);
+          const number = event.target.valueAsNumber;
+          if (Number.isFinite(number)) onChange(number);
+        }}
+        onBlur={() => setDraft(null)}
+      />
     </div>
   );
 }

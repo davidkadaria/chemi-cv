@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { sampleResume } from '@/data/sample';
 import { checkResume } from '@/lib/ats';
 import { latinUpper } from '@/pdf/fonts';
-import type { Resume } from '@/lib/resume';
+import type { Resume, ResumeDensity, ResumeLayout } from '@/lib/resume';
 import { TEMPLATE_IDS } from '@/pdf/templates/list';
 import { print } from './pdf';
 import { PHOTO, awkward, full, long, minimal } from './resumes';
@@ -153,5 +153,118 @@ describe('a template that does not exist', () => {
   it('is printed with the first one', async () => {
     const printed = await print(withTemplate(sampleResume('en'), 'gone'));
     expect(printed.text).toContain('Name Surname');
+  });
+});
+
+describe.each(TEMPLATE_IDS)('the advanced settings in %s', (template) => {
+  const MM = 72 / 25.4;
+  const NOTHING: ResumeLayout = {
+    marginTop: null,
+    marginRight: null,
+    marginBottom: null,
+    marginLeft: null,
+    sectionGap: null,
+    headingGap: null,
+    fontSize: null,
+  };
+
+  const withLayout = (layout: Partial<ResumeLayout>): Resume => {
+    const resume = withTemplate(long(), template);
+    return {
+      ...resume,
+      meta: { ...resume.meta, layout: { ...NOTHING, ...layout } },
+    };
+  };
+
+  it('change nothing while every field is empty', async () => {
+    const plain = await print(withTemplate(long(), template));
+    const empty = await print(withLayout({}));
+    expect(empty.pieces).toEqual(plain.pieces);
+  });
+
+  it('keep the text inside the margins that are set', async () => {
+    const printed = await print(
+      withLayout({
+        marginTop: 30,
+        marginRight: 30,
+        marginBottom: 30,
+        marginLeft: 30,
+      }),
+    );
+    // The coloured column of the Sidebar stands in the left margin, and
+    // the band of Modern begins above the top one, on the first page.
+    const main = printed.pieces.filter(
+      (piece) => template !== 'sidebar' || piece.x > 178,
+    );
+    const left = template === 'sidebar' ? 178 + 30 * MM : 30 * MM;
+
+    for (const piece of main) {
+      expect(piece.x, piece.text).toBeGreaterThanOrEqual(left - 0.5);
+      expect(piece.y, piece.text).toBeLessThanOrEqual(A4.height - 30 * MM);
+      if (piece.page > 1) {
+        expect(piece.y, piece.text).toBeGreaterThanOrEqual(30 * MM);
+      }
+    }
+  });
+
+  it('take more paper with wider gaps and larger text', async () => {
+    const plain = await print(withTemplate(long(), template));
+    const lowest = (printed: Awaited<ReturnType<typeof print>>) =>
+      (printed.pages - 1) * A4.height +
+      Math.max(
+        ...printed.pieces
+          .filter((piece) => piece.page === printed.pages)
+          .map((piece) => piece.y),
+      );
+
+    const layouts: Partial<ResumeLayout>[] = [
+      { sectionGap: 40 },
+      { fontSize: 12 },
+      // Split has no gap under a heading: the heading stands beside.
+      ...(template === 'split' ? [] : [{ headingGap: 24 }]),
+    ];
+    for (const layout of layouts) {
+      const printed = await print(withLayout(layout));
+      expect(lowest(printed), JSON.stringify(layout)).toBeGreaterThan(
+        lowest(plain),
+      );
+    }
+  });
+
+  it('bring a value from outside its limits to the nearest end', async () => {
+    const wild = await print(withLayout({ marginLeft: 900, fontSize: 500 }));
+    const most = await print(withLayout({ marginLeft: 40, fontSize: 12 }));
+    expect(wild.pieces).toEqual(most.pieces);
+
+    // No margin is smaller than a printer can keep.
+    const none = await print(withLayout({ marginLeft: 0, marginTop: 0 }));
+    const least = await print(withLayout({ marginLeft: 8, marginTop: 8 }));
+    expect(none.pieces).toEqual(least.pieces);
+  });
+
+  it('take less paper when compact and more when roomy', async () => {
+    const withDensity = (density: ResumeDensity): Resume => {
+      const resume = withTemplate(long(), template);
+      return { ...resume, meta: { ...resume.meta, density } };
+    };
+    const length = async (resume: Resume) => {
+      const printed = await print(resume);
+      return (
+        (printed.pages - 1) * A4.height +
+        Math.max(
+          ...printed.pieces
+            .filter((piece) => piece.page === printed.pages)
+            .map((piece) => piece.y),
+        )
+      );
+    };
+
+    const compact = await length(withDensity('compact'));
+    const normal = await length(withDensity('normal'));
+    const roomy = await length(withDensity('roomy'));
+    expect(compact).toBeLessThan(normal);
+    expect(roomy).toBeGreaterThan(normal);
+    // A resume with no density is a normal one.
+    expect(await length(withTemplate(long(), template))).toBe(normal);
   });
 });

@@ -3,10 +3,34 @@
 
 export type ResumeLanguage = 'ka' | 'en';
 
+// What the visitor has set in the advanced settings. A value of null, or
+// no layout at all, keeps what the template uses at the chosen density; so
+// a resume looks as its template was drawn until the visitor asks for
+// something else.
+// The margins are in millimetres, the gaps and the text size in points.
+export type ResumeLayout = {
+  marginTop: number | null;
+  marginRight: number | null;
+  marginBottom: number | null;
+  marginLeft: number | null;
+  // The space above a section.
+  sectionGap: number | null;
+  // The space between the heading of a section and what is under it.
+  headingGap: number | null;
+  // The size of the body text. Every other size follows it.
+  fontSize: number | null;
+};
+
+// How tightly the resume is set: one choice that moves the margins, the
+// gaps and the text size together. No density is 'normal'.
+export type ResumeDensity = 'compact' | 'normal' | 'roomy';
+
 export type ResumeMeta = {
   template: string;
   language: ResumeLanguage;
   accent: string;
+  density?: ResumeDensity;
+  layout?: ResumeLayout;
 };
 
 export type Personal = {

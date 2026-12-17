@@ -33,7 +33,28 @@
     "language": "CV language",
     "template": "Template",
     "accent": "Colour",
-    "customAccent": "Your own colour"
+    "customAccent": "Your own colour",
+    "density": "Density",
+    "densities": {
+      "compact": "Compact",
+      "normal": "Normal",
+      "roomy": "Roomy"
+    },
+    "advanced": {
+      "title": "Advanced settings",
+      "hint": "Exact numbers. They begin with what the template and the density give.",
+      "margins": "Page margins, mm",
+      "marginTop": "Top",
+      "marginRight": "Right",
+      "marginBottom": "Bottom",
+      "marginLeft": "Left",
+      "gaps": "Spacing, pt",
+      "sectionGap": "Between sections",
+      "headingGap": "Under a heading",
+      "text": "Text, pt",
+      "fontSize": "Size",
+      "reset": "Reset to defaults"
+    }
   },
   "personal": {
     "title": "Personal details",
