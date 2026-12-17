@@ -83,8 +83,9 @@ export const LAYOUT_LIMITS: Record<LayoutKey, Limit> = {
   marginRight: MARGIN,
   marginBottom: MARGIN,
   marginLeft: MARGIN,
-  sectionGap: { min: 0, max: 40, step: 1 },
-  headingGap: { min: 0, max: 24, step: 1 },
+  // With less than these a heading touches the text above or under it.
+  sectionGap: { min: 6, max: 40, step: 1 },
+  headingGap: { min: 2, max: 24, step: 1 },
   fontSize: { min: 8, max: 12, step: 0.5 },
 };
 
