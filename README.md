@@ -43,3 +43,8 @@ Everything is in [`docs`](./docs/README.md):
 - The resume is kept in the browser's `localStorage`. There is no server.
 - The font is [FiraGO](https://bboxtype.com/typefaces/FiraGO/), under the SIL
   Open Font License.
+
+## Licence
+
+The code is under the [MIT License](./LICENSE). The font keeps its own
+licence, in `public/fonts/OFL.txt`.
