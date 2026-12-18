@@ -10,7 +10,7 @@ export const SECTION_HEADINGS: Record<
   projects: { en: 'Projects', ka: 'პროექტები' },
   skills: { en: 'Skills', ka: 'უნარები' },
   languages: { en: 'Languages', ka: 'ენები' },
-  custom: { en: 'New section', ka: 'ახალი სექცია' },
+  custom: { en: 'New section', ka: 'ახალი განყოფილება' },
 };
 
 // The heading of the section the sample adds on its own. It is not a

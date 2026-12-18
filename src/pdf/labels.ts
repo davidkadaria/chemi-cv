@@ -7,5 +7,9 @@ export const PDF_LABELS: Record<
   { present: string; summary: string; contact: string }
 > = {
   en: { present: 'Present', summary: 'Summary', contact: 'Contact' },
-  ka: { present: 'დღემდე', summary: 'ჩემ შესახებ', contact: 'კონტაქტი' },
+  ka: {
+    present: 'დღემდე',
+    summary: 'ჩემ შესახებ',
+    contact: 'საკონტაქტო ინფორმაცია',
+  },
 };

@@ -36,21 +36,21 @@ function sampleEn(): Resume {
           {
             id: uid(),
             position: 'Marketing Specialist',
-            company: 'Example Company',
+            company: 'Company X',
             location: 'Tbilisi',
             start: '2023-03',
             end: '',
             current: true,
             bullets: [
-              'Planned and ran social media campaigns for three product lines.',
+              'Plan and run social media campaigns for three product lines.',
               'Raised newsletter sign-ups by **35%** in one year.',
-              'Prepared monthly reports for the management.',
+              'Prepare monthly reports for the management.',
             ],
           },
           {
             id: uid(),
             position: 'Content Manager',
-            company: 'Sample Agency',
+            company: 'Agency Y',
             location: 'Tbilisi',
             start: '2021-06',
             end: '2023-02',
@@ -71,7 +71,7 @@ function sampleEn(): Resume {
           {
             id: uid(),
             degree: 'Bachelor of Business Administration',
-            institution: 'Example University',
+            institution: 'University Z',
             location: 'Tbilisi',
             start: '2017-09',
             end: '2021-06',
@@ -106,7 +106,7 @@ function sampleEn(): Resume {
         items: [
           { id: uid(), language: 'Georgian', level: 'Native' },
           { id: uid(), language: 'English', level: 'C1' },
-          { id: uid(), language: 'Russian', level: 'B1' },
+          { id: uid(), language: 'French', level: 'B1' },
         ],
       },
       {
@@ -118,7 +118,7 @@ function sampleEn(): Resume {
           {
             id: uid(),
             title: 'Digital Marketing Fundamentals',
-            subtitle: 'Example Academy',
+            subtitle: 'Academy W',
             date: '2022',
             text: '',
             bullets: [],
@@ -145,7 +145,7 @@ function sampleKa(): Resume {
       { id: uid(), url: 'name-surname.example.com' },
     ],
     summary:
-      'მარკეტინგის სპეციალისტი ციფრული კამპანიებისა და კონტენტის მიმართულებით **ოთხწლიანი** გამოცდილებით. კამპანიებს ვგეგმავ დავალებიდან ანგარიშამდე და ვამჯობინებ გადაწყვეტილებებს, რომლებიც მონაცემებს ეფუძნება.',
+      'მარკეტინგის სპეციალისტი ციფრული კამპანიებისა და კონტენტის მიმართულებით **ოთხწლიანი** გამოცდილებით. ვგეგმავ სარეკლამო კამპანიებს ნაბიჯ-ნაბიჯ და უპირატესობას ვანიჭებ მონაცემებზე დაფუძნებულ გადაწყვეტილებებს.',
     sections: [
       {
         id: uid(),
@@ -156,28 +156,28 @@ function sampleKa(): Resume {
           {
             id: uid(),
             position: 'მარკეტინგის სპეციალისტი',
-            company: 'სანიმუშო კომპანია',
+            company: 'კომპანია X',
             location: 'თბილისი',
             start: '2023-03',
             end: '',
             current: true,
             bullets: [
-              'ვგეგმავდი და ვმართავდი სოციალური ქსელების კამპანიებს სამი პროდუქტისთვის.',
+              'ვგეგმავ და ვმართავ სოციალური ქსელების კამპანიებს სამი პროდუქტისთვის.',
               'ერთ წელიწადში სიახლეების გამომწერთა რაოდენობა **35%-ით** გავზარდე.',
-              'ვამზადებდი ყოველთვიურ ანგარიშებს ხელმძღვანელობისთვის.',
+              'ვამზადებ ყოველთვიურ ანგარიშებს ხელმძღვანელობისთვის.',
             ],
           },
           {
             id: uid(),
             position: 'კონტენტ მენეჯერი',
-            company: 'სანიმუშო სააგენტო',
+            company: 'სააგენტო Y',
             location: 'თბილისი',
             start: '2021-06',
             end: '2023-02',
             current: false,
             bullets: [
-              'ვწერდი და ვარედაქტირებდი ტექსტებს თორმეტი კლიენტის ვებგვერდისთვის.',
-              'ვაწარმოებდი სააგენტოს კონტენტის კალენდარს.',
+              'ვწერდი და ვარედაქტირებდი ტექსტებს თორმეტი სხვადასხვა ვებგვერდისთვის.',
+              'ვადგენდი სააგენტოს კონტენტის გეგმას.',
             ],
           },
         ],
@@ -191,7 +191,7 @@ function sampleKa(): Resume {
           {
             id: uid(),
             degree: 'ბიზნესის ადმინისტრირების ბაკალავრი',
-            institution: 'სანიმუშო უნივერსიტეტი',
+            institution: 'უნივერსიტეტი Z',
             location: 'თბილისი',
             start: '2017-09',
             end: '2021-06',
@@ -210,7 +210,7 @@ function sampleKa(): Resume {
             id: uid(),
             group: 'მარკეტინგი',
             skills:
-              'კამპანიების დაგეგმვა, ქოფირაითინგი, ელფოსტის მარკეტინგი, SEO',
+              'კამპანიების დაგეგმვა, ქოფირაითინგი, ელ. ფოსტის მარკეტინგი, SEO',
           },
           {
             id: uid(),
@@ -227,7 +227,7 @@ function sampleKa(): Resume {
         items: [
           { id: uid(), language: 'ქართული', level: 'მშობლიური' },
           { id: uid(), language: 'ინგლისური', level: 'C1' },
-          { id: uid(), language: 'რუსული', level: 'B1' },
+          { id: uid(), language: 'ფრანგული', level: 'B1' },
         ],
       },
       {
@@ -239,7 +239,7 @@ function sampleKa(): Resume {
           {
             id: uid(),
             title: 'ციფრული მარკეტინგის საფუძვლები',
-            subtitle: 'სანიმუშო აკადემია',
+            subtitle: 'აკადემია W',
             date: '2022',
             text: '',
             bullets: [],
