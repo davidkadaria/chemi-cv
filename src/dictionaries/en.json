@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "ChemiCV: free CV builder",
-    "description": "Build a CV in your browser and download it as a PDF. Free, no account, your data stays on your device.",
+    "description": "Build a CV and download it as a PDF for free, with no account and no need to hand over any data.",
     "tagline": "Free CV builder"
   },
   "header": {
@@ -20,29 +20,29 @@
     "untitled": "No name yet",
     "new": "New CV",
     "duplicate": "Make a copy",
-    "remove": "Delete this CV",
+    "remove": "Delete",
     "removed": "The CV was deleted.",
     "undo": "Put it back",
     "import": "Open a data file",
     "export": "Save this CV as a data file",
     "importError": "This file is not a ChemiCV data file.",
-    "hint": "Your CVs are kept in this browser only. A data file is a copy you can keep or open on another device."
+    "hint": "Your CVs are kept in this browser only. A data file is a copy you can keep on your device, to bring the data of a CV back when you need it."
   },
   "settings": {
     "title": "Settings",
     "language": "CV language",
     "template": "Template",
     "accent": "Colour",
-    "customAccent": "Your own colour",
-    "density": "Density",
+    "customAccent": "Choose a colour",
+    "density": "Text density",
     "densities": {
       "compact": "Compact",
-      "normal": "Normal",
+      "normal": "Standard",
       "roomy": "Roomy"
     },
     "advanced": {
       "title": "Advanced settings",
-      "hint": "Exact numbers. They begin with what the template and the density give.",
+      "hint": "Give exact numbers. The starting values are set by the template and the text density.",
       "margins": "Page margins, mm",
       "marginTop": "Top",
       "marginRight": "Right",
@@ -50,7 +50,7 @@
       "marginLeft": "Left",
       "gaps": "Spacing, pt",
       "sectionGap": "Between sections",
-      "headingGap": "Under a heading",
+      "headingGap": "Between a heading and its text",
       "text": "Text, pt",
       "fontSize": "Size",
       "reset": "Reset to defaults"
@@ -61,18 +61,18 @@
     "fullName": "Full name",
     "headline": "Job title",
     "email": "Email",
-    "phone": "Phone",
+    "phone": "Phone number",
     "location": "City, country",
     "photo": {
       "label": "Photo",
       "add": "Choose a photo",
       "change": "Change",
       "remove": "Remove",
-      "hint": "Choose again to move or change it.",
-      "refused": "This file is not a picture the browser can read.",
-      "wanted": "The chosen template has a place for your photo.",
+      "hint": "To change the photo, choose the file again.",
+      "refused": "The file you chose is in the wrong format, or the browser cannot read it.",
+      "wanted": "This template has a place for a photo.",
       "cropTitle": "Place the photo",
-      "cropText": "Drag the picture to move it. The circle shows what a round photo keeps.",
+      "cropText": "The part inside the circle is what your CV shows.",
       "zoom": "Size",
       "use": "Use this photo",
       "cancel": "Cancel"
@@ -86,7 +86,7 @@
   },
   "summary": {
     "title": "About me",
-    "hint": "Formatting: **bold**, *italic*"
+    "hint": "Text formatting: **bold text**, *italic text*"
   },
   "section": {
     "heading": "Rename the section",
@@ -116,7 +116,7 @@
     "add": "Add an entry",
     "start": "Start",
     "end": "End",
-    "current": "I am still here",
+    "current": "Still ongoing",
     "month": "Month",
     "year": "Year",
     "bullets": "Points",
@@ -170,17 +170,17 @@
     "text": "Text"
   },
   "preview": {
-    "title": "Preview",
-    "rendering": "Updating…",
+    "title": "Live preview",
+    "rendering": "Updating the file…",
     "error": "The PDF could not be built",
     "onePage": "1 page",
     "pages": "{count} pages",
-    "blank": "Your CV will appear here as you fill in the form. Start with your name."
+    "blank": "Your CV will appear here once you enter some information. Start filling in the form."
   },
   "templates": {
     "classic": {
       "name": "Classic",
-      "blurb": "One column with thin rules. Suits every field."
+      "blurb": "Everything in one column. A minimal design that suits every field."
     },
     "modern": {
       "name": "Modern",
@@ -188,11 +188,11 @@
     },
     "sidebar": {
       "name": "Sidebar",
-      "blurb": "A coloured column with your photo, contacts and skills."
+      "blurb": "A coloured column on one side with your photo and contact details."
     },
     "profile": {
       "name": "Profile",
-      "blurb": "Your photo beside your name, one column below."
+      "blurb": "Room for your photo in the top left corner."
     },
     "split": {
       "name": "Split",
@@ -200,7 +200,7 @@
     },
     "timeline": {
       "name": "Timeline",
-      "blurb": "Dates in a column on the left. Easy to follow through the years."
+      "blurb": "Dates in a column on the left. Makes the dates easy to follow."
     },
     "centred": {
       "name": "Centred",
@@ -214,24 +214,24 @@
     "cancel": "Cancel",
     "language": {
       "title": "Which language is your CV in?",
-      "text": "It sets the dates and the section titles. You can change it later."
+      "text": "It sets the names of the months and the titles of the standard sections. You can change it later."
     },
     "template": {
       "title": "Choose a template",
-      "text": "Your text stays the same when you switch, so try them freely."
+      "text": "Your text is kept when you switch templates, so you can change it later too."
     },
     "accent": {
       "title": "Choose a colour",
-      "text": "It is used for headings and lines."
+      "text": "It is used for headings and dividing lines."
     },
     "content": {
       "title": "How do you want to start?",
       "sample": "With a sample",
-      "sampleText": "A filled-in example to replace with your own text.",
+      "sampleText": "A form filled in with test data, to replace with your own text.",
       "empty": "With an empty CV",
-      "emptyText": "Only the section titles, nothing filled in.",
-      "file": "Open my saved data",
-      "fileText": "Continue from a file you saved here before."
+      "emptyText": "Only the section titles, with no text.",
+      "file": "Open saved data",
+      "fileText": "Restore your data from a file you saved from this site before, if you have one."
     }
   },
   "nav": {
@@ -246,53 +246,53 @@
     "metaTitle": "About ChemiCV",
     "metaDescription": "What ChemiCV is, what it costs (nothing) and where your data is kept (on your device).",
     "title": "A CV builder that stays out of your way",
-    "lead": "ChemiCV makes a clean, one-file CV in your browser. Fill in the form, pick a template, download the PDF.",
+    "lead": "ChemiCV makes a tidy CV right in your browser. Fill in the form, pick a template, download the PDF.",
     "points": [
       {
         "title": "Free, with no account",
-        "text": "There is nothing to pay and nothing to sign up for. Open the site and start."
+        "text": "There is nothing to pay and no account to create. Open the site and start on your CV."
       },
       {
         "title": "Your data stays with you",
-        "text": "Everything you type is kept in your browser, on your device. Nothing is sent to a server. You can save your data to a file and open it again on another device."
+        "text": "Everything you type is kept in your browser, on your device. Nothing is sent to a server. You can save your data to a file and open it again later, on the same device or another one."
       },
       {
-        "title": "Made for Georgian and English",
-        "text": "The interface and the CV can each be in Georgian or English, and every template is tested with Georgian text."
+        "title": "Available in Georgian and English",
+        "text": "The interface and the CV itself can each be in Georgian or English."
       },
       {
         "title": "A PDF that software can read",
-        "text": "The PDF holds real text in a simple layout, so the systems employers use to sort applications can read it."
+        "text": "The PDF holds real text in a simple layout, so it is easy to read for the systems (ATS) that employers often use to filter and sort CVs before one reaches a person."
       },
       {
-        "title": "Sections of your own",
-        "text": "Rename, reorder or hide any section, and add your own: certificates, volunteering, publications, anything."
+        "title": "Sections you can adapt",
+        "text": "Rename or move any section, hide it, or add new ones as you wish: certificates, volunteering, publications and more."
       },
       {
-        "title": "Open source",
-        "text": "The code is public. You can read it, report a problem or suggest a template."
+        "title": "The source code",
+        "text": "The code is public. You can look at it and read it yourself. If you find a fault or want a new function added, your notes are welcome."
       }
     ],
-    "start": "Build my CV",
+    "start": "Build a CV",
     "source": "Source code on GitHub"
   },
   "ats": {
     "button": "ATS check",
     "title": "ATS check",
     "close": "Close",
-    "explain": "Employers often sort applications with software (an ATS) before a person reads them. This reads your PDF back the way such software does and shows what it could find. It is a set of simple rules, not a real ATS.",
+    "explain": "Employers usually sort CVs with special software (an ATS) before a person reads them. This check shows, right here, how well such software can read your PDF. It is a simple tool that follows general rules, not a real ATS.",
     "found": "Found: {value}",
     "notFound": "Not found",
     "points": "{value} pts",
-    "adviceTitle": "Suggestions",
+    "adviceTitle": "Advice",
     "checks": {
       "text": "The PDF contains real text",
-      "name": "Your name is near the top",
-      "email": "An email address can be read",
-      "phone": "A phone number can be read",
+      "name": "Your full name is at the very start of the file",
+      "email": "The email address can be read",
+      "phone": "The phone number can be read",
       "headings": "Standard headings stand on their own line: Experience, Education, Skills",
       "dates": "Dates can be read",
-      "bullets": "Your work is described in points"
+      "bullets": "Your work is listed in points"
     },
     "units": {
       "text": "{value} characters",
@@ -300,9 +300,9 @@
       "bullets": "{value} points"
     },
     "advice": {
-      "pages": "The CV is longer than two pages. Most employers prefer one or two.",
-      "summary": "There is no \"About me\" text. Two or three sentences on top help a reader place you.",
-      "shortBullets": "Some points are very short. Say what you did and what came of it."
+      "pages": "The CV is longer than two pages. Most employers prefer a CV that fits on one or two.",
+      "summary": "The \"About me\" text is empty. Two or three sentences at the start give a reader a general idea of you.",
+      "shortBullets": "Some points are very short. Say what you did and what came of it, in numbers if you can."
     }
   }
 }

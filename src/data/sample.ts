@@ -25,7 +25,7 @@ function sampleEn(): Resume {
       { id: uid(), url: 'name-surname.example.com' },
     ],
     summary:
-      'Marketing specialist with **four years** of experience in digital campaigns and content. I plan campaigns from the brief to the report and like decisions that rest on numbers.',
+      'Marketing specialist with **four years** of experience in digital campaigns and content. I plan advertising campaigns step by step and prefer decisions that rest on data.',
     sections: [
       {
         id: uid(),
@@ -56,8 +56,8 @@ function sampleEn(): Resume {
             end: '2023-02',
             current: false,
             bullets: [
-              'Wrote and edited texts for the websites of twelve clients.',
-              'Kept the content calendar of the agency.',
+              'Wrote and edited texts for twelve different websites.',
+              'Drew up the content plan of the agency.',
             ],
           },
         ],
