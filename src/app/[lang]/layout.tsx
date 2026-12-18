@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
+import { GoogleAnalytics } from '@next/third-parties/google';
 import { i18nConfig, type Locale } from '@/i18nConfig';
 import { getDictionary } from '@/get-dictionary';
 import { SiteHeader } from '@/components';
@@ -71,6 +72,12 @@ export default async function RootLayout({ children, params }: LayoutProps) {
           nav={dictionary.nav}
         />
         {children}
+        {/* Google Analytics counts the visits, only where the build has
+            the measurement ID. It learns which pages are opened, never
+            what is typed into the form. See docs/publishing.md. */}
+        {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
+          <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
+        )}
       </body>
     </html>
   );

@@ -2,7 +2,8 @@
 
 The site is published on Vercel, at `https://chemi-cv.vercel.app`. It is
 a Next.js application with no server code of its own, no database and no
-environment variables that it needs.
+environment variables that it needs. The ones it can use are named below
+and in [seo.md](./seo.md).
 
 ## The address
 
@@ -16,6 +17,22 @@ environment variables that it needs.
 - `REPOSITORY_URL`: where the "Source code" button of the About page
   and the GitHub icon of the footer lead. The button works for a visitor only while the repository is
   public.
+
+## Counting visits
+
+To count visits with Google Analytics, set the measurement ID of the
+property in the environment of the published site:
+
+```
+NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
+```
+
+The variable is read when the site is built, so publish again after
+setting or changing it. Without it nothing is loaded, which is how the
+site runs on a developer's machine. The tag is put on the page by
+`GoogleAnalytics` of `@next/third-parties`, in
+`src/app/[lang]/layout.tsx`. Google learns which pages are opened; what
+a visitor types into the form stays in the browser.
 
 ## Before a release
 
