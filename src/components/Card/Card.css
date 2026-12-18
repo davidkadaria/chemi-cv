@@ -9,8 +9,11 @@
     opacity: 0.45;
 }
 
+/* Where the title would have too little room, the buttons go under it, so
+   the title is not cut to a few letters. */
 .Card__header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 2px;
     padding: 10px var(--space-sm);
@@ -19,7 +22,7 @@
 /* A click on the title opens and closes the card. */
 .Card__title {
     flex: 1;
-    min-width: 0;
+    min-width: 13em;
     padding: 2px var(--space-sm);
     overflow: hidden;
     font-size: 1.0625rem;
@@ -40,6 +43,12 @@
 
 .Card__title--input:focus {
     outline: none;
+}
+
+.Card__actions {
+    display: flex;
+    gap: 2px;
+    margin-left: auto;
 }
 
 .Card__body {

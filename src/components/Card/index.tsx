@@ -73,12 +73,19 @@ export function Card({
             {title}
           </h2>
         )}
-        {onRename && (
-          <CardButton label={labels.heading} onClick={() => setRenaming(true)}>
-            <Icon name="pencil" />
-          </CardButton>
+        {(onRename || actions) && (
+          <div className="Card__actions">
+            {onRename && (
+              <CardButton
+                label={labels.heading}
+                onClick={() => setRenaming(true)}
+              >
+                <Icon name="pencil" />
+              </CardButton>
+            )}
+            {actions}
+          </div>
         )}
-        {actions}
       </header>
       {open && <div className="Card__body">{children}</div>}
     </section>

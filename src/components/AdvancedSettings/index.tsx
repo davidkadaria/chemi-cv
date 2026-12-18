@@ -99,7 +99,9 @@ export function AdvancedSettings({ meta, onChange }: AdvancedSettingsProps) {
 
           <fieldset className="AdvancedSettings__group">
             <legend className="AdvancedSettings__legend">{labels.gaps}</legend>
-            <div className="AdvancedSettings__fields">{GAPS.map(field)}</div>
+            <div className="AdvancedSettings__fields AdvancedSettings__fields--wide">
+              {GAPS.map(field)}
+            </div>
           </fieldset>
 
           <fieldset className="AdvancedSettings__group">
